@@ -1,0 +1,12 @@
+﻿
+using toothgem.Server.Models;
+
+namespace toothgem.Server.Repositories
+{
+    public interface IPacjentRepository
+    {
+        public Task<List<Pacjent>> GetAllAsync();
+        public Task<Pacjent> CreateAsync(Pacjent pacjent);
+        public Task<Pacjent?> GetByIdAsync(int id);
+    }
+}

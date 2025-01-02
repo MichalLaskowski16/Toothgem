@@ -1,0 +1,49 @@
+﻿
+using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
+using toothgem.Server.Mappers;
+using toothgem.Server.Repositories;
+
+namespace toothgem.Server.Controllers
+{
+    [Route("api/pacjent")]
+    [ApiController]
+    public class PacjentController:ControllerBase
+    {
+        private readonly IPacjentRepository _pacjentRepository;
+        public PacjentController(IPacjentRepository pacjentRepository)
+        {
+            _pacjentRepository = pacjentRepository;
+        }
+
+        [HttpGet("")]
+        public async Task<ActionResult> GetPacjent()
+        {
+            var pacjenci = await _pacjentRepository.GetAllAsync();
+            var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
+            return Ok(pacjenciDto);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetPacjentById(int id)
+        {
+            var pacjent = await _pacjentRepository.GetByIdAsync(id);
+            if (pacjent == null) { 
+                return NotFound("Pacjent not found.");
+            }
+            var pacjentDto = pacjent.ToPacjentDto();
+            return Ok(pacjentDto);
+        }
+
+        [HttpPost("")]
+        public async Task<ActionResult> CreatePacjent(PacjentRequestDto pacjentRequestDto)
+        {
+            var pacjent = pacjentRequestDto.ToPacjent();
+            await _pacjentRepository.CreateAsync(pacjent);
+            await _pacjentRepository.GetByIdAsync(pacjent.Id);
+            return Ok(pacjent.ToPacjentDto());
+
+
+        }
+    }
+}

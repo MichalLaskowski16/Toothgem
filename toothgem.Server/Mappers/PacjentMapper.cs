@@ -1,0 +1,40 @@
+﻿
+
+using toothgem.Server.Dtos;
+using toothgem.Server.Models;
+
+namespace toothgem.Server.Mappers
+{
+    public static class PacjentMapper
+    {
+        public static PacjentResponseDto ToPacjentDto(this Pacjent pacjentModel)
+        {
+            return new PacjentResponseDto
+            {
+                Id = pacjentModel.Id,
+                Email = pacjentModel.Email,
+                Imie = pacjentModel.Imie,
+                Nazwisko = pacjentModel.Nazwisko,
+                Pesel = pacjentModel.Pesel,
+                Telefon = pacjentModel.Telefon,
+                Adres = pacjentModel.Adres.ToAsresDto(),
+            };
+        }
+
+        public static Pacjent ToPacjent(this PacjentRequestDto pacjentModel)
+        {
+            return new Pacjent
+            {
+
+                Email = pacjentModel.Email,
+                Haslo = pacjentModel.Haslo,
+                Imie = pacjentModel.Imie,
+                Nazwisko = pacjentModel.Nazwisko,
+                Pesel = pacjentModel.Pesel,
+                Telefon = pacjentModel.Telefon,
+                AdresId = pacjentModel.AdresId,
+
+            };
+        }
+    }
+}
