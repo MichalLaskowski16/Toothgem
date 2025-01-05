@@ -1,7 +1,5 @@
 
 import { useEffect, useState } from 'react';
-import './App.css';
-
 
 
 function Patients() {
@@ -20,6 +18,16 @@ function Patients() {
         }
     }
 
+    /*
+    async function getPatientsById(identity) {
+        const response = await fetch('https://localhost:7098/api/pacjent/' + identity);
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data);
+        }
+    }
+    */
+    //const handleClick = (e) => getPatientsById(e.target.textContent);
     const contents = patients === undefined
         ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
         : <table className="table table-striped" aria-labelledby="tableLabel">
@@ -40,7 +48,7 @@ function Patients() {
             <tbody>
                 {patients.map(p =>
                     <tr key={p.id}>
-                        <td>{p.id}</td>
+                        <td> <button onClick={(e) => console.log(e.target)}>{p.id}</button></td>
                         <td>{p.email}</td>
                         <td>{p.imie}</td>
                         <td>{p.nazwisko}</td>
