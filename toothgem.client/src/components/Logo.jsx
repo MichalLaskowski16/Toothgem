@@ -1,11 +1,11 @@
 //import React from 'react';
-import {FireFilled } from '@ant-design/icons';
+import {FaTooth } from "react-icons/fa";
 
 const Logo = () => {
     return (
         <div className="logo">
             <div className="logo-icon">
-                <FireFilled />
+                <FaTooth />
             </div>
         </div>
     

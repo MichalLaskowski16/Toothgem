@@ -35,14 +35,14 @@ function Patients() {
                 <tr>
                     <th>ID</th>
                     <th>Email</th>
-                    <th>Imiê</th>
+                    <th>Imie</th>
                     <th>Nazwisko</th>
                     <th>Pesel</th>
                     <th>Telefon</th>
                     <th>Ulica</th>
                     <th>Nr domu</th>
                     <th>Nr mieszkania</th>
-                    <th>Miejscowoœæ</th>
+                    <th>Miejscowosc</th>
                 </tr>
             </thead>
             <tbody>
@@ -65,8 +65,8 @@ function Patients() {
 
     return (
         <div>
-            <h1 id="tableLabel">Lista pacjentów</h1>
-            <p>This component demonstrates fetching data from the server.</p>
+            <h1 id="tableLabel">Lista pacjentow</h1>
+  
             {contents}
         </div>
     );

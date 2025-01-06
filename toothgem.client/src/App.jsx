@@ -1,53 +1,66 @@
 import { useState } from 'react';
-import { Button, Layout, theme } from 'antd';
+import { Button, Layout, theme, ConfigProvider } from 'antd';
 import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons';
 import Logo from './components/Logo';
 import MenuList from './components/MenuList';
 import ToggleThemeButton from './components/ToggleThemeButton';
 import { BrowserRouter as Router,Routes, Route } from "react-router-dom";
 import Patients from './Patients.jsx'
-const { Header, Content, Sider } = Layout;
+const { Header, Content, Sider, Footer } = Layout;
 
+
+const { defaultAlgorithm } = theme;
+const customAlgorithm = (seedToken) => {
+    const defaultTokens = defaultAlgorithm(seedToken);
+    return {
+        ...defaultTokens,
+        colorPrimary: '#ff5733',
+        borderRadius: 4,
+        colorBorder: '#40717d'
+    };
+};
 
 function App() {
 
     const [darkTheme, setDarkTheme] = useState(true)
     const [collapsed, setCollapsed] = useState(false)
 
-
-    const {
-        token: { colorBgContainer
-        }
-
-    } = theme.useToken();
-
-    
     const toggleTheme = () => {
         setDarkTheme(!darkTheme);
     };
   
-        return (
+    return (
+        <ConfigProvider
+            theme={{
+                algorithm: customAlgorithm,
+            }}
+        >
             <Router>
-                <Layout>
+                <Layout hasSider={ true} className="layout1">
                     <Sider collapsed={collapsed} collapsible trigger={null} className='sidebar' theme={darkTheme ? 'dark' : 'light'}>
                         <Logo />
                         <MenuList darkTheme={darkTheme} />
                         <ToggleThemeButton darkTheme={darkTheme} toggleTheme={toggleTheme} />
                     </Sider>
                     <Layout>
-                        <Header style={{ padding: 0, background: colorBgContainer }}>
+                        <Header style={{ padding: 0, background: '#fff'}}>
                             <Button className="toggle" onClick={() => setCollapsed(!collapsed)} type='text' icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />} />
                         </Header>
                         <Content>
                             <Routes>
-                                <Route exact path="/" element={<Patients />} />
+                                <Route exact path="/" element={<div>Strona glowna</div>} />
                                 <Route path="/pacjenci" element={<Patients />} />
+                                <Route path="/recepty" element={<div>Recepty</div>} />
+                                <Route path="/zwolnienia" element={<div>Zwolnienia</div>} />
+                                <Route path="/lekarze" element={<div>Lekarze</div>} />
                             </Routes>
                             
                         </Content>
+                        <Footer className='footer'>Tooth Gem ©2025 Created by PJWSTK</Footer>
                     </Layout>
                 </Layout>
             </Router>
+        </ConfigProvider>
         );
     
 }
