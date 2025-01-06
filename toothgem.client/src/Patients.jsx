@@ -30,7 +30,7 @@ function Patients() {
     //const handleClick = (e) => getPatientsById(e.target.textContent);
     const contents = patients === undefined
         ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
-        : <table className="table table-striped" aria-labelledby="tableLabel">
+        : <table>
             <thead>
                 <tr>
                     <th>ID</th>
@@ -65,7 +65,7 @@ function Patients() {
 
     return (
         <div>
-            <h1 id="tableLabel">Lista pacjentow</h1>
+            <h1>Pacjenci</h1>
   
             {contents}
         </div>

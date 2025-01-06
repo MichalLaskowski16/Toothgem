@@ -56,7 +56,7 @@ function App() {
                             </Routes>
                             
                         </Content>
-                        <Footer className='footer'>Tooth Gem ©2025 Created by PJWSTK</Footer>
+                        <Footer className='footer'>Tooth Gem &copy;2025 Created by PJWSTK</Footer>
                     </Layout>
                 </Layout>
             </Router>
