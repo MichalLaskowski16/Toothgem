@@ -1,9 +1,25 @@
 
-import { useEffect, useState } from 'react';
-
-
+import { useRef, useEffect, useState } from 'react';
+import { SearchOutlined } from '@ant-design/icons';
+import { Button, Input, Space, Table, Divider } from 'antd';
+import Highlighter from 'react-highlight-words';
+import { FloatButton } from 'antd';
+import { LuUserRoundPlus } from "react-icons/lu";
 function Patients() {
     const [patients, setPatients] = useState();
+
+    const [searchText, setSearchText] = useState('');
+    const [searchedColumn, setSearchedColumn] = useState('');
+    const searchInput = useRef(null);
+    const handleSearch = (selectedKeys, confirm, dataIndex) => {
+        confirm();
+        setSearchText(selectedKeys[0]);
+        setSearchedColumn(dataIndex);
+    };
+    const handleReset = (clearFilters) => {
+        clearFilters();
+        setSearchText('');
+    };
 
     useEffect(() => {
         getPatients();
@@ -18,6 +34,144 @@ function Patients() {
         }
     }
 
+    const getColumnSearchProps = (dataIndex) => ({
+        filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
+            <div
+                style={{
+                    padding: 8,
+                }}
+                onKeyDown={(e) => e.stopPropagation()}
+            >
+                <Input
+                    ref={searchInput}
+                    placeholder={`Search ${dataIndex}`}
+                    value={selectedKeys[0]}
+                    onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+                    onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
+                    style={{
+                        marginBottom: 8,
+                        display: 'block',
+                    }}
+                />
+                <Space>
+                    <Button
+                        type="primary"
+                        onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
+                        icon={<SearchOutlined />}
+                        size="small"
+                        style={{
+                            width: 90,
+                        }}
+                    >
+                        Search
+                    </Button>
+                    <Button
+                        onClick={() => clearFilters && handleReset(clearFilters)}
+                        size="small"
+                        style={{
+                            width: 90,
+                        }}
+                    >
+                        Reset
+                    </Button>
+                    <Button
+                        type="link"
+                        size="small"
+                        onClick={() => {
+                            confirm({
+                                closeDropdown: false,
+                            });
+                            setSearchText(selectedKeys[0]);
+                            setSearchedColumn(dataIndex);
+                        }}
+                    >
+                        Filter
+                    </Button>
+                    <Button
+                        type="link"
+                        size="small"
+                        onClick={() => {
+                            close();
+                        }}
+                    >
+                        close
+                    </Button>
+                </Space>
+            </div>
+        ),
+        filterIcon: (filtered) => (
+            <SearchOutlined
+                style={{
+                    color: filtered ? '#1677ff' : undefined,
+                }}
+            />
+        ),
+        onFilter: (value, record) =>
+            record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
+        filterDropdownProps: {
+            onOpenChange(open) {
+                if (open) {
+                    setTimeout(() => searchInput.current?.select(), 100);
+                }
+            },
+        },
+        render: (text) =>
+            searchedColumn === dataIndex ? (
+                <Highlighter
+                    highlightStyle={{
+                        backgroundColor: '#ffc069',
+                        padding: 0,
+                    }}
+                    searchWords={[searchText]}
+                    autoEscape
+                    textToHighlight={text ? text.toString() : ''}
+                />
+            ) : (
+                text
+            ),
+    });
+
+    const columns = [
+        {
+            title: 'ID',
+            dataIndex: 'id',
+            key: 'id',
+            width: '5%',
+            ...getColumnSearchProps('id'),
+            sorter: (a, b) => a.id.length - b.id.length,
+            sortDirections: ['descend', 'ascend'],
+        },
+        {
+            title: 'Imie',
+            dataIndex: 'imie',
+            key: 'imie',
+            ...getColumnSearchProps('imie'),
+        },
+        {
+            title: 'Nazwisko',
+            dataIndex: 'nazwisko',
+            key: 'nazwisko',
+            ...getColumnSearchProps('nazwisko'),
+        },
+        {
+            title: 'Email',
+            dataIndex: 'email',
+            key: 'email',
+            ...getColumnSearchProps('email'),
+        },
+        {
+            title: 'Telefon',
+            dataIndex: 'telefon',
+            ...getColumnSearchProps('telefon'),
+        },
+        {
+            title: 'Pesel',
+            dataIndex: 'pesel',
+            key: 'pesel',
+            ...getColumnSearchProps('pesel'),
+        },
+    ];
+
     /*
     async function getPatientsById(identity) {
         const response = await fetch('https://localhost:7098/api/pacjent/' + identity);
@@ -30,43 +184,11 @@ function Patients() {
     //const handleClick = (e) => getPatientsById(e.target.textContent);
     const contents = patients === undefined
         ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
-        : <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Email</th>
-                    <th>Imie</th>
-                    <th>Nazwisko</th>
-                    <th>Pesel</th>
-                    <th>Telefon</th>
-                    <th>Ulica</th>
-                    <th>Nr domu</th>
-                    <th>Nr mieszkania</th>
-                    <th>Miejscowosc</th>
-                </tr>
-            </thead>
-            <tbody>
-                {patients.map(p =>
-                    <tr key={p.id}>
-                        <td> <button onClick={(e) => console.log(e.target)}>{p.id}</button></td>
-                        <td>{p.email}</td>
-                        <td>{p.imie}</td>
-                        <td>{p.nazwisko}</td>
-                        <td>{p.pesel}</td>
-                        <td>{p.telefon}</td>
-                        <td>{p.adres.ulica}</td>
-                        <td>{p.adres.nrDomu}</td>
-                        <td>{p.adres.nrMieszkania}</td>
-                        <td>{p.adres.miejscowosc}</td>
-                    </tr>
-                )}
-            </tbody>
-        </table>;
-
+        : <Table columns={columns} dataSource={patients} />;
     return (
         <div>
-            <h1>Pacjenci</h1>
-  
+            <FloatButton icon={<LuUserRoundPlus />} type="primary" />
+            <Divider/>
             {contents}
         </div>
     );
