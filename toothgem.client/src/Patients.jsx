@@ -5,6 +5,9 @@ import { Button, Input, Space, Table, Divider } from 'antd';
 import Highlighter from 'react-highlight-words';
 import { FloatButton } from 'antd';
 import { LuUserRoundPlus } from "react-icons/lu";
+import { Link } from "react-router-dom";
+
+
 function Patients() {
     const [patients, setPatients] = useState();
 
@@ -127,7 +130,9 @@ function Patients() {
                     textToHighlight={text ? text.toString() : ''}
                 />
             ) : (
-                text
+                    dataIndex === "id" ?
+                        <Link to={"/pacjenci/" + text}> {text} </Link>
+                        : text
             ),
     });
 
@@ -179,11 +184,13 @@ function Patients() {
             const data = await response.json();
             console.log(data);
         }
+        
     }
+    
+    const handleClick = (e) => getPatientsById(e.target.textContent);
     */
-    //const handleClick = (e) => getPatientsById(e.target.textContent);
     const contents = patients === undefined
-        ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
+        ? <p><em>Loading....</em></p>
         : <Table columns={columns} dataSource={patients} />;
     return (
         <div>
