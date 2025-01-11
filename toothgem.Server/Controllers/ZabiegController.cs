@@ -1,53 +1,47 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
-using toothgem.Server.Models;
+using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
 {
+    [Route("api/zabieg")]
     [ApiController]
-    [Route("api")]
     public class ZabiegController : ControllerBase
     {
-        private readonly ToothgemdbContext _toothGemDbContext;
-        public ZabiegController(ToothgemdbContext toothGemDbContext)
+        private readonly IZabiegRepository _zabiegRepository;
+
+        public ZabiegController(IZabiegRepository zabiegRepository)
         {
-            _toothGemDbContext = toothGemDbContext;
+            _zabiegRepository = zabiegRepository;
         }
 
-        [HttpGet("/zabieg")]
-        public ActionResult GetZabiegi()
+        [HttpGet("")]
+        public async Task<ActionResult> GetZabiegi()
         {
-            var zabiegi = _toothGemDbContext.Zabiegs.ToList().Select(z => z.ToZabiegDto());
-            return Ok(zabiegi);
+            var zabiegi = await _zabiegRepository.GetAllAsync();
+            var zabiegiDto = zabiegi.Select(z => z.ToZabiegDto());
+            return Ok(zabiegiDto);
         }
 
-        [HttpPost("/zabieg")]
-        public ActionResult AddZabieg([FromBody] string nazwaZabieg, decimal cena)
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetZabiegById(int id)
         {
-            var zabieg = new Zabieg
-            {
-                Nazwa = nazwaZabieg,
-                Cena = cena
-            };
-            _toothGemDbContext.Add(zabieg);
-            _toothGemDbContext.SaveChanges();
-
-            return Ok(zabieg.ToZabiegDto());
-        }
-
-        [HttpDelete("/zabieg/{id}")]
-        public ActionResult DeleteZabieg(int id)
-        {
-            var zabieg = _toothGemDbContext.Zabiegs.FirstOrDefault(z => z.Id == id);
-
+            var zabieg = await _zabiegRepository.GetByIdAsync(id);
             if (zabieg == null)
             {
-                return NotFound();
+                return NotFound("Zabieg nie znaleziony.");
             }
+            var zabiegDto = zabieg.ToZabiegDto();
+            return Ok(zabiegDto);
+        }
 
-            _toothGemDbContext.Remove(zabieg);
-            _toothGemDbContext.SaveChanges();
-            return Ok("Zabieg został usunięty.");
+        [HttpPost("")]
+        public async Task<ActionResult> CreateZabieg(ZabiegRequestDto zabiegRequestDto)
+        {
+            var zabieg = zabiegRequestDto.ToZabieg();
+            await _zabiegRepository.CreateAsync(zabieg);
+            return Ok(zabieg.ToZabiegDto());
         }
     }
 }

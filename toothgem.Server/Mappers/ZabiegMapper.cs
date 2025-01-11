@@ -1,18 +1,24 @@
 ﻿using toothgem.Server.Dtos;
 using toothgem.Server.Models;
 
-namespace toothgem.Server.Mappers
+public static class ZabiegMapper
 {
-    public static class ZabiegMapper
+    public static Zabieg ToZabieg(this ZabiegRequestDto zabiegRequestDto)
     {
-        public static ZabiegDto ToZabiegDto(this Zabieg zabieg)
+        return new Zabieg
         {
-            return new ZabiegDto
-            {
-                Id = zabieg.Id,
-                Nazwa = zabieg.Nazwa,
-                Cena = zabieg.Cena
-            };
-        }
+            Nazwa = zabiegRequestDto.Nazwa,
+            Cena = zabiegRequestDto.Cena
+        };
+    }
+
+    public static ZabiegResponseDto ToZabiegDto(this Zabieg zabieg)
+    {
+        return new ZabiegResponseDto
+        {
+            Id = zabieg.Id,
+            Nazwa = zabieg.Nazwa,
+            Cena = zabieg.Cena
+        };
     }
 }

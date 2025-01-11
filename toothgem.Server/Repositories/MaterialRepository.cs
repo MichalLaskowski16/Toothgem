@@ -6,19 +6,27 @@ namespace toothgem.Server.Repositories
     public class MaterialRepository : IMaterialRepository
     {
         private readonly ToothgemdbContext _toothGemDbContext;
+
         public MaterialRepository(ToothgemdbContext toothGemDbContext)
         {
             _toothGemDbContext = toothGemDbContext;
         }
 
-        public Task<List<Material>> GetAllMaterialsAsync()
+        public async Task<List<Material>> GetAllAsync()
         {
-            return _toothGemDbContext.Materials.ToListAsync();
+            return await _toothGemDbContext.Materials.ToListAsync();
         }
 
-        public Task<bool> MaterialExists(int MaterialId)
+        public async Task<Material?> GetByIdAsync(int id)
         {
-            return _toothGemDbContext.Materials.AnyAsync(m => m.Id == MaterialId);
+            return await _toothGemDbContext.Materials.FirstOrDefaultAsync(m => m.Id == id);
+        }
+
+        public async Task<Material> CreateAsync(Material material)
+        {
+            await _toothGemDbContext.Materials.AddAsync(material);
+            await _toothGemDbContext.SaveChangesAsync();
+            return material;
         }
     }
 }

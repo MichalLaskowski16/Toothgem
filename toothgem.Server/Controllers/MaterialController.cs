@@ -1,53 +1,47 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
-using toothgem.Server.Models;
+using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
 {
+    [Route("api/material")]
     [ApiController]
-    [Route("api")]
     public class MaterialController : ControllerBase
     {
-        private readonly ToothgemdbContext _toothGemDbContext;
-        public MaterialController(ToothgemdbContext toothGemDbContext)
+        private readonly IMaterialRepository _materialRepository;
+
+        public MaterialController(IMaterialRepository materialRepository)
         {
-            _toothGemDbContext = toothGemDbContext;
+            _materialRepository = materialRepository;
         }
 
-        [HttpGet("/material")]
-        public ActionResult GetMaterialy()
+        [HttpGet("")]
+        public async Task<ActionResult> GetMaterials()
         {
-            var materialy = _toothGemDbContext.Materials.ToList().Select(m => m.ToMaterialDto());
-            return Ok(materialy);
+            var materials = await _materialRepository.GetAllAsync();
+            var materialsDto = materials.Select(m => m.ToMaterialDto());
+            return Ok(materialsDto);
         }
 
-        [HttpPost("/material")]
-        public ActionResult AddMaterial([FromBody] string nazwaMaterial)
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetMaterialById(int id)
         {
-            var material = new Material
-            {
-                Nazwa = nazwaMaterial
-            };
-            _toothGemDbContext.Add(material);
-            _toothGemDbContext.SaveChanges();
-
-            return Ok(material.ToMaterialDto());
-        }
-
-        [HttpDelete("/material/{id}")]
-        public ActionResult DeleteMaterial(int id)
-        {
-            var material = _toothGemDbContext.Materials.FirstOrDefault(m => m.Id == id);
-
+            var material = await _materialRepository.GetByIdAsync(id);
             if (material == null)
             {
-                return NotFound();
+                return NotFound("Materiał nie znaleziony.");
             }
+            var materialDto = material.ToMaterialDto();
+            return Ok(materialDto);
+        }
 
-            _toothGemDbContext.Remove(material);
-            _toothGemDbContext.SaveChanges();
-            return Ok("Material został usunięty.");
+        [HttpPost("")]
+        public async Task<ActionResult> CreateMaterial(MaterialRequestDto materialRequestDto)
+        {
+            var material = materialRequestDto.ToMaterial();
+            await _materialRepository.CreateAsync(material);
+            return Ok(material.ToMaterialDto());
         }
     }
 }

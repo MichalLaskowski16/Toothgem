@@ -4,7 +4,8 @@ namespace toothgem.Server.Repositories
 {
     public interface IZabiegRepository
     {
-        Task<List<Zabieg>> GetAllZabiegiAsync();
-        Task<bool> ZabiegExists(int ZabiegId);
+        Task<List<Zabieg>> GetAllAsync();
+        Task<Zabieg?> GetByIdAsync(int id);
+        Task<Zabieg> CreateAsync(Zabieg zabieg);
     }
 }

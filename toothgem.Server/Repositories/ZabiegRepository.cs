@@ -6,19 +6,27 @@ namespace toothgem.Server.Repositories
     public class ZabiegRepository : IZabiegRepository
     {
         private readonly ToothgemdbContext _toothGemDbContext;
+
         public ZabiegRepository(ToothgemdbContext toothGemDbContext)
         {
             _toothGemDbContext = toothGemDbContext;
         }
 
-        public Task<List<Zabieg>> GetAllZabiegiAsync()
+        public async Task<List<Zabieg>> GetAllAsync()
         {
-            return _toothGemDbContext.Zabiegs.ToListAsync();
+            return await _toothGemDbContext.Zabiegs.ToListAsync();
         }
 
-        public Task<bool> ZabiegExists(int ZabiegId)
+        public async Task<Zabieg?> GetByIdAsync(int id)
         {
-            return _toothGemDbContext.Zabiegs.AnyAsync(z => z.Id == ZabiegId);
+            return await _toothGemDbContext.Zabiegs.FirstOrDefaultAsync(z => z.Id == id);
+        }
+
+        public async Task<Zabieg> CreateAsync(Zabieg zabieg)
+        {
+            await _toothGemDbContext.Zabiegs.AddAsync(zabieg);
+            await _toothGemDbContext.SaveChangesAsync();
+            return zabieg;
         }
     }
 }
