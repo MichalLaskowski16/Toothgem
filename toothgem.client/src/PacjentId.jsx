@@ -48,7 +48,7 @@ function Patients() {
             direction="horizontal"
             size="middle"
             style={{
-                display: 'flex', alighItems:'start', columnGap:'20px'
+                display: 'flex', alignItems:'start', columnGap:'20px'
             }}
         >
 
