@@ -47,7 +47,7 @@ function App() {
                         <Header style={{ padding: 0, background: '#fff'}}>
                             <Button className="toggle" onClick={() => setCollapsed(!collapsed)} type='text' icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />} />
                         </Header>
-                        <Content>
+                        <Content className="content1">
                             <Routes>
                                 <Route exact path="/" element={<div>Strona glowna</div>} />
                                 <Route path="/pacjenci" element={<Patients />} />

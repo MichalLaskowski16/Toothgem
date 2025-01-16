@@ -47,6 +47,9 @@
     font-size: 1rem;
     position: relative;
 }
+
+
+
 .toggle-theme-btn {
     position: absolute;
     bottom : 30px;
@@ -63,8 +66,31 @@
 }
 
 .footer {
-    color: rgb(24, 27, 27);
     text-align: center;
-    padding: 5px;
+    padding: 2px;
     font-size: 10px;
+    margin: 0;
+    border: none;
+    outline: none;
 }
+
+button.open-btn {
+    background-color: #54dec7;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.divider1 {
+    border-color: #94a4e0;
+    margin: 20px 0;
+    opacity: 0.6;
+}
+
+

@@ -131,7 +131,7 @@ function Patients() {
                 />
             ) : (
                     dataIndex === "id" ?
-                        <Link to={"/pacjenci/" + text}> {text} </Link>
+                        <Link to={"/pacjenci/" + text}> <Button className="open-btn">{text}</Button> </Link>
                         : text
             ),
     });
@@ -175,6 +175,34 @@ function Patients() {
             key: 'pesel',
             ...getColumnSearchProps('pesel'),
         },
+        {
+            title: 'Ulica',
+            dataIndex: ['adres', 'ulica'],
+            key: 'ulica',
+            render: (adres) => adres.ulica, 
+            ...getColumnSearchProps('ulica.adres'),
+        },
+        {
+            title: 'Numer domu',
+            dataIndex: ['adres', 'nrDomu'],
+            key: 'nrDomu',
+            render: (adres) => adres.nrDomu,
+            ...getColumnSearchProps('ulica.nrDomu'),
+        },
+        {
+            title: 'Numer mieszkania',
+            dataIndex: ['adres', 'nrMieszkania'],
+            key: 'nrMieszkania',
+            render: (adres) => adres.nrMieszkania,
+            ...getColumnSearchProps('ulica.nrMieszkania'),
+        },
+        {
+            title: "Miejscowosc",
+            dataIndex: ['adres', 'miejscowosc'],
+            key: 'miejscowosc',
+            render: (adres) => adres.miejscowosc,
+            ...getColumnSearchProps('ulica.miejscowosc'),
+        },
     ];
 
     /*
@@ -191,13 +219,12 @@ function Patients() {
     */
     const contents = patients === undefined
         ? <p><em>Loading....</em></p>
-        : <Table columns={columns} dataSource={patients} />;
+        : <Table columns={columns} dataSource={patients} tableLayout="auto"  size="large"/>;
     return (
-        <div>
-            <FloatButton icon={<LuUserRoundPlus />} type="primary" />
-            <Divider/>
+        <><Divider className="divider1"/>
             {contents}
-        </div>
+            
+        </>
     );
 }
 
