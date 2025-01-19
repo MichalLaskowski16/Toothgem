@@ -25,7 +25,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<Pacjent?> GetByIdAsync(int id)
         {
-            return await _toothGemDbContext.Pacjents.Include(r => r.Adres).FirstOrDefaultAsync(p => p.Id == id);
+            return await _toothGemDbContext.Pacjents.Include(r => r.Adres).Include(w => w.Wizyta).FirstOrDefaultAsync(p => p.Id == id);
         }
     }
 }

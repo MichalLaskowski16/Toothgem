@@ -1,4 +1,6 @@
 ﻿
+using toothgem.Server.Models;
+
 namespace toothgem.Server.Dtos
 {
     public class PacjentResponseDto
@@ -19,6 +21,7 @@ namespace toothgem.Server.Dtos
 
         public AdresDto Adres { get; set; } = null!;
 
+        public virtual ICollection<WizytaResponseForPacjent> Wizyty { get; set; } = new List<WizytaResponseForPacjent>();
 
     }
 }

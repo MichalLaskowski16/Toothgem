@@ -18,6 +18,7 @@ namespace toothgem.Server.Mappers
                 Pesel = pacjentModel.Pesel,
                 Telefon = pacjentModel.Telefon,
                 Adres = pacjentModel.Adres.ToAsresDto(),
+                Wizyty = pacjentModel.Wizyta.Select(w => w.ToWizytaDtoPacjent()).ToList(),
             };
         }
 

@@ -219,7 +219,7 @@ function Patients() {
     */
     const contents = patients === undefined
         ? <p><em>Loading....</em></p>
-        : <Table columns={columns} dataSource={patients} tableLayout="auto"  size="large"/>;
+        : <Table columns={columns} dataSource={patients} tableLayout="auto" size="large" />;
     return (
         <><Divider className="divider1"/>
             {contents}
