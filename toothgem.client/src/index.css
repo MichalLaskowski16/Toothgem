@@ -70,7 +70,7 @@
     padding: 2px;
     font-size: 10px;
     margin: 0;
-    border: none;
+    border-top: 1px inset #54dec7;
     outline: none;
 }
 

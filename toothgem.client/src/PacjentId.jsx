@@ -23,25 +23,15 @@ function Patients() {
             setPatient(data);
         }
     }
-    const data = [
-        {
-            title: 'Ant Design Title 1',
-        },
-        {
-            title: 'Ant Design Title 2',
-        },
-        {
-            title: 'Ant Design Title 3',
-        },
-        {
-            title: 'Ant Design Title 4',
-        },
-    ];
 
     const contents = patient === undefined
         ? <p><em>Loading....</em></p>
         : patient;
 
+
+    const wizyty = contents["wizyty"] === undefined
+        ? new Array()
+        : contents["wizyty"]
 
     return (
         <Space
@@ -53,7 +43,7 @@ function Patients() {
         >
 
         
-            <Card style={{ padding: "5px", boxShadow:"5px 5px 5px grey", margin:"10px 10px 10px 10px" } }>
+            <Card style={{ boxShadow:"2px 2px 10px darkorange", margin:"10px 10px 10px 10px" , height:"90vh"} }>
                 &#128100; {contents["imie"]} {contents["nazwisko"]}
                 <Divider/>
                 &#128231; {contents["email"]}
@@ -65,14 +55,19 @@ function Patients() {
                 
             </Card>
 
-            <List itemLayout="horizontal" dataSource={data} renderItem={(item, index) => (
-                <List.Item>
-                    <List.Item.Meta
-                        title={<a href="https://ant.design">{item.title}</a>}
-                        description="Ant Design, a design language for background applications, is refined by Ant UED Team"
-                    />
-                </List.Item>
-            )} pagination="true" />
+
+           
+            <List header={<div style={{ textAlign: "center" }}>Wizyty</div>} style={{ backgroundColor: "white", width: "50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px aquamarine", borderRadius:"3px" }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
+                    <List.Item>
+                        <List.Item.Meta
+ 
+                            title={"#" + item.id +" "+ item.status}
+                            description={item.data.replace("T", " ") }
+                            
+                        />
+                    </List.Item>
+                )} />
+            
 
         </Space>
     );
