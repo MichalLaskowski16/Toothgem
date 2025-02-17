@@ -7,6 +7,8 @@ import ToggleThemeButton from './components/ToggleThemeButton';
 import { BrowserRouter as Router,Routes, Route } from "react-router-dom";
 import Patients from './Patients.jsx'
 import PacjentId from './PacjentId.jsx'
+import Zabiegs from './Zabiegs.jsx'
+import ZabiegId from './ZabiegId.jsx'
 const { Header, Content, Sider, Footer } = Layout;
 
 
@@ -55,6 +57,8 @@ function App() {
                                 <Route path="/recepty" element={<div>Recepty</div>} />
                                 <Route path="/zwolnienia" element={<div>Zwolnienia</div>} />
                                 <Route path="/lekarze" element={<div>Lekarze</div>} />
+                                <Route path="/zabiegi" element={<Zabiegs />} />
+                                <Route exact path="/zabiegi/:id" element={<ZabiegId />} />
                             </Routes>
                             
                         </Content>
