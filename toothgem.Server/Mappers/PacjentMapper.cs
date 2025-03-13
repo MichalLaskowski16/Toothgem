@@ -19,6 +19,7 @@ namespace toothgem.Server.Mappers
                 Telefon = pacjentModel.Telefon,
                 Adres = pacjentModel.Adres.ToAsresDto(),
                 Wizyty = pacjentModel.Wizyta.Select(w => w.ToWizytaDtoPacjent()).ToList(),
+                Recepty = pacjentModel.Recepta.Select(r=>r.ToReceptaDtoPacjent()).ToList(),
             };
         }
 

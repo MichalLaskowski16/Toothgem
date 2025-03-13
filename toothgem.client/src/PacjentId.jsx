@@ -33,6 +33,10 @@ function Patients() {
         ? new Array()
         : contents["wizyty"]
 
+    const recepty = contents["recepty"] === undefined
+        ? new Array()
+        : contents["recepty"]
+
     return (
         <Space
             direction="horizontal"
@@ -40,7 +44,7 @@ function Patients() {
             style={{
                 display: 'flex', alignItems:'start', columnGap:'20px'
             }}
-        >
+            wrap>
 
         
             <Card style={{ boxShadow:"2px 2px 10px darkorange", margin:"10px 10px 10px 10px" , height:"90vh"} }>
@@ -57,7 +61,7 @@ function Patients() {
 
 
            
-            <List header={<div style={{ textAlign: "center" }}>Wizyty</div>} style={{ backgroundColor: "white", width: "50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px aquamarine", borderRadius:"3px" }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
+            <List pagination={{pageSize:1}} header={<div style={{ textAlign: "center" }}>Wizyty</div>} style={{ backgroundColor: "white", width: "50vh", height:"50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px steelblue", borderRadius:"3px" }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
                     <List.Item>
                         <List.Item.Meta
  
@@ -66,8 +70,29 @@ function Patients() {
                             
                         />
                     </List.Item>
-                )} />
-            
+            )} />
+            <List header={<div style={{ textAlign: "center" }}>Recepty</div>} style={{ backgroundColor: "white", width: "50vh",height:"50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px MidnightBlue", borderRadius: "3px" }} itemLayout="horizontal" dataSource={recepty} size="small" renderItem={(item, index) => (
+                <List.Item>
+                    <List.Item.Meta
+
+                        title={"#" + item.id + " " + item.data}
+                        description={item.lek}
+
+                    />
+                </List.Item>
+            )} />
+
+            <Card>
+                RTG
+            </Card>
+            <Card>
+                Historia leczenia
+            </Card>
+            <Card>
+                Zwolnienia
+            </Card>
+
+
 
         </Space>
     );
