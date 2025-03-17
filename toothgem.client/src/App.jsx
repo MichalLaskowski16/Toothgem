@@ -6,6 +6,7 @@ import MenuList from './components/MenuList';
 import ToggleThemeButton from './components/ToggleThemeButton';
 import { BrowserRouter as Router,Routes, Route } from "react-router-dom";
 import Patients from './Patients.jsx'
+import NewPatient from './NewPatient.jsx'
 import PacjentId from './PacjentId.jsx'
 import Zabiegs from './Zabiegs.jsx'
 import ZabiegId from './ZabiegId.jsx'
@@ -54,6 +55,7 @@ function App() {
                                 <Route exact path="/" element={<div>Strona glowna</div>} />
                                 <Route path="/pacjenci" element={<Patients />} />
                                 <Route exact path="/pacjenci/:id" element={<PacjentId />} />
+                                <Route exact path="/pacjenci/nowy" element={<NewPatient />} />
                                 <Route path="/recepty" element={<div>Recepty</div>} />
                                 <Route path="/zwolnienia" element={<div>Zwolnienia</div>} />
                                 <Route path="/lekarze" element={<div>Lekarze</div>} />

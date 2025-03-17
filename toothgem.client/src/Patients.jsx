@@ -221,8 +221,15 @@ function Patients() {
         ? <p><em>Loading....</em></p>
         : <Table columns={columns} dataSource={patients} tableLayout="auto" size="large" />;
     return (
-        <><Divider className="divider1"/>
-            {contents}
+        <>
+        
+            <Divider className="divider1" />
+            {contents} 
+            <Space direction="horizontal" align="end" style={{ margin: "1;" }}>
+                <Link to={"/pacjenci/nowy"} style={{ margin: "0,0,0,0;" }}>
+                    <Button shape="circle" >+</Button>
+                </Link>
+            </Space>
             
         </>
     );
