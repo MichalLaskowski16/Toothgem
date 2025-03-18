@@ -94,3 +94,9 @@ button.open-btn {
 }
 
 
+.new-patient {
+    
+    align-items: center;
+    display: flex;
+    
+}
