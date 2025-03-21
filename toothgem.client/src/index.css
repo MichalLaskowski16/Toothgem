@@ -100,3 +100,21 @@ button.open-btn {
     display: flex;
     
 }
+
+.add-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 10px;
+    background: steelblue;
+    width: 50px;
+    height: 50px;
+    border: none;
+    box-shadow: 2px 2px 2px #888888;
+}
+
+.delete-button {
+    position: absolute;
+    top: 15px;
+    right: 10px;
+}

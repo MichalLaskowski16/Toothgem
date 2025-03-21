@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List } from 'antd';
+import { Divider, Space, Card, List, Button } from 'antd';
 
 
 
@@ -37,7 +37,10 @@ function Patients() {
         ? new Array()
         : contents["recepty"]
 
-    return (
+    return (<>
+        <Button danger='true' className="delete-button">
+        delete
+        </Button>
         <Space
             direction="horizontal"
             size="middle"
@@ -95,6 +98,7 @@ function Patients() {
 
 
         </Space>
+    </>
     );
 }
 

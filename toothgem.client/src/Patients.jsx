@@ -6,6 +6,7 @@ import Highlighter from 'react-highlight-words';
 import { FloatButton } from 'antd';
 import { LuUserRoundPlus } from "react-icons/lu";
 import { Link } from "react-router-dom";
+import { IoPersonAddOutline } from "react-icons/io5";
 
 
 function Patients() {
@@ -225,9 +226,10 @@ function Patients() {
         
             <Divider className="divider1" />
             {contents} 
+            
             <Space direction="horizontal" align="end" style={{ margin: "1;" }}>
                 <Link to={"/pacjenci/nowy"} style={{ margin: "0,0,0,0;" }}>
-                    <Button shape="circle" >+</Button>
+                    <Button shape="circle" className="add-button"><IoPersonAddOutline style={{color: "white"}} /></Button>
                 </Link>
             </Space>
             

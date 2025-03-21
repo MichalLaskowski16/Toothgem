@@ -1,41 +1,60 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import React from 'react';
 import { Button, Form, Input, Layout } from 'antd';
-async function onFinish(values) {
-   
-    var url = `https://localhost:7098/adres`.concat("?ulica=",values["ulica"],"&nrDomu=",values["nrdomu"],"&nrMieszkania=",values["nrmieszkania"],"&miejscowosc=",values["miejscowosc"]);
-    console.log(url)
-    var response = await fetch(url, {
-        method: 'POST',
-        headers: {"Content-Type": "application/json; charset=utf-8"}
-    });
-    const adres = await response.json()
-    console.log(adres)
-    response = await fetch(`https://localhost:7098/api/pacjent`, {
-        method: 'POST',
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: JSON.stringify({
-            "email": values["email"],
-            "haslo": values["password"],
-            "imie": values["name"],
-            "nazwisko": values["surname"],
-            "pesel": values["pesel"],
-            "telefon": values["phone"],
-            "adresId": adres["id"]
-        })
-    });
-
-    const pacjent = await response.json()
-    console.log(pacjent)
-
-};
-const onFinishFailed = (errorInfo) => {
-    console.log('Failed:', errorInfo);
-};
-
+import { useNavigate } from "react-router-dom";
 
 
 // eslint-disable-next-line react/prop-types
 function NewPatient() {
+
+    const navigateTo = useNavigate();
+
+    async function onFinish(values) {
+        var url = `https://localhost:7098/adres`.concat("?ulica=", values["ulica"], "&nrDomu=", values["nrdomu"], "&nrMieszkania=", values["nrmieszkania"], "&miejscowosc=", values["miejscowosc"]);
+
+        var response = await fetch(url, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
+        if (response.ok) {
+            const adres = await response.json()
+            console.log(adres)
+            response = await fetch(`https://localhost:7098/api/pacjent`, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({
+                    "email": values["email"],
+                    "haslo": values["password"],
+                    "imie": values["name"],
+                    "nazwisko": values["surname"],
+                    "pesel": values["pesel"],
+                    "telefon": values["phone"],
+                    "adresId": adres["id"]
+                })
+            });
+
+            if (response.ok) {
+                const pacjent = await response.json()
+                console.log(pacjent)
+                navigateTo("/pacjenci/" + pacjent["id"]);
+            } else {
+                await fetch(`https://localhost:7098/adres` + "/" + adres["id"], {
+                    method: 'DELETE',
+
+                })
+                console.log("Patient was not created.")
+            }
+
+        } else {
+
+            console.log("Adress was not created.")
+        }
+
+    };
+    const onFinishFailed = (errorInfo) => {
+        console.log('Failed:', errorInfo);
+    };
+
     return (
         <Layout style={{ alignItems: "center" } }>
             <Form 
@@ -49,7 +68,8 @@ function NewPatient() {
             style={{
                 width: 600,
                 marginTop: "100px",
-                position: "center"
+                position: "center",
+                
             }}
             initialValues={{
                 remember: true,
