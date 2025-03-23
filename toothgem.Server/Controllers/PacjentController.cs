@@ -35,6 +35,13 @@ namespace toothgem.Server.Controllers
             return Ok(pacjentDto);
         }
 
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeletePatient(int id)
+        {
+            var pacjent = await _pacjentRepository.RemoveAsync(id);
+            return Ok("Patient was successfuly removed");
+        }
+
         [HttpPost("")]
         public async Task<ActionResult> CreatePacjent(PacjentRequestDto pacjentRequestDto)
         {

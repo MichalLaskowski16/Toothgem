@@ -1,5 +1,7 @@
 ﻿
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System;
 using toothgem.Server.Models;
 
 namespace toothgem.Server.Repositories
@@ -25,7 +27,22 @@ namespace toothgem.Server.Repositories
 
         public async Task<Pacjent?> GetByIdAsync(int id)
         {
-            return await _toothGemDbContext.Pacjents.Include(r => r.Adres).Include(w => w.Wizyta).Include(l=>l.Recepta).FirstOrDefaultAsync(p => p.Id == id);
+            return await _toothGemDbContext.Pacjents.Include(r => r.Adres).Include(w => w.Wizyta).Include(l => l.Recepta).FirstOrDefaultAsync(p => p.Id == id);
+        }
+
+        public async Task<Pacjent?> RemoveAsync(int id)
+        {
+            var result = await _toothGemDbContext.Pacjents
+            .FirstOrDefaultAsync(e => e.Id == id);
+
+            if (result != null)
+            {
+                _toothGemDbContext.Pacjents.Remove(result);
+                await _toothGemDbContext.SaveChangesAsync();
+                return result;
+            }
+
+            return null;
         }
     }
 }

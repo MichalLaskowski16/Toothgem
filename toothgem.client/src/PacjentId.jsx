@@ -2,17 +2,60 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Divider, Space, Card, List, Button } from 'antd';
-
-
+import DeletePopup from './DeletePopup.jsx'
+import { useNavigate } from "react-router-dom";
 
 // eslint-disable-next-line react/prop-types
 function Patients() {
+    const navigateTo = useNavigate();
     const [patient, setPatient] = useState();
+    const [popup, setPopup] = useState({
+        show: false,
+        id: null,
+    });
     const { id } = useParams(); 
 
     useEffect(() => {
         getPatient();
     }, []);
+
+
+    const handleDelete = (id) => {
+        setPopup({
+            show: true,
+            id,
+        });
+    };
+
+    const handleDeleteFalse = () => {
+        setPopup({
+            show: false,
+            id: null,
+        });
+    };
+
+    const handleDeleteTrue = () => {
+        if (popup.show && popup.id) {
+            setPopup({
+                show: false,
+                id: null,
+            });
+            deletePatient()
+        }
+    };
+
+    async function deletePatient() {
+        var url = `https://localhost:7098/api/pacjent/${id}`;
+        const response = await fetch(url,
+            {
+                method: 'DELETE',
+                headers: { "Content-Type": "application/json; charset=utf-8", 'Accept': 'application/json' },
+            });
+        if (response.ok) {
+            console.log("Pacjent zostal usuniety.");
+            navigateTo("/pacjenci/");
+        }
+    }
 
     async function getPatient() {
         var url = `https://localhost:7098/api/pacjent/${id}`;
@@ -38,7 +81,7 @@ function Patients() {
         : contents["recepty"]
 
     return (<>
-        <Button danger='true' className="delete-button">
+        <Button danger='true' className="delete-button" onClick={() => handleDelete(id)}>
         delete
         </Button>
         <Space
@@ -98,6 +141,12 @@ function Patients() {
 
 
         </Space>
+        {popup.show && (
+            <DeletePopup
+                handleDeleteTrue={handleDeleteTrue}
+                handleDeleteFalse={handleDeleteFalse}
+            />
+        )}
     </>
     );
 }
