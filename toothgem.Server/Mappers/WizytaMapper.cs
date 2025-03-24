@@ -12,6 +12,7 @@ namespace toothgem.Server.Mappers
                 Data = wizytaModel.Data,
                 Status = wizytaModel.Status,
                 Pacjent = wizytaModel.Pacjent,
+                Opis = wizytaModel.Opis,
                 Placowka = wizytaModel.Placowka,
                 Pracownik = wizytaModel.Pracownik
             };
@@ -24,6 +25,7 @@ namespace toothgem.Server.Mappers
                 Id = wizytaModel.Id,
                 Data = wizytaModel.Data,
                 Status = wizytaModel.Status,
+                Opis = wizytaModel.Opis
             };
         }
 
@@ -34,6 +36,7 @@ namespace toothgem.Server.Mappers
             {
                 Data = wizytaModel.Data,
                 Status = wizytaModel.Status,
+                Opis = wizytaModel.Opis,
                 PacjentId = wizytaModel.PacjentId,
                 PracownikId = wizytaModel.PracownikId,
                 PlacowkaId = wizytaModel.PlacowkaId

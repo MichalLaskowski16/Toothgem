@@ -10,6 +10,7 @@ public partial class Zabieg
     public string Nazwa { get; set; } = null!;
 
     public decimal Cena { get; set; }
+    public string Opis { get; set; } = null!;
 
     public virtual ICollection<WizytaZabiegi> WizytaZabiegis { get; set; } = new List<WizytaZabiegi>();
 }

@@ -16,6 +16,7 @@ public partial class Wizytum
     public int PlacowkaId { get; set; }
 
     public string Status { get; set; } = null!;
+    public string Opis { get; set; } = null!;
 
     public virtual ICollection<Faktura> Fakturas { get; set; } = new List<Faktura>();
 

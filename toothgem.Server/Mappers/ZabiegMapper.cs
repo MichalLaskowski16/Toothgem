@@ -8,7 +8,8 @@ public static class ZabiegMapper
         return new Zabieg
         {
             Nazwa = zabiegRequestDto.Nazwa,
-            Cena = zabiegRequestDto.Cena
+            Cena = zabiegRequestDto.Cena,
+            Opis = zabiegRequestDto.Opis
         };
     }
 
@@ -18,7 +19,8 @@ public static class ZabiegMapper
         {
             Id = zabieg.Id,
             Nazwa = zabieg.Nazwa,
-            Cena = zabieg.Cena
+            Cena = zabieg.Cena,
+            Opis = zabieg.Opis
         };
     }
 }

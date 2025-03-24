@@ -157,6 +157,12 @@ function Zabiegs() {
             key: 'cena',
             ...getColumnSearchProps('cena'),
         },
+        {
+            title: 'Opis',
+            dataIndex: 'opis',
+            key: 'opis',
+            ...getColumnSearchProps('opis'),
+        },
     ];
 
     /*

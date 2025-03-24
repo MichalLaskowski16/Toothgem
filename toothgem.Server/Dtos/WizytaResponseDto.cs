@@ -9,6 +9,7 @@ namespace toothgem.Server.Dtos
         public DateTime Data { get; set; }
 
         public string Status { get; set; } = null!;
+        public string Opis { get; set; } = null!;
 
         public virtual Pacjent Pacjent { get; set; } = null!;
 

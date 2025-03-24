@@ -14,6 +14,7 @@ namespace toothgem.Server.Dtos
         public int PlacowkaId { get; set; }
 
         public string Status { get; set; } = null!;
+        public string Opis { get; set; } = null!;
 
     }
 }
