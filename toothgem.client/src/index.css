@@ -113,6 +113,16 @@ button.open-btn {
     box-shadow: 2px 2px 2px #888888;
 }
 
+.edit-button {
+    position: absolute;
+    top: 15px;
+    right: 100px;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
 .delete-button {
     position: absolute;
     top: 15px;

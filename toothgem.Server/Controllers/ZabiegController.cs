@@ -43,5 +43,25 @@ namespace toothgem.Server.Controllers
             await _zabiegRepository.CreateAsync(zabieg);
             return Ok(zabieg.ToZabiegDto());
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdateZabieg(int id, ZabiegRequestDto zabiegRequestDto)
+        {
+            var existingZabieg = await _zabiegRepository.GetByIdAsync(id);
+            if (existingZabieg == null)
+            {
+                return NotFound("Zabieg nie znaleziony.");
+            }
+
+            var updatedZabieg = zabiegRequestDto.ToZabieg();
+
+            existingZabieg.Nazwa = updatedZabieg.Nazwa;
+            existingZabieg.Cena = updatedZabieg.Cena;
+            existingZabieg.Opis = updatedZabieg.Opis;
+
+            await _zabiegRepository.UpdateAsync(existingZabieg);
+
+            return Ok(existingZabieg.ToZabiegDto());
+        }
     }
 }

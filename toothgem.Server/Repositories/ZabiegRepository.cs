@@ -28,5 +28,12 @@ namespace toothgem.Server.Repositories
             await _toothGemDbContext.SaveChangesAsync();
             return zabieg;
         }
+
+        public async Task<Zabieg> UpdateAsync(Zabieg zabieg)
+        {
+            _toothGemDbContext.Zabiegs.Update(zabieg);
+            await _toothGemDbContext.SaveChangesAsync();
+            return zabieg;
+        }
     }
 }
