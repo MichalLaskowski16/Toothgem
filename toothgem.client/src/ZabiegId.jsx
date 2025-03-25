@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List } from 'antd';
+import { Card, Space } from 'antd';
 
-
-
-// eslint-disable-next-line react/prop-types
 function Zabiegs() {
-    const [zabieg, setZabieg] = useState();
+    const [zabieg, setZabieg] = useState(null);
     const { id } = useParams();
 
     useEffect(() => {
@@ -14,65 +11,28 @@ function Zabiegs() {
     }, []);
 
     async function getZabieg() {
-        var url = `https://localhost:7098/api/zabieg/${id}`;
+        const url = `https://localhost:7098/api/zabieg/${id}`;
         const response = await fetch(url);
         if (response.ok) {
             const data = await response.json();
-            console.log(data);
             setZabieg(data);
         }
     }
-    const data = [
-        {
-            title: 'Ant Design Title 1',
-        },
-        {
-            title: 'Ant Design Title 2',
-        },
-        {
-            title: 'Ant Design Title 3',
-        },
-        {
-            title: 'Ant Design Title 4',
-        },
-    ];
 
-    const contents = zabieg === undefined
-        ? <p><em>Loading....</em></p>
-        : zabieg;
-
+    if (!zabieg) {
+        return <p><em>Loading...</em></p>;
+    }
 
     return (
-        <Space
-            direction="horizontal"
-            size="middle"
-            style={{
-                display: 'flex', alignItems: 'start', columnGap: '20px'
-            }}
-        >
-
-
-            <Card style={{ padding: "5px", boxShadow: "5px 5px 5px grey", margin: "10px 10px 10px 10px" }}>
-                &#128100; {contents["imie"]} {contents["nazwisko"]}
-                <Divider />
-                &#128231; {contents["email"]}
-                <Divider />&#128222; {contents["telefon"]}<Divider />
-                &#127968; {contents["adres"] && contents["adres"]["ulica"] ? contents["adres"]["ulica"] : ''} {contents["adres"] && contents["adres"]["nrDomu"] ? contents["adres"]["nrDomu"] : ''}
-                /{contents["adres"] && contents["adres"]["nrMieszkania"] ? contents["adres"]["nrMieszkania"] : ''}, {contents["adres"] && contents["adres"]["miejscowosc"] ? contents["adres"]["miejscowosc"] : ''}
-                <Divider />
-                &#128271;: {contents["pesel"]}
-
+        <Space direction="vertical" style={{ width: '100%', padding: '20px' }}>
+            <Card
+                title={zabieg.nazwa}
+                bordered={false}
+                style={{ width: '100%', boxShadow: "2px 2px 10px steelblue", borderRadius: "3px" }}
+            >
+                <p><strong>Cena:</strong> {zabieg.cena} PLN</p>
+                <p><strong>Opis:</strong> {zabieg.opis}</p>
             </Card>
-
-            <List itemLayout="horizontal" dataSource={data} renderItem={(item, index) => (
-                <List.Item>
-                    <List.Item.Meta
-                        title={<a href="https://ant.design">{item.title}</a>}
-                        description="Ant Design, a design language for background applications, is refined by Ant UED Team"
-                    />
-                </List.Item>
-            )} pagination="true" />
-
         </Space>
     );
 }

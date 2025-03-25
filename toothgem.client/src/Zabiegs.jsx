@@ -2,10 +2,8 @@ import { useRef, useEffect, useState } from 'react';
 import { SearchOutlined } from '@ant-design/icons';
 import { Button, Input, Space, Table, Divider } from 'antd';
 import Highlighter from 'react-highlight-words';
-import { FloatButton } from 'antd';
-import { LuUserRoundPlus } from "react-icons/lu";
 import { Link } from "react-router-dom";
-
+import { IoMdAdd } from "react-icons/io";
 
 function Zabiegs() {
     const [zabiegs, setZabiegs] = useState();
@@ -165,24 +163,19 @@ function Zabiegs() {
         },
     ];
 
-    /*
-    async function getZabiegsById(identity) {
-        const response = await fetch('https://localhost:7098/api/zabieg/' + identity);
-        if (response.ok) {
-            const data = await response.json();
-            console.log(data);
-        }
-        
-    }
-    
-    const handleClick = (e) => getZabiegsById(e.target.textContent);
-    */
     const contents = zabiegs === undefined
         ? <p><em>Loading....</em></p>
         : <Table columns={columns} dataSource={zabiegs} tableLayout="auto" size="large" />;
     return (
-        <><Divider className="divider1" />
+        <>
+            <Divider className="divider1" />
             {contents}
+
+            <Space direction="horizontal" align="end" style={{ margin: "1;" }}>
+                <Link to={"/zabiegi/nowy"} style={{ margin: "0,0,0,0;" }}>
+                    <Button shape="circle" className="add-button"><IoMdAdd style={{ color: "white" }} /></Button>
+                </Link>
+            </Space>
 
         </>
     );
