@@ -4,11 +4,12 @@ import { useParams } from 'react-router-dom';
 import { Divider, Space, Card, List, Button } from 'antd';
 import DeletePopup from './DeletePopup.jsx'
 import { useNavigate } from "react-router-dom";
-
+import { Link } from "react-router-dom";
 // eslint-disable-next-line react/prop-types
 function Patients() {
     const navigateTo = useNavigate();
     const [patient, setPatient] = useState();
+    
     const [popup, setPopup] = useState({
         show: false,
         id: null,
@@ -82,8 +83,13 @@ function Patients() {
 
     return (<>
         <Button danger='true' className="delete-button" onClick={() => handleDelete(id)}>
-        delete
+        Delete
         </Button>
+        <Link to={`/pacjenci/${contents['id']}/edycja`} style={{ margin: "0,0,0,0;" }}>
+            <Button type="primary" className="edit-button" style={{ marginLeft: '10px' }}>
+                Edit
+            </Button>
+        </Link>
         <Space
             direction="horizontal"
             size="middle"

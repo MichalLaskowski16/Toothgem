@@ -141,4 +141,17 @@ button.open-btn {
     right: 40%;
 }
 
+.editing-input {
+    width: 60%;
+    margin: 10px 10px 10px 50px;
+    
+}
 
+.editing-label {
+    margin: 10px;
+}
+
+.editing-button {
+    margin: 10px 10px 10px 500px;
+
+}

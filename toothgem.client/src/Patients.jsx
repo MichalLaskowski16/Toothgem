@@ -229,7 +229,7 @@ function Patients() {
             
             <Space direction="horizontal" align="end" style={{ margin: "1;" }}>
                 <Link to={"/pacjenci/nowy"} style={{ margin: "0,0,0,0;" }}>
-                    <Button shape="circle" className="add-button"><IoPersonAddOutline style={{color: "white"}} /></Button>
+                    <Button  className="add-button"><IoPersonAddOutline style={{color: "white"}} /></Button>
                 </Link>
             </Space>
             
