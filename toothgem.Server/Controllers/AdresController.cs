@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
 using toothgem.Server.Models;
 using toothgem.Server.Repositories;
@@ -56,6 +57,25 @@ namespace toothgem.Server.Controllers
             _toothGemDbContext.Remove(adres);
             _toothGemDbContext.SaveChanges();
             return Ok("Adres został usunięty.");
+        }
+
+        [HttpPut("/adres/{id}")]
+        public async Task<ActionResult> UpdateAdres(int id, string ulica, int nrDomu, int nrMieszkania, string miejscowosc)
+        {
+            var existingAdres = await _adresRepository.GetByIdAsync(id);
+            if (existingAdres == null)
+            {
+                return NotFound("Adres nie znaleziony.");
+            }
+
+            existingAdres.Ulica = ulica;
+            existingAdres.NrDomu = nrDomu;
+            existingAdres.NrMieszkania = nrMieszkania;
+            existingAdres.Miejscowosc = miejscowosc;
+
+            await _adresRepository.UpdateAsync(existingAdres);
+
+            return Ok(existingAdres.ToAsresDto());
         }
     }
 }

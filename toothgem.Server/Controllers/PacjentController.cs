@@ -52,5 +52,24 @@ namespace toothgem.Server.Controllers
 
 
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdatePacjent(int id, PacjentRequestDto pacjentRequestDto)
+        {
+            var existingPacjent= await _pacjentRepository.GetByIdAsync(id);
+            if (existingPacjent == null)
+            {
+                return NotFound("Pacjent nie znaleziony.");
+            }
+
+            existingPacjent.Imie = pacjentRequestDto.Imie;
+            existingPacjent.Nazwisko = pacjentRequestDto.Nazwisko;
+            existingPacjent.Email = pacjentRequestDto.Email;
+            existingPacjent.Telefon = pacjentRequestDto.Telefon;
+
+            await _pacjentRepository.UpdateAsync(existingPacjent);
+
+            return Ok(existingPacjent);
+        }
     }
 }

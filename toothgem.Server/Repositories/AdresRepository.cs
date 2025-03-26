@@ -21,6 +21,18 @@ namespace toothgem.Server.Repositories
             return _toothGemDbContext.Adres.ToListAsync();
         }
 
+        public async Task<Adre> UpdateAsync(Adre adres)
+        {
+            _toothGemDbContext.Adres.Update(adres);
+            await _toothGemDbContext.SaveChangesAsync();
+            return adres;
+        }
+
+        public async Task<Adre?> GetByIdAsync(int id)
+        {
+            return await _toothGemDbContext.Adres.FirstOrDefaultAsync(z => z.Id == id);
+        }
+
 
     }
 }

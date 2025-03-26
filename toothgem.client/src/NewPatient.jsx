@@ -88,7 +88,8 @@ function NewPatient() {
                         type: 'email',
                         max: 50
                     },
-                ]}
+                    ]}
+                
             >
                 <Input />
             </Form.Item>

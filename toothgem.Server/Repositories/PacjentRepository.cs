@@ -44,5 +44,12 @@ namespace toothgem.Server.Repositories
 
             return null;
         }
+
+        public async Task<Pacjent> UpdateAsync(Pacjent pacjent)
+        {
+            _toothGemDbContext.Pacjents.Update(pacjent);
+            await _toothGemDbContext.SaveChangesAsync();
+            return pacjent;
+        }
     }
 }

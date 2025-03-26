@@ -8,11 +8,12 @@ import { useEffect, useState } from 'react';
 function EditPatient() {
 
     const navigateTo = useNavigate();
-    const [patient, setPatient] = useState();
+    const [adresId, setAdresId] = useState(null);
+    const [form] = Form.useForm();
 
     useEffect(() => {
         getPatient();
-    }, []);
+    }, [form]);
 
     const { id } = useParams(); 
 
@@ -22,36 +23,31 @@ function EditPatient() {
         if (response.ok) {
             const data = await response.json();
             console.log(data);
-            setPatient(data);
+            form.setFieldsValue(data);
+            setAdresId(data.adres.id);
         }
     }
 
-    const contents = patient === undefined
-        ? <p><em>Loading....</em></p>
-        : patient;
-
-
-
     async function onFinish(values) {
-        var url = `https://localhost:7098/adres`.concat("?ulica=", values["ulica"], "&nrDomu=", values["nrdomu"], "&nrMieszkania=", values["nrmieszkania"], "&miejscowosc=", values["miejscowosc"]);
-
+        var url = `https://localhost:7098/adres/${adresId}`.concat("?ulica=", values["adres"]["ulica"], "&nrDomu=", values["adres"]["nrDomu"], "&nrMieszkania=", values["adres"]["nrMieszkania"], "&miejscowosc=", values["adres"]["miejscowosc"]);
+        console.log(url)
         var response = await fetch(url, {
-            method: 'POST',
+            method: 'PUT',
             headers: { "Content-Type": "application/json; charset=utf-8" }
         });
         if (response.ok) {
             const adres = await response.json()
             console.log(adres)
-            response = await fetch(`https://localhost:7098/api/pacjent`, {
-                method: 'POST',
+            response = await fetch(`https://localhost:7098/api/pacjent/${id}`, {
+                method: 'PUT',
                 headers: { "Content-Type": "application/json; charset=utf-8" },
                 body: JSON.stringify({
                     "email": values["email"],
-                    "haslo": values["password"],
-                    "imie": values["name"],
-                    "nazwisko": values["surname"],
+                    "haslo": "1",
+                    "imie": values["imie"],
+                    "nazwisko": values["nazwisko"],
                     "pesel": values["pesel"],
-                    "telefon": values["phone"],
+                    "telefon": values["telefon"],
                     "adresId": adres["id"]
                 })
             });
@@ -59,46 +55,168 @@ function EditPatient() {
             if (response.ok) {
                 const pacjent = await response.json()
                 console.log(pacjent)
+                console.log('tutaj')
                 navigateTo("/pacjenci/" + pacjent["id"]);
             } else {
-                await fetch(`https://localhost:7098/adres` + "/" + adres["id"], {
-                    method: 'DELETE',
-
-                })
-                console.log("Patient was not created.")
+                console.log("Patient connot be updated.")
             }
 
         } else {
 
-            console.log("Adress was not created.")
+            console.log("Adress connot be updated.")
         }
 
     };
 
 
-    return (<div >
-        <p><label><b>Edytuj dane klienta</b></label></p>
-        <p><label className="editing-label">Email</label></p>
-        <p><Input value={contents.email} className="editing-input" name="email"></Input></p>
+    return  (
+        <Layout style={{ alignItems: "center" }}>
+            <Form
+                form={form}
+                name="basic"
+                labelCol={{
+                    span: 8,
+                }}
+                wrapperCol={{
+                    span: 16,
+                }}
+                style={{
+                    width: 600,
+                    marginTop: "100px",
+                    position: "center",
 
-        <p><label className="editing-label">Imie</label></p>
-        <p>   <Input value={contents.imie} className="editing-input" name="imie" ></Input></p>
-        <p><label className="editing-label">Nazwisko</label></p>
-        <p><Input value={contents.nazwisko} className="editing-input" name="nazwisko"></Input></p>
-        <p><label className="editing-label">Telefon</label></p>
-         <p> <Input value={contents.telefon} className="editing-input" name="telefon"></Input></p>
-        <p><Button className="editing-button">Edytuj dane klienta</Button></p>
-        <p><label className="editing-label">Ulica</label> </p>
-        <p><Input className="editing-input" value={contents["adres"] && contents["adres"]["ulica"] ? contents["adres"]["ulica"] : ''} /> </p>
-        <p><label className="editing-label">Nr domu</label></p>
-        <p><Input className="editing-input" value={contents["adres"] && contents["adres"]["nrDomu"] ? contents["adres"]["nrDomu"] : ''} /> </p>
-        <p><label className="editing-label">Nr mieszkania</label></p>
-        <p><Input className="editing-input" value={contents["adres"] && contents["adres"]["nrMieszkania"] ? contents["adres"]["nrMieszkania"] : ''} /> </p>
-        <p><label className="editing-label">Miejscowosc</label></p>
-        <p><Input className="editing-input" value={contents["adres"] && contents["adres"]["miejscowosc"] ? contents["adres"]["miejscowosc"] : ''} /> </p>
-        <Button className="editing-button">Edytuj dane kontaktowe</Button>
-    </div>
+                }}
+
+                autoComplete="on"
+                onFinish={onFinish}
+            >
+                <Form.Item
+                    label="Email"
+                    name="email"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Poprawny adres Email jest wymagany!',
+                            type: 'email',
+                            max: 50
+                        },
+                    ]}
+                    
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Imie"
+                    name="imie"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Imie jest wymagane!',
+                            max: 25,
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Nazwisko"
+                    name="nazwisko"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Nazwisko jest wymagane!',
+                            max: 25,
+
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Telefon"
+                    name="telefon"
+                    rules={[
+                        {
+                            required: true,
+                            message: '9 cyfrowy numer telefonu jest wymagany!',
+                            pattern: new RegExp(/^(?:\d{9})$/),
+
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Ulica"
+                    name={["adres", "ulica"]}
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Podaj nazwe ulicy.',
+                            max: 30
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Nr Domu"
+                    name={["adres", "nrDomu"]}
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Podaj numer budynku.',
+
+
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Nr Mieszkania"
+                    name={["adres", "nrMieszkania"] }
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Podaj numer mieszkania.',
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+                <Form.Item
+                    label="Miejscowosc"
+                    name={["adres", "miejscowosc"]}
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Podaj miejsowosc.',
+                            max: 35
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+
+
+
+                <Form.Item label={null}>
+                    <Button type="primary" htmlType="submit">
+                        Submit
+                    </Button>
+                </Form.Item>
+            </Form>
+        </Layout>
     );
+    
 }
 
 export default EditPatient;

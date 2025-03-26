@@ -6,5 +6,7 @@ namespace toothgem.Server.Repositories
     {
         Task<List<Adre>> GetAllAdressesAsync();
         Task<bool> AdresExists(int AdresId);
+        Task<Adre> UpdateAsync(Adre adres);
+        Task<Adre?> GetByIdAsync(int id);
     }
 }
