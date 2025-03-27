@@ -28,5 +28,11 @@ namespace toothgem.Server.Repositories
             await _toothGemDbContext.SaveChangesAsync();
             return material;
         }
+        public async Task<Material> UpdateAsync(Material material)
+        {
+            _toothGemDbContext.Materials.Update(material);
+            await _toothGemDbContext.SaveChangesAsync();
+            return material;
+        }
     }
 }

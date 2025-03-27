@@ -7,7 +7,7 @@ import { FaBookMedical } from "react-icons/fa";
 import { FaSyringe } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { GiMedicines } from "react-icons/gi";
-
+import { FaTooth } from "react-icons/fa";
 
 
 const MenuList = ({ darkTheme}) => {
@@ -18,7 +18,8 @@ const MenuList = ({ darkTheme}) => {
             <Menu.Item key="recepty" icon={<GiMedicines />}>Recepty <Link to="/recepty" /></Menu.Item>
             <Menu.Item key="zwolnienia" icon={<FaHouseMedicalCircleCheck />}>Zwolnienia L4 <Link to="/zwolnienia" /></Menu.Item>
             <Menu.Item key="lekarze" icon={<FaUserDoctor />}>Lekarze <Link to="/lekarze" /></Menu.Item>
-            <Menu.Item key="zabiegi" icon={<FaSyringe />}>Zabiegi <Link to="/zabiegi" /></Menu.Item>
+            <Menu.Item key="zabiegi" icon={<FaTooth />}>Zabiegi <Link to="/zabiegi" /></Menu.Item>
+            <Menu.Item key="materialy" icon={<FaSyringe />}>Materialy <Link to="/materialy" /></Menu.Item>
             <Menu.SubMenu key="subtasks" icon={<BarsOutlined />} title="Tasks">
                 <Menu.Item key="task-1">Task 1</Menu.Item>
             </Menu.SubMenu>

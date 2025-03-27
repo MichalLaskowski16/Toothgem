@@ -43,5 +43,23 @@ namespace toothgem.Server.Controllers
             await _materialRepository.CreateAsync(material);
             return Ok(material.ToMaterialDto());
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdateMaterial(int id, MaterialRequestDto materialRequestDto)
+        {
+            var existingMaterial = await _materialRepository.GetByIdAsync(id);
+            if (existingMaterial == null)
+            {
+                return NotFound("Material nie znaleziony.");
+            }
+
+            var updatedMaterial = materialRequestDto.ToMaterial();
+
+            existingMaterial.Nazwa = updatedMaterial.Nazwa;
+
+            await _materialRepository.UpdateAsync(existingMaterial);
+
+            return Ok(existingMaterial.ToMaterialDto());
+        }
     }
 }

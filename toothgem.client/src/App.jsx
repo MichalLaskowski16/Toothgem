@@ -12,6 +12,9 @@ import PacjentId from './PacjentId.jsx'
 import Zabiegs from './Zabiegs.jsx'
 import ZabiegId from './ZabiegId.jsx'
 import ZabiegNew from './ZabiegNew.jsx'
+import Materials from './Materials.jsx'
+import MaterialId from './MaterialId.jsx'
+import MaterialNew from './MaterialNew.jsx'
 const { Header, Content, Sider, Footer } = Layout;
 
 
@@ -65,6 +68,9 @@ function App() {
                                 <Route path="/zabiegi" element={<Zabiegs />} />
                                 <Route exact path="/zabiegi/:id" element={<ZabiegId />} />
                                 <Route exact path="/zabiegi/nowy" element={<ZabiegNew />} />
+                                <Route path="/materialy" element={<Materials />} />
+                                <Route exact path="/materialy/:id" element={<MaterialId />} />
+                                <Route exact path="/materialy/nowy" element={<MaterialNew />} />
                             </Routes>
                             
                         </Content>
