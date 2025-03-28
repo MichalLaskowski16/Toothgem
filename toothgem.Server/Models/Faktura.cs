@@ -15,7 +15,7 @@ public partial class Faktura
 
     public int Vat { get; set; }
 
-    public decimal Nip { get; set; }
+    public int Nip { get; set; }
 
     public int WizytaId { get; set; }
 

@@ -21,6 +21,8 @@ builder.Services.AddScoped<IPracownikRepository, PracownikRepository>();
 builder.Services.AddScoped<IPacjentRepository, PacjentRepository>();
 builder.Services.AddScoped<IZabiegRepository, ZabiegRepository>();
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
+builder.Services.AddScoped<IParagonRepository, ParagonRepository>();
+builder.Services.AddScoped<IFakturaRepository, FakturaRepository>();
 
 var app = builder.Build();
 
