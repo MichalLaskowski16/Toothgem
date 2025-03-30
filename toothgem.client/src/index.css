@@ -103,15 +103,18 @@ button.open-btn {
 
 .add-button {
     position: absolute;
-    top: 10px;
+    top: 25px;
     right: 10px;
     padding: 10px;
     background: steelblue;
-    width: 50px;
-    height: 50px;
+    width: 90px;
+    height: 30px;
     border: none;
     box-shadow: 2px 2px 2px #888888;
+
 }
+
+
 
 .edit-button {
     position: absolute;

@@ -19,7 +19,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<List<Faktura>> GetAllAsync()
         {
-            return await _toothGemDbContext.Fakturas.ToListAsync();
+            return await _toothGemDbContext.Fakturas.Include(w => w.Wizyta).ThenInclude(p=>p.Pacjent).ToListAsync();
         }
 
         public async Task<Faktura?> GetByIdAsync(int id)

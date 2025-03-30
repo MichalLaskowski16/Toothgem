@@ -22,7 +22,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<List<Paragon>> GetAllAsync()
         {
-            return await _toothGemDbContext.Paragons.ToListAsync();
+            return await _toothGemDbContext.Paragons.Include(p=> p.Wizyta).ThenInclude(b=>b.Pacjent).ToListAsync();
         }
 
         public async Task<Paragon?> GetByIdAsync(int id)

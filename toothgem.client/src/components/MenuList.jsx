@@ -21,8 +21,8 @@ const MenuList = ({ darkTheme}) => {
             <Menu.Item key="zabiegi" icon={<FaTooth />}>Zabiegi <Link to="/zabiegi" /></Menu.Item>
             <Menu.Item key="materialy" icon={<FaSyringe />}>Materialy <Link to="/materialy" /></Menu.Item>
             <Menu.SubMenu key="subtasks" icon={<BarsOutlined />} title="Dokumenty">
-                <Menu.Item key="task-1">Paragony</Menu.Item>
-                <Menu.Item key="task-2">Faktury</Menu.Item>
+                <Menu.Item key="task-1">Paragony <Link to="/paragony" /></Menu.Item>
+                <Menu.Item key="task-2">Faktury <Link to="/faktury" /></Menu.Item>
             </Menu.SubMenu>
         </Menu>
     );
