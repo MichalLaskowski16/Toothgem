@@ -18,6 +18,7 @@ import MaterialNew from './MaterialNew.jsx'
 import Paragony from './Paragony.jsx'
 import Faktury from './Faktury.jsx'
 import Wizyty from './components/Wizyty.jsx'
+import WizytaId from './WizytaId';
 const { Header, Content, Sider, Footer } = Layout;
 
 
@@ -62,6 +63,7 @@ function App() {
                             <Routes>
                                 <Route exact path="/" element={<Wizyty />} />
                                 <Route exact path="/wizyty" element={<Wizyty />} />
+                                <Route exact path="/wizyty/:id" element={<WizytaId />} />
                                 <Route path="/pacjenci" element={<Patients />} />
                                 <Route exact path="/pacjenci/:id" element={<PacjentId />} />
                                 <Route exact path="/pacjenci/:id/edycja" element={<EditPatient />} />
