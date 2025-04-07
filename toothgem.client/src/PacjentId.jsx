@@ -115,10 +115,14 @@ function Patients() {
            
             <List pagination={{pageSize:1}} header={<div style={{ textAlign: "center" }}>Wizyty</div>} style={{ backgroundColor: "white", width: "50vh", height:"50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px steelblue", borderRadius:"3px" }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
                     <List.Item>
-                        <List.Item.Meta
- 
-                            title={"#" + item.id +" "+ item.status}
-                            description={item.data.replace("T", " ") }
+                    <List.Item.Meta
+
+                        title={
+                            <Link to={"/wizyty/" + item.id}>
+                                <Button >{item.status}</Button>
+                            </Link>
+                        }
+                        description={item.data.replace("T", " ") }
                             
                         />
                     </List.Item>
