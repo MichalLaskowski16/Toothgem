@@ -12,7 +12,8 @@ builder.Services.AddControllers().AddNewtonsoftJson(options => { options.Seriali
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContext<ToothgemdbContext>(options => {
+builder.Services.AddDbContext<ToothgemdbContext>(options =>
+{
     options.UseSqlServer(builder.Configuration.GetConnectionString("AZURE_SQL_CONNECTIONSTRING"));
 });
 
@@ -24,6 +25,7 @@ builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<IParagonRepository, ParagonRepository>();
 builder.Services.AddScoped<IFakturaRepository, FakturaRepository>();
 builder.Services.AddScoped<IWizytaRepository, WizytaRepository>();
+builder.Services.AddScoped<IZwolnienieRepository, ZwolnienieRepository>();
 
 var app = builder.Build();
 

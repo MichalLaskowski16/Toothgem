@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using toothgem.Server.Models;
+
+namespace toothgem.Server.Repositories
+{
+    public class ZwolnienieRepository : IZwolnienieRepository
+    {
+        private readonly ToothgemdbContext _toothGemDbContext;
+        public ZwolnienieRepository(ToothgemdbContext toothGemDbContext)
+        {
+            _toothGemDbContext = toothGemDbContext;
+        }
+        public async Task<Zwolnienie> CreateAsync(Zwolnienie zwolnienie)
+        {
+            await _toothGemDbContext.Zwolnienies.AddAsync(zwolnienie);
+            await _toothGemDbContext.SaveChangesAsync();
+            return zwolnienie;
+        }
+
+        public async Task<List<Zwolnienie>> GetAllAsync()
+        {
+            return await _toothGemDbContext.Zwolnienies.ToListAsync();
+        }
+
+        public async Task<Zwolnienie?> GetByIdAsync(int id)
+        {
+            return await _toothGemDbContext.Zwolnienies.FirstOrDefaultAsync(z => z.Id == id);
+        }
+
+        public async Task<Zwolnienie?> RemoveAsync(int id)
+        {
+            var result = await _toothGemDbContext.Zwolnienies
+            .FirstOrDefaultAsync(z => z.Id == id);
+
+            if (result != null)
+            {
+                _toothGemDbContext.Zwolnienies.Remove(result);
+                await _toothGemDbContext.SaveChangesAsync();
+                return result;
+            }
+
+            return null;
+        }
+
+        public async Task<Zwolnienie> UpdateAsync(Zwolnienie zwolnienie)
+        {
+            _toothGemDbContext.Zwolnienies.Update(zwolnienie);
+            await _toothGemDbContext.SaveChangesAsync();
+            return zwolnienie;
+        }
+    }
+}
