@@ -7,6 +7,7 @@ namespace toothgem.Server.Repositories
         Task<List<Material>> GetAllAsync();
         Task<Material?> GetByIdAsync(int id);
         Task<Material> CreateAsync(Material material);
+        Task<Material?> RemoveAsync(int id);
         Task<Material> UpdateAsync(Material material);
     }
 }

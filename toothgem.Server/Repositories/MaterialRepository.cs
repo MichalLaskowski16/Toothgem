@@ -28,6 +28,21 @@ namespace toothgem.Server.Repositories
             await _toothGemDbContext.SaveChangesAsync();
             return material;
         }
+        public async Task<Material?> RemoveAsync(int id)
+        {
+            var result = await _toothGemDbContext.Materials
+            .FirstOrDefaultAsync(z => z.Id == id);
+
+            if (result != null)
+            {
+                _toothGemDbContext.Materials.Remove(result);
+                await _toothGemDbContext.SaveChangesAsync();
+                return result;
+            }
+
+            return null;
+        }
+
         public async Task<Material> UpdateAsync(Material material)
         {
             _toothGemDbContext.Materials.Update(material);

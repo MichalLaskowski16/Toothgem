@@ -7,6 +7,7 @@ namespace toothgem.Server.Repositories
         Task<List<Zabieg>> GetAllAsync();
         Task<Zabieg?> GetByIdAsync(int id);
         Task<Zabieg> CreateAsync(Zabieg zabieg);
+        Task<Zabieg?> RemoveAsync(int id);
         Task<Zabieg> UpdateAsync(Zabieg zabieg);
     }
 }
