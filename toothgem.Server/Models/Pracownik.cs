@@ -31,7 +31,7 @@ public partial class Pracownik
 
     public virtual ICollection<LekarzSpecjalizacja> LekarzSpecjalizacjas { get; set; } = new List<LekarzSpecjalizacja>();
 
-    public virtual ICollection<Receptum> Recepta { get; set; } = new List<Receptum>();
+    public virtual ICollection<Recepta> Recepta { get; set; } = new List<Recepta>();
 
     public virtual Rola Rola { get; set; } = null!;
 

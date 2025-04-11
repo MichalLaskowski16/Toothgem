@@ -23,7 +23,7 @@ public partial class Pacjent
 
     public virtual Adre Adres { get; set; } = null!;
 
-    public virtual ICollection<Receptum> Recepta { get; set; } = new List<Receptum>();
+    public virtual ICollection<Recepta> Recepta { get; set; } = new List<Recepta>();
 
     public virtual ICollection<Rtg> Rtgs { get; set; } = new List<Rtg>();
 

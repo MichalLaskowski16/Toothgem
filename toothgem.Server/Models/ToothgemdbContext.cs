@@ -39,7 +39,7 @@ public partial class ToothgemdbContext : DbContext
 
     public virtual DbSet<Pracownik> Pracowniks { get; set; }
 
-    public virtual DbSet<Receptum> Recepta { get; set; }
+    public virtual DbSet<Recepta> Recepta { get; set; }
 
     public virtual DbSet<Rola> Rolas { get; set; }
 
@@ -360,7 +360,7 @@ public partial class ToothgemdbContext : DbContext
                 .HasConstraintName("Pracownik_Rola");
         });
 
-        modelBuilder.Entity<Receptum>(entity =>
+        modelBuilder.Entity<Recepta>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("Recepta_pk");
 

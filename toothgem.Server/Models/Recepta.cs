@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace toothgem.Server.Models;
 
-public partial class Receptum
+public partial class Recepta
 {
     public int Id { get; set; }
 

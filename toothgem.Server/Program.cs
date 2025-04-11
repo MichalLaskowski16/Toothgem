@@ -26,6 +26,7 @@ builder.Services.AddScoped<IParagonRepository, ParagonRepository>();
 builder.Services.AddScoped<IFakturaRepository, FakturaRepository>();
 builder.Services.AddScoped<IWizytaRepository, WizytaRepository>();
 builder.Services.AddScoped<IZwolnienieRepository, ZwolnienieRepository>();
+builder.Services.AddScoped<IReceptaRepository, ReceptaRepository>();
 
 var app = builder.Build();
 
