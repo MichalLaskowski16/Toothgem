@@ -15,7 +15,7 @@ namespace toothgem.Server.Controllers
             _pracownikRepository = pracownikRepository;
         }
 
-        [HttpGet("/pracownik")]
+        [HttpGet("/api/pracownik")]
         public async Task<ActionResult> GetPracownik()
         {
             var pracownicy = await _pracownikRepository.GetAllAsync();
@@ -23,7 +23,7 @@ namespace toothgem.Server.Controllers
             return Ok(pracownicyDto);
         }
 
-        [HttpGet("/pracownik/{id}")]
+        [HttpGet("/api/pracownik/{id}")]
         public async Task<ActionResult> GetPracownikById(int id)
         {
             var pracownik = await _pracownikRepository.GetByIdAsync(id);
@@ -31,7 +31,7 @@ namespace toothgem.Server.Controllers
             return Ok(pracownikDto);
         }
 
-        [HttpPost("/pracownik")]
+        [HttpPost("/api/pracownik")]
         public async Task<ActionResult> CreatePracownik(PracownikRequestDto pracownikRequestDto )
         {
             var pracownik = pracownikRequestDto.ToPracownik();
