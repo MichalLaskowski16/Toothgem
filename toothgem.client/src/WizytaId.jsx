@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Divider, Space, Card, List, Button, Dropdown, message, Typography } from 'antd';
 import DeletePopup from './DeletePopup.jsx'
 import { useNavigate, Link } from "react-router-dom";
 import { Col, Row } from 'antd';
 import { FcLeave } from "react-icons/fc";
+import { PiToothLight } from "react-icons/pi";
 
 
 
@@ -15,12 +16,32 @@ function WizytaId() {
     const { id } = useParams(); 
     const navigateTo = useNavigate();
     const [appointment, setAppointment] = useState();
-    
+    const [selectedTooth, setSelectedTooth] = useState(null);
 
     const handleButtonClick = e => {
-        message.info('Click on left button.');
-        console.log('click left button', e);
+        message.info(`Wizyta ${items[e.key - 1]["label"]}`);
+        updateAppointmentStatus(items[e.key - 1]["label"])
     };
+
+    async function updateAppointmentStatus(status) {
+        var updatedAppointment = {
+            "data": appointment.data,
+            "pacjentId": appointment.pacjentId,
+            "pracownikId": appointment.pracownikId,
+            "placowkaId": appointment.placowkaId,
+            "status": status,
+            "opis": appointment.opis
+
+        };
+        var url = `https://localhost:7098/api/wizyta/${id}`;
+         await fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedAppointment),
+        });
+         
+        getAppointment();
+    }
 
     async function getAppointment() {
         var url = `https://localhost:7098/api/wizyta/${id}`;
@@ -61,31 +82,42 @@ function WizytaId() {
 
 
     if (!appointment) {
-        return <div>�adowanie danych wizyty...</div>;
+        return <div>Ładowanie danych wizyty...</div>;
     }
 
     const medicalHistory = appointment["historiaMedycznas"].map((h, index) => (
         <div key={h.id || index}>
-            <p>{h.opis}</p>
+            <p>{h.opis} <Button shape="circle" size="small" type="text" onClick={() => message.info('Usun historie medyczna')}>&#x1F6AB;</Button></p>
             <p>&#129463; {h.zab.nazwa}, {h.zab["prawoLewo"]}, {h.zab["goraDol"]}</p>
         </div>
     ));
 
     const zabiegi = appointment["wizytaZabiegis"].map((h, index) => (
         <div key={h.id || index}>
-            <p>&#128300; <b>{h.zabieg.nazwa}</b> <button onClick={() => message.info('Usun wizyte')}>X</button></p>
+            <p>&#128300; <b>{h.zabieg.nazwa}</b> <Button shape="circle" size="small" type="text" onClick={() => message.info('Usun zabieg')}>&#x1F6AB;</Button></p>
             <p>&#129463; {h.zab.nazwa}, {h.zab["prawoLewo"]}, {h.zab["goraDol"]}</p>
             <p>&#128270; {h.zabieg.opis}</p>
             <p>&#128184; {h.ilosc} x {h.zabieg.cena} PLN</p>
         </div>
     ));
 
+    const faktury = appointment["fakturas"].map((f, index) => (
+        <div key={f.id || index}>
+            <Link to={"/faktury/" + f.id }> {f.sygnatura}</Link>
+        </div>
+    ));
+
+    const paragony = appointment["paragons"].map((f, index) => (
+        <div key={f.id || index}>
+            <Link to={"/paragony/" + f.id}> {f.sygnatura}</Link>
+        </div>
+    ));
 
     return (
         <>
-            <Row gutter={6} justify="start" align="top">
-                <Col span={4}>
-                    <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px 10px 10px 10px", height: "50vh" }}>
+            <Row gutter={[16, 16]} justify="start" align="top">
+                <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                    <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', marginTop: "10px", marginLeft: "10px", height: '50vh', overflow: 'hidden' }} bodyStyle={{ height: '100%',overflowY: 'auto', padding: '16px'}}>
                         &#128210; {appointment["status"]}
                         <Divider />
                         &#128358; {appointment["data"].replace("T", " ")}
@@ -97,9 +129,11 @@ function WizytaId() {
                         &#x1F4D1; {appointment["opis"]}
                     </Card>
                 </Col>
-                <Col span={6}>
-                    <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px", height: "50vh" }}>
-                        <Link to={"/pacjenci/" + appointment["pacjent"]["id"]}><Button type="primary" style={{ backgroundColor: '#9869ff', borderColor: '#9869ff' }}>&#128103; {appointment["pacjent"]["imie"] + " " + appointment["pacjent"]["nazwisko"]}</Button></Link>
+                <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                    <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', marginTop: "10px", height: "50vh", overflow: 'hidden' }} bodyStyle={{ height: '100%', overflowY: 'auto', padding: '16px' }}>
+                        <p style={{ textAlign: "center",}}>&#x1F680; Akcje</p>
+                        <Divider />
+                        <Link to={"/pacjenci/" + appointment["pacjent"]["id"]}><Button type="primary" style={{ backgroundColor: '#9869ff', borderColor: '#9869ff', width: '100%', fontSize: 'clamp(8px, 2.5vw, 12px)' }}>&#128103; {appointment["pacjent"]["imie"] + " " + appointment["pacjent"]["nazwisko"]}</Button></Link>
                         <Divider />
                         <Dropdown menu={menuProps}>
                             <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>
@@ -107,17 +141,27 @@ function WizytaId() {
                             </Button>
                         </Dropdown>
                         <Divider />
+                        <Button type="primary" style={{ backgroundColor: '#69b4ff', borderColor: '#69b4ff', marginRight:'10px' }}>
+                            Paragon
+                        </Button>
+                        <Button type="primary" style={{ backgroundColor: '#ff6969', borderColor: '#ff6969', marginTop: '10px' }}>
+                            Faktura
+                        </Button>
+                        <Divider />
+                        {faktury}
+                        <Divider />
+                        {paragony}
                     </Card>
                 </Col>
-                <Col span={5}>
-                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", width: "35vh", height: "50vh", margin: "10px 10px 10px 10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory} size="small" renderItem={(item, index) => (
+                <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item}
                         </List.Item>
                     )} />
                 </Col>
-                <Col span={6}>
-                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", width: "35vh", height: "50vh", margin: "10px 10px 10px 10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi} size="small" renderItem={(item, index) => (
+                <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item }
                         </List.Item>
@@ -126,7 +170,56 @@ function WizytaId() {
 
                 </Col>
             </Row>
-            
+            <Row>
+                <Col span={24}>
+                    <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px" }}>
+                        <Button disabled={selectedTooth === null ? true : false} type="primary" style={{ marginRight:'10px' }}>Dodaj historie medyczna</Button>
+                        <Button disabled={selectedTooth ===null? true : false}>Dodaj zabieg</Button>
+                        <Divider></Divider>
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(1px, 1vw, 6px)', transform: 'rotate(180deg)', margin:'20px' }}>
+                                {Array.from({ length: 16 }).map((_, tooth) => (
+                                    <button
+                                        key={tooth}
+                                        style={{
+                                            width: '40px',
+                                            height: '50px',
+                                            borderRadius: '50% 50% 0 0',
+                                            border: selectedTooth === tooth ? '#a8dee0' : '2px solid #ccc',
+                                            transform: 'rotate(180deg)', 
+                                            cursor: 'pointer',
+                                            backgroundColor: selectedTooth === tooth ? '#a8dee0' : '#fff' 
+                                        }}
+                                        onClick={() => setSelectedTooth((prev) => (prev === tooth ? null : tooth))}
+                                    >
+                                        {tooth + 1}
+                                    </button>
+                                ))}
+                            </div>
+
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(1px, 1vw, 6px)', transform: 'rotate(180deg)' }}>
+                                {Array.from({ length: 16 }).map((_, tooth) => (
+                                    <button
+                                        key={tooth+17}
+                                        style={{
+                                            width: '40px',
+                                            height: '50px',
+                                            borderRadius: '0 0 50% 50%',
+                                            backgroundColor: selectedTooth === tooth + 17 ? '#a8dee0' : '#fff',
+                                            border: selectedTooth === tooth + 17 ? '#a8dee0' : '2px solid #ccc',
+                                            transform: 'rotate(180deg)', 
+                                            cursor: 'pointer'
+                                        }}
+                                        onClick={() => setSelectedTooth((prev) => (prev === tooth + 17 ? null : tooth + 17))}
+                                    >
+                                        {tooth + 17}
+                                    </button>
+                                ))}
+                            </div>
+                   
+                    </Card>
+                </Col>
+            </Row>
+          
         </>
     );
 
