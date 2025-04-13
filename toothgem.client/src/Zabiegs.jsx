@@ -5,7 +5,7 @@ import Highlighter from 'react-highlight-words';
 import { Link } from "react-router-dom";
 import { IoMdAdd } from "react-icons/io";
 
-function ZabiegId() {
+function Zabiegs() {
     const [zabiegs, setZabiegs] = useState();
 
     const [searchText, setSearchText] = useState('');
@@ -181,4 +181,4 @@ function ZabiegId() {
     );
 }
 
-export default ZabiegId;
+export default Zabiegs;

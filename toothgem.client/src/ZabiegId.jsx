@@ -4,7 +4,7 @@ import { Divider, Space, Card, Button, Input } from 'antd';
 import { useNavigate } from "react-router-dom";
 import DeletePopup from './DeletePopup.jsx';
 
-function Zabiegs() {
+function ZabiegId() {
     const [zabieg, setZabieg] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
     const [editedZabieg, setEditedZabieg] = useState({});
@@ -145,4 +145,4 @@ function Zabiegs() {
     );
 }
 
-export default Zabiegs;
+export default ZabiegId;
