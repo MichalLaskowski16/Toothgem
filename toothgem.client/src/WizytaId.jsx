@@ -13,7 +13,7 @@ import Dokument from './Dokument.jsx'
 
 const style = { background: '#0092ff', padding: '8px 0' };
 function WizytaId() {
-    const { id } = useParams(); 
+    const { id } = useParams();
     const navigateTo = useNavigate();
     const [visible, setVisible] = useState(false);
     const [appointment, setAppointment] = useState();
@@ -40,12 +40,12 @@ function WizytaId() {
 
         };
         var url = `https://localhost:7098/api/wizyta/${id}`;
-         await fetch(url, {
+        await fetch(url, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(updatedAppointment),
         });
-         
+
         getAppointment();
     }
 
@@ -84,7 +84,25 @@ function WizytaId() {
         getAppointment();
     }, []);
 
+    async function deleteInvoice(fid) {
+        console.log(fid);
+        var response = await fetch(`https://localhost:7098/api/faktura/${fid}`, {
+            method: 'DELETE',
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
 
+        window.location.reload();
+    }
+
+    async function deleteReceipt(rid) {
+        console.log(rid);
+        var response = await fetch(`https://localhost:7098/api/paragon/${rid}`, {
+            method: 'DELETE',
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
+
+        window.location.reload();
+    }
 
 
     if (!appointment) {
@@ -109,13 +127,13 @@ function WizytaId() {
 
     const faktury = appointment["fakturas"].map((f, index) => (
         <div key={f.id || index}>
-            <Link to={"/faktury/" + f.id }> {f.sygnatura}</Link>
+            <Link to={"/faktury/" + f.id}> {f.sygnatura}</Link> <Button size="small" type="text" onClick={() => deleteInvoice(f.id)}>&#x1F6AB; </Button>
         </div>
     ));
 
     const paragony = appointment["paragons"].map((f, index) => (
         <div key={f.id || index}>
-            <Link to={"/paragony/" + f.id}> {f.sygnatura}</Link>
+            <Link to={"/paragony/" + f.id}> {f.sygnatura}</Link><Button size="small" type="text" onClick={() => deleteReceipt(f.id)}>&#x1F6AB; </Button>
         </div>
     ));
 
