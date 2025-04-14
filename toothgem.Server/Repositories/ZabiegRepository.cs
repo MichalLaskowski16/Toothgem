@@ -29,6 +29,21 @@ namespace toothgem.Server.Repositories
             return zabieg;
         }
 
+        public async Task<Zabieg?> RemoveAsync(int id)
+        {
+            var result = await _toothGemDbContext.Zabiegs
+            .FirstOrDefaultAsync(z => z.Id == id);
+
+            if (result != null)
+            {
+                _toothGemDbContext.Zabiegs.Remove(result);
+                await _toothGemDbContext.SaveChangesAsync();
+                return result;
+            }
+
+            return null;
+        }
+
         public async Task<Zabieg> UpdateAsync(Zabieg zabieg)
         {
             _toothGemDbContext.Zabiegs.Update(zabieg);

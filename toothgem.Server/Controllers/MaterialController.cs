@@ -44,6 +44,13 @@ namespace toothgem.Server.Controllers
             return Ok(material.ToMaterialDto());
         }
 
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteMaterial(int id)
+        {
+            var material = await _materialRepository.RemoveAsync(id);
+            return Ok("Material pomyslnie usuniety.");
+        }
+
         [HttpPut("{id}")]
         public async Task<ActionResult> UpdateMaterial(int id, MaterialRequestDto materialRequestDto)
         {

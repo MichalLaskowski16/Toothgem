@@ -1,17 +1,27 @@
-﻿
-using toothgem.Server.Dtos;
+﻿using toothgem.Server.Dtos;
 using toothgem.Server.Models;
 
 namespace toothgem.Server.Mappers
 {
     public static class PlacowkaMapper
     {
-        public static PlacowkaDto ToPlacowkaDto(this Placowka placowkaModel)
+        public static PlacowkaResponseDto ToPlacowkaDto(this Placowka placowkaModel)
         {
-            return new PlacowkaDto
+            return new PlacowkaResponseDto
             {
                 Id = placowkaModel.Id,
                 Nazwa = placowkaModel.Nazwa
+
+            };
+        }
+
+        public static Placowka ToPlacowka(this PlacowkaRequestDto placowkaModel)
+        {
+            return new Placowka
+            {
+
+                Nazwa = placowkaModel.Nazwa
+
             };
         }
     }

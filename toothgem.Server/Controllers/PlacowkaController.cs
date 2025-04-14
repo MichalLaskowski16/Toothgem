@@ -1,53 +1,72 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
-using toothgem.Server.Models;
+using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
 {
-    public class PlacowkaController:ControllerBase
+    [Route("api/placowka")]
+    [ApiController]
+    public class PlacowkaController : ControllerBase
     {
-        private readonly ToothgemdbContext _toothGemDbContext;
-        public PlacowkaController(ToothgemdbContext toothGemDbContext)
+        private readonly IPlacowkaRepository _placowkaRepository;
+
+        public PlacowkaController(IPlacowkaRepository placowkaRepository)
         {
-            _toothGemDbContext = toothGemDbContext;
+            _placowkaRepository = placowkaRepository;
         }
 
-        [HttpGet("/placowka")]
-        public ActionResult GetPlacowki()
+        [HttpGet("")]
+        public async Task<ActionResult> GetPlacowki()
         {
-            var placowki = _toothGemDbContext.Placowkas.ToList().Select(s => s.ToPlacowkaDto());
-            return Ok(placowki);
+            var placowki = await _placowkaRepository.GetAllAsync();
+            var placowkiDto = placowki.Select(z => z.ToPlacowkaDto());
+            return Ok(placowkiDto);
         }
 
-        [HttpPost("/placowka")]
-        public ActionResult AddPlacowka(string nazwaPlacowka)
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetPlacowkaById(int id)
         {
-            var placowka = new Placowka
+            var placowka = await _placowkaRepository.GetByIdAsync(id);
+            if (placowka == null)
             {
-                Nazwa = nazwaPlacowka
-            };
-            _toothGemDbContext.Add(placowka);
-            _toothGemDbContext.SaveChanges();
+                return NotFound("Placowka nie znaleziona.");
+            }
+            var placowkaDto = placowka.ToPlacowkaDto();
+            return Ok(placowkaDto);
+        }
 
-
+        [HttpPost("")]
+        public async Task<ActionResult> CreatePlacowka(PlacowkaRequestDto placowkaRequestDto)
+        {
+            var placowka = placowkaRequestDto.ToPlacowka();
+            await _placowkaRepository.CreateAsync(placowka);
             return Ok(placowka.ToPlacowkaDto());
         }
 
-
-        [HttpDelete("/placowka/{id}")]
-        public ActionResult DeletePlacowka(int id)
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeletePlacowka(int id)
         {
+            var placowka = await _placowkaRepository.RemoveAsync(id);
+            return Ok("Placowka pomyslnie usunieta.");
+        }
 
-            var placowka = _toothGemDbContext.Placowkas.FirstOrDefault(s => s.Id == id);
-
-            if (placowka == null)
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdatePlacowka(int id, PlacowkaRequestDto placowkaRequestDto)
+        {
+            var existingPlacowka = await _placowkaRepository.GetByIdAsync(id);
+            if (existingPlacowka == null)
             {
-                return NotFound();
+                return NotFound("Placowka nie znaleziona.");
             }
 
-            _toothGemDbContext.Remove(placowka);
-            _toothGemDbContext.SaveChanges();
-            return Ok("Placowka została usunięta.");
+            var updatedPlacowka = placowkaRequestDto.ToPlacowka();
+
+            existingPlacowka.Nazwa = updatedPlacowka.Nazwa;
+
+            await _placowkaRepository.UpdateAsync(existingPlacowka);
+
+            return Ok(existingPlacowka.ToPlacowkaDto());
         }
     }
 }

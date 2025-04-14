@@ -12,6 +12,9 @@ import PacjentId from './PacjentId.jsx'
 import Zabiegs from './Zabiegs.jsx'
 import ZabiegId from './ZabiegId.jsx'
 import ZabiegNew from './ZabiegNew.jsx'
+import Placowkas from './Placowkas.jsx'
+import PlacowkaId from './PlacowkaId.jsx'
+import PlacowkaNew from './PlacowkaNew.jsx'
 import Materials from './Materials.jsx'
 import MaterialId from './MaterialId.jsx'
 import MaterialNew from './MaterialNew.jsx'
@@ -19,6 +22,7 @@ import Paragony from './Paragony.jsx'
 import Faktury from './Faktury.jsx'
 import Wizyty from './components/Wizyty.jsx'
 import WizytaId from './WizytaId';
+import WizytaNew from './WizytaNew.jsx'
 const { Header, Content, Sider, Footer } = Layout;
 
 
@@ -64,6 +68,7 @@ function App() {
                                 <Route exact path="/" element={<Wizyty />} />
                                 <Route exact path="/wizyty" element={<Wizyty />} />
                                 <Route exact path="/wizyty/:id" element={<WizytaId />} />
+                                <Route exact path="/wizyty/nowy" element={<WizytaNew />} />
                                 <Route path="/pacjenci" element={<Patients />} />
                                 <Route exact path="/pacjenci/:id" element={<PacjentId />} />
                                 <Route exact path="/pacjenci/:id/edycja" element={<EditPatient />} />
@@ -71,6 +76,9 @@ function App() {
                                 <Route path="/recepty" element={<div>Recepty</div>} />
                                 <Route path="/zwolnienia" element={<div>Zwolnienia</div>} />
                                 <Route path="/lekarze" element={<div>Lekarze</div>} />
+                                <Route path="/placowki" element={<Placowkas />} />
+                                <Route exact path="/placowki/:id" element={<PlacowkaId />} />
+                                <Route exact path="/placowki/nowy" element={<PlacowkaNew />} />
                                 <Route path="/zabiegi" element={<Zabiegs />} />
                                 <Route exact path="/zabiegi/:id" element={<ZabiegId />} />
                                 <Route exact path="/zabiegi/nowy" element={<ZabiegNew />} />
