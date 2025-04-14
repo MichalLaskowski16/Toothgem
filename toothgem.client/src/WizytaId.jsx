@@ -137,7 +137,7 @@ function WizytaId() {
                         <Divider />
                         <Dropdown menu={menuProps}>
                             <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>
-                                STATUS WIZYTY                          
+                                STATUS WIZYTYY                          
                             </Button>
                         </Dropdown>
                         <Divider />
