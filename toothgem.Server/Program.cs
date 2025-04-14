@@ -28,7 +28,7 @@ builder.Services.AddScoped<IFakturaRepository, FakturaRepository>();
 builder.Services.AddScoped<IWizytaRepository, WizytaRepository>();
 builder.Services.AddScoped<IZwolnienieRepository, ZwolnienieRepository>();
 builder.Services.AddScoped<IReceptaRepository, ReceptaRepository>();
-
+builder.Logging.AddConsole();
 var app = builder.Build();
 
 app.UseDefaultFiles();
@@ -43,6 +43,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseDeveloperExceptionPage();
 }
 
 app.UseHttpsRedirection();

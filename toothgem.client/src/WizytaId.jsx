@@ -6,7 +6,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { Col, Row } from 'antd';
 import { FcLeave } from "react-icons/fc";
 import { PiToothLight } from "react-icons/pi";
-
+import Dokument from './Dokument.jsx'
 
 
 
@@ -15,6 +15,7 @@ const style = { background: '#0092ff', padding: '8px 0' };
 function WizytaId() {
     const { id } = useParams(); 
     const navigateTo = useNavigate();
+    const [visible, setVisible] = useState(false);
     const [appointment, setAppointment] = useState();
     const [selectedTooth, setSelectedTooth] = useState(null);
 
@@ -22,6 +23,11 @@ function WizytaId() {
         message.info(`Wizyta ${items[e.key - 1]["label"]}`);
         updateAppointmentStatus(items[e.key - 1]["label"])
     };
+
+
+    useEffect(() => {
+        console.log("isVisible changed: ", visible);
+    }, [visible]);
 
     async function updateAppointmentStatus(status) {
         var updatedAppointment = {
@@ -114,7 +120,7 @@ function WizytaId() {
     ));
 
     return (
-        <>
+        <> 
             <Row gutter={[16, 16]} justify="start" align="top">
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
                     <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', marginTop: "10px", marginLeft: "10px", height: '50vh', overflow: 'hidden' }} bodyStyle={{ height: '100%',overflowY: 'auto', padding: '16px'}}>
@@ -137,15 +143,12 @@ function WizytaId() {
                         <Divider />
                         <Dropdown menu={menuProps}>
                             <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>
-                                STATUS WIZYTYY                          
+                                STATUS WIZYTY                         
                             </Button>
                         </Dropdown>
                         <Divider />
-                        <Button type="primary" style={{ backgroundColor: '#69b4ff', borderColor: '#69b4ff', marginRight:'10px' }}>
-                            Paragon
-                        </Button>
-                        <Button type="primary" style={{ backgroundColor: '#ff6969', borderColor: '#ff6969', marginTop: '10px' }}>
-                            Faktura
+                        <Button type="primary" style={{ backgroundColor: '#69b4ff', borderColor: '#69b4ff', marginRight: '10px' }} onClick={() => { setVisible(true);} }>
+                            Dokument
                         </Button>
                         <Divider />
                         {faktury}
@@ -219,7 +222,7 @@ function WizytaId() {
                     </Card>
                 </Col>
             </Row>
-          
+            <Dokument zabiegi={appointment["wizytaZabiegis"]} isVisible={visible} onCancel={() => setVisible(false)} appointment={ id} />
         </>
     );
 
