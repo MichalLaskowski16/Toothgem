@@ -6,7 +6,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { Col, Row } from 'antd';
 import { FcLeave } from "react-icons/fc";
 import { PiToothLight } from "react-icons/pi";
-import Dokument from './Dokument.jsx'
+import Dokument from './Dokument.jsx';
+import NewMedicalHistory from './NewMedicalHistory.jsx';
 
 
 
@@ -16,6 +17,7 @@ function WizytaId() {
     const { id } = useParams();
     const navigateTo = useNavigate();
     const [visible, setVisible] = useState(false);
+    const [visibleMH, setVisibleMH] = useState(false);
     const [appointment, setAppointment] = useState();
     const [selectedTooth, setSelectedTooth] = useState(null);
 
@@ -194,7 +196,7 @@ function WizytaId() {
             <Row>
                 <Col span={24}>
                     <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px" }}>
-                        <Button disabled={selectedTooth === null ? true : false} type="primary" style={{ marginRight:'10px' }}>Dodaj historie medyczna</Button>
+                        <Button disabled={selectedTooth === null ? true : false} type="primary" style={{ marginRight: '10px' }} onClick={() => { setVisibleMH(true); }}>Dodaj historie medyczna</Button>
                         <Button disabled={selectedTooth ===null? true : false}>Dodaj zabieg</Button>
                         <Divider></Divider>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(1px, 1vw, 6px)', transform: 'rotate(180deg)', margin:'20px' }}>
@@ -240,7 +242,8 @@ function WizytaId() {
                     </Card>
                 </Col>
             </Row>
-            <Dokument zabiegi={appointment["wizytaZabiegis"]} isVisible={visible} onCancel={() => setVisible(false)} appointment={ id} />
+            <Dokument zabiegi={appointment["wizytaZabiegis"]} isVisible={visible} onCancel={() => setVisible(false)} appointment={id} />
+            <NewMedicalHistory tooth={selectedTooth} isVisible={visibleMH} onCancel={() => setVisibleMH(false)} appointment={id} />
         </>
     );
 

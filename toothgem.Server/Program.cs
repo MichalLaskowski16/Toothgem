@@ -28,6 +28,7 @@ builder.Services.AddScoped<IFakturaRepository, FakturaRepository>();
 builder.Services.AddScoped<IWizytaRepository, WizytaRepository>();
 builder.Services.AddScoped<IZwolnienieRepository, ZwolnienieRepository>();
 builder.Services.AddScoped<IReceptaRepository, ReceptaRepository>();
+builder.Services.AddScoped<IHistoriaMedycznaRepository, HistoriaMedycznaRepository>();
 builder.Logging.AddConsole();
 var app = builder.Build();
 
