@@ -167,7 +167,7 @@ function WizytaId() {
                             </Button>
                         </Dropdown>
                         <Divider />
-                        <Button type="primary" style={{ backgroundColor: '#69b4ff', borderColor: '#69b4ff', marginRight: '10px' }} onClick={() => { setVisible(true);} }>
+                        <Button type="primary" style={{ backgroundColor: '#69b4ff', borderColor: '#69b4ff', marginRight: '10px' }} onClick={() => { setVisible(true); }} disabled={zabiegi.length===0}>
                             Dokument
                         </Button>
                         <Divider />
