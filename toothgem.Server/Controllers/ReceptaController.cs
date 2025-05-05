@@ -38,7 +38,7 @@ namespace toothgem.Server.Controllers
             return Ok(receptaDto);
         }
         [HttpPost("")]
-        public async Task<IActionResult> CreateRecepta(ReceptaRequestDto receptaRequestDto)
+        public async Task<IActionResult> CreateRecepta([FromBody] ReceptaRequestDto receptaRequestDto)
         {
             var recepta = receptaRequestDto.ToRecepta();
             await _receptaRepository.CreateAsync(recepta);
