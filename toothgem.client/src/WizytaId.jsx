@@ -206,14 +206,14 @@ function WizytaId() {
                     </Card>
                 </Col>
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
-                    <List pagination={{ pageSize: 6 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory.reverse()} size="small" renderItem={(item, index) => (
+                    <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory.reverse()} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item}
                         </List.Item>
                     )} />
                 </Col>
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
-                    <List pagination={{ pageSize: 6 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi.reverse()} size="small" renderItem={(item, index) => (
+                    <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi.reverse()} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item }
                         </List.Item>
