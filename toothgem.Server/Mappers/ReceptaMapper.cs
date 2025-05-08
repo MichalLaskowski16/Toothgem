@@ -12,7 +12,8 @@ namespace toothgem.Server.Mappers
                 Id = receptaModel.Id,
                 Data = receptaModel.Data,
                 Lek = receptaModel.Lek,
-
+                PacjentId = receptaModel.PacjentId,
+                PracownikId = receptaModel.PracownikId
             };
         }
 
