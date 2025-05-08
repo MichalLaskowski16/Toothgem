@@ -19,5 +19,19 @@ namespace toothgem.Server.Repositories
             return historiaMedyczna;
 
         }
+
+        public async Task<HistoriaMedyczna?> RemoveAsync(int id)
+        {
+            var result = await _toothGemDbContext.HistoriaMedycznas.FirstOrDefaultAsync(e => e.Id == id);
+
+            if (result != null)
+            {
+                _toothGemDbContext.HistoriaMedycznas.Remove(result);
+                await _toothGemDbContext.SaveChangesAsync();
+                return result;
+            }
+
+            return null;
+        }
     }
 }

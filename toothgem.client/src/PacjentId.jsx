@@ -1,7 +1,8 @@
+﻿/* eslint-disable no-undef */
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List, Button } from 'antd';
+import { Divider, Space, Card, List, Button, Row, Col, Image } from 'antd';
 import DeletePopup from './DeletePopup.jsx'
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -9,7 +10,8 @@ import { Link } from "react-router-dom";
 function Patients() {
     const navigateTo = useNavigate();
     const [patient, setPatient] = useState();
-    
+    const [image, setImage] = useState();
+
     const [popup, setPopup] = useState({
         show: false,
         id: null,
@@ -19,6 +21,15 @@ function Patients() {
     useEffect(() => {
         getPatient();
     }, []);
+
+
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setImage(file);
+            
+        }
+    };
 
 
     const handleDelete = (id) => {
@@ -81,6 +92,54 @@ function Patients() {
         ? new Array()
         : contents["recepty"]
 
+    const zwolenienia = contents["zwolnieniesId"] === undefined
+        ? new Array()
+        : contents["wizyty"]
+
+    const receptaList = recepty.map((h, index) => (
+        <div key={h.id || index}>
+            <Link to={`/recepta/${h.id}`} style={{ margin: "0,0,0,0;" }}>{h.id} : {h.lek} </Link>
+        </div>
+    ));
+
+    const zwolenieniaList = zwolenienia.map((h, index) => (
+        <div key={h.id || index}>
+            <Link to={`/zwolnienie/${h.id}`} style={{ margin: "0,0,0,0;" }}> <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>	&#128995; {h.id }</Button> </Link>
+        </div>
+    ));
+
+    const images = contents["rtgs"] === undefined
+        ? new Array()
+        : contents["rtgs"]
+
+    const rtgsList = images.map((h, index) => (
+        <div key={h.id || index}>
+            <Image width={250 } heigh="50"  src={`data:image/jpeg;base64,${h.zdjecie}` }></Image>
+        </div>
+    ));
+
+
+    const handleUpload = async () => {
+        var url = `https://localhost:7098/api/rtg`.concat("?pacjentId=", id, "&opis=", `${id}-${Date.now()}`, "&data=", new Date().toISOString().split('T')[0]);
+        const formData = new FormData();
+        formData.append('file', image);
+
+        console.log(formData)
+        var response = await fetch(url, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Zdjęcie zapisane');
+            window.location.reload();
+        } else {
+            alert('Błąd zapisu');
+        }
+    };
+
+
+
     return (<>
         <Button danger='true' className="delete-button" onClick={() => handleDelete(id)}>
         Delete
@@ -90,16 +149,11 @@ function Patients() {
                 Edit
             </Button>
         </Link>
-        <Space
-            direction="horizontal"
-            size="middle"
-            style={{
-                display: 'flex', alignItems:'start', columnGap:'20px'
-            }}
-            wrap>
 
-        
-            <Card style={{ boxShadow:"2px 2px 10px darkorange", margin:"10px 10px 10px 10px" , height:"90vh"} }>
+            <Row gutter={[16, 16]} justify="start" align="top">
+            <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+
+                <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', marginTop: "10px", marginLeft: "10px", height: '50vh', overflow: 'hidden' }}>
                 &#128100; {contents["imie"]} {contents["nazwisko"]}
                 <Divider/>
                 &#128231; {contents["email"]}
@@ -110,47 +164,66 @@ function Patients() {
                 &#128271;: {contents["pesel"]}
                 
             </Card>
+            </Col>
 
-
-           
-            <List pagination={{pageSize:1}} header={<div style={{ textAlign: "center" }}>Wizyty</div>} style={{ backgroundColor: "white", width: "50vh", height:"50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px steelblue", borderRadius:"3px" }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
+            <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}> 	&#127973; Wizyty</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={wizyty} size="small" renderItem={(item, index) => (
                     <List.Item>
                     <List.Item.Meta
 
                         title={
                             <Link to={"/wizyty/" + item.id}>
-                                <Button >{item.status}</Button>
+                                    <Button type="primary" style={{ backgroundColor: '#21cacf', borderColor: '#8ef3f5' }}>{item.status}</Button>
                             </Link>
                         }
                         description={item.data.replace("T", " ") }
                             
                         />
                     </List.Item>
-            )} />
-            <List header={<div style={{ textAlign: "center" }}>Recepty</div>} style={{ backgroundColor: "white", width: "50vh",height:"50vh", margin: "10px 10px 10px 10px", boxShadow: "2px 2px 10px MidnightBlue", borderRadius: "3px" }} itemLayout="horizontal" dataSource={recepty} size="small" renderItem={(item, index) => (
+                    )} />
+                </Col>
+            <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+                <List header={<div style={{ textAlign: "center" }}>&#128138; Recepty</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={receptaList} size="small" renderItem={(item, index) => (
                 <List.Item>
-                    <List.Item.Meta
-
-                        title={"#" + item.id + " " + item.data}
-                        description={item.lek}
-
-                    />
+                        {item}
                 </List.Item>
-            )} />
+                    )} />
+            </Col>
+            <Col xs={24} sm={12} md={12} lg={6} xl={6}>
+    
+                <List header={<div style={{ textAlign: "center" }}>&#128716; Zwolnienia</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zwolenieniaList} size="small" renderItem={(item, index) => (
+                        <List.Item>
+                            {item}
+                        </List.Item>
+                    )} />
+         
+                </Col>
+        </Row>
+        <Row>
+            <Col span={24}>
+                <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px" }}>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        
+                    />
+                    <Button onClick={handleUpload} disabled={!image}>
+                        Dodaj zdjecie
+                    </Button>
+                </Card>
+            </Col>
+        </Row>
+        <Row>
+            <Col span={24}>
+                <List pagination={{ pageSize: 1 }}  header={<div style={{ textAlign: "center" }}>&#128716; RTG</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={rtgsList} size="small" renderItem={(item, index) => (
+                    <List.Item>
+                        {item}
+                    </List.Item>
+                )} />
+            </Col>
+        </Row>
 
-            <Card>
-                RTG
-            </Card>
-            <Card>
-                Historia leczenia
-            </Card>
-            <Card>
-                Zwolnienia
-            </Card>
-
-
-
-        </Space>
         {popup.show && (
             <DeletePopup
                 handleDeleteTrue={handleDeleteTrue}
