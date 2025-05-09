@@ -13,9 +13,9 @@ namespace toothgem.Server.Dtos
             public decimal Kwota { get; set; }
 
             public int Vat { get; set; }
-
-            public int Nip { get; set; }
-
+            
+            public decimal Nip { get; set; }
+        
             public int WizytaId { get; set; }
 
         

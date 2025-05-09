@@ -9,6 +9,7 @@ import Patients from './Patients.jsx'
 import NewPatient from './NewPatient.jsx'
 import EditPatient from './EditPatient.jsx'
 import PacjentId from './PacjentId.jsx'
+import Kalendarz from './Kalendarz.jsx'
 import Zabiegs from './Zabiegs.jsx'
 import ZabiegId from './ZabiegId.jsx'
 import ZabiegNew from './ZabiegNew.jsx'
@@ -73,6 +74,7 @@ function App() {
                                 <Route exact path="/pacjenci/:id" element={<PacjentId />} />
                                 <Route exact path="/pacjenci/:id/edycja" element={<EditPatient />} />
                                 <Route exact path="/pacjenci/nowy" element={<NewPatient />} />
+                                <Route path="/kalendarz" element={<Kalendarz />} />
                                 <Route path="/recepty" element={<div>Recepty</div>} />
                                 <Route path="/zwolnienia" element={<div>Zwolnienia</div>} />
                                 <Route path="/lekarze" element={<div>Lekarze</div>} />

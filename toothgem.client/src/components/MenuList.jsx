@@ -14,6 +14,7 @@ const MenuList = ({ darkTheme}) => {
     return (
         <Menu theme={darkTheme ? 'dark' : 'light'} mode="inline" className="menu-bar">
             <Menu.Item key="wizyty" icon={<FaBookMedical />}>Wizyty <Link to="/wizyty" /></Menu.Item>
+            <Menu.Item key="kalendarz" icon={<FaBookMedical />}>Kalendarz <Link to="/kalendarz" /></Menu.Item>
             <Menu.Item key="pacjenci" icon={<IoIosPeople />}>Pacjenci  <Link to="/pacjenci" /></Menu.Item>
             <Menu.Item key="recepty" icon={<GiMedicines />}>Recepty <Link to="/recepty" /></Menu.Item>
             <Menu.Item key="zwolnienia" icon={<FaHouseMedicalCircleCheck />}>Zwolnienia L4 <Link to="/zwolnienia" /></Menu.Item>

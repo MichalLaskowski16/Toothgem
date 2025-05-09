@@ -7,9 +7,12 @@ namespace toothgem.Server.Mappers
     {
         public static WizytaResponseDto ToWizytaDto(this Wizytum wizytaModel)
         {
-            return new WizytaResponseDto {
+            return new WizytaResponseDto
+            {
                 Id = wizytaModel.Id,
                 Data = wizytaModel.Data,
+                GodzinaOd = wizytaModel.GodzinaOd,
+                GodzinaDo = wizytaModel.GodzinaDo,
                 Status = wizytaModel.Status,
                 Pacjent = wizytaModel.Pacjent,
                 Opis = wizytaModel.Opis,
@@ -24,17 +27,20 @@ namespace toothgem.Server.Mappers
             {
                 Id = wizytaModel.Id,
                 Data = wizytaModel.Data,
+                GodzinaOd = wizytaModel.GodzinaOd,
+                GodzinaDo = wizytaModel.GodzinaDo,
                 Status = wizytaModel.Status,
                 Opis = wizytaModel.Opis
             };
         }
-
 
         public static Wizytum ToWizyta(this WizytaRequestDto wizytaModel)
         {
             return new Wizytum
             {
                 Data = wizytaModel.Data,
+                GodzinaOd = wizytaModel.GodzinaOd,
+                GodzinaDo = wizytaModel.GodzinaDo,
                 Status = wizytaModel.Status,
                 Opis = wizytaModel.Opis,
                 PacjentId = wizytaModel.PacjentId,
@@ -44,5 +50,3 @@ namespace toothgem.Server.Mappers
         }
     }
 }
-
-        
