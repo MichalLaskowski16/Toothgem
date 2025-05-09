@@ -24,5 +24,11 @@ namespace toothgem.Server.Controllers
             return Ok(historiaMedyczna);
         }
 
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteHistoriaMedyczna(int id)
+        {
+            var paragon = await _historiaMedyczna.RemoveAsync(id);
+            return Ok("Medical history was sucessully removed");
+        }
     }
 }

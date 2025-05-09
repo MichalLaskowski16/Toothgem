@@ -10,7 +10,9 @@ namespace toothgem.Server.Dtos
 
         public string Lek { get; set; } = null!;
 
-  
+        public int PacjentId { get; set; }
+        
+        public int PracownikId { get; set; }
 
     }
 }

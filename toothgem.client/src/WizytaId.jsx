@@ -8,7 +8,7 @@ import { FcLeave } from "react-icons/fc";
 import { PiToothLight } from "react-icons/pi";
 import Dokument from './Dokument.jsx';
 import NewMedicalHistory from './NewMedicalHistory.jsx';
-
+import NewMedicalProcedure from './NewMedicalProcedure.jsx';
 
 
 
@@ -18,6 +18,7 @@ function WizytaId() {
     const navigateTo = useNavigate();
     const [visible, setVisible] = useState(false);
     const [visibleMH, setVisibleMH] = useState(false);
+    const [visibleProcedure, setVisibleProcedure] = useState(false);
     const [appointment, setAppointment] = useState();
     const [selectedTooth, setSelectedTooth] = useState(null);
 
@@ -106,24 +107,52 @@ function WizytaId() {
         window.location.reload();
     }
 
+    async function deleteMedicalHistory(mhid) {
+        console.log(mhid);
+        var response = await fetch(`https://localhost:7098/api/historiamedyczna/${mhid}`, {
+            method: 'DELETE',
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
+
+        window.location.reload();
+    }
+
+    async function deleteMedicalProcedure(mpid) {
+        console.log(mpid);
+        var response = await fetch(`https://localhost:7098/api/zabiegwizyta/${mpid}`, {
+            method: 'DELETE',
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
+
+        window.location.reload();
+    }
+
 
     if (!appointment) {
         return <div>Ładowanie danych wizyty...</div>;
     }
 
-    const medicalHistory = appointment["historiaMedycznas"].map((h, index) => (
+    var zabiegi = appointment["wizytaZabiegis"] === undefined
+        ? new Array()
+        : appointment["wizytaZabiegis"]
+
+    var medicalHistory = appointment["historiaMedycznas"] === undefined
+        ? new Array()
+        : appointment["historiaMedycznas"]
+
+    medicalHistory = medicalHistory.map((h, index) => (
         <div key={h.id || index}>
-            <p>{h.opis} <Button shape="circle" size="small" type="text" onClick={() => message.info('Usun historie medyczna')}>&#x1F6AB;</Button></p>
-            <p>&#129463; {h.zab.nazwa}, {h.zab["prawoLewo"]}, {h.zab["goraDol"]}</p>
+            <p>{h.opis} <Button shape="circle" size="small" type="text" onClick={() => deleteMedicalHistory(h.id)}>&#x1F6AB;</Button></p>
+            <p>&#129463; {h.zab && h.zab.nazwa ? h.zab.nazwa : ''}, {h.zab && h.zab["prawoLewo"] ? h.zab["prawoLewo"] : ''}, {h.zab && h.zab["goraDol"] ? h.zab["goraDol"]: ''}</p>
         </div>
     ));
 
-    const zabiegi = appointment["wizytaZabiegis"].map((h, index) => (
+    zabiegi = zabiegi.map((h, index) => (
         <div key={h.id || index}>
-            <p>&#128300; <b>{h.zabieg.nazwa}</b> <Button shape="circle" size="small" type="text" onClick={() => message.info('Usun zabieg')}>&#x1F6AB;</Button></p>
-            <p>&#129463; {h.zab.nazwa}, {h.zab["prawoLewo"]}, {h.zab["goraDol"]}</p>
-            <p>&#128270; {h.zabieg.opis}</p>
-            <p>&#128184; {h.ilosc} x {h.zabieg.cena} PLN</p>
+            <p>&#128300; <b>{h.zabieg && h.zabieg.nazwa ? h.zabieg.nazwa: ''}</b> <Button shape="circle" size="small" type="text" onClick={() => deleteMedicalProcedure(h.id)}>&#x1F6AB;</Button></p>
+            <p>&#129463; {h.zab && h.zab.nazwa ? h.zab.nazwa : ''}, {h.zab && h.zab["prawoLewo"]}, {h.zab && h.zab["goraDol"]}</p>
+            <p>&#128270; {h.zabieg && h.zabieg.opis ? h.zabieg.opis: '' }</p>
+            <p>&#128184; {h.ilosc ? h.ilosc : ''} x {h.zabieg && h.zabieg.cena ? h.zabieg.cena: ''} PLN</p>
         </div>
     ));
 
@@ -177,14 +206,14 @@ function WizytaId() {
                     </Card>
                 </Col>
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
-                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory} size="small" renderItem={(item, index) => (
+                    <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}>&#128203; Historia medyczna</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={medicalHistory.reverse()} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item}
                         </List.Item>
                     )} />
                 </Col>
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
-                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi} size="small" renderItem={(item, index) => (
+                    <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi.reverse()} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item }
                         </List.Item>
@@ -197,7 +226,7 @@ function WizytaId() {
                 <Col span={24}>
                     <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px" }}>
                         <Button disabled={selectedTooth === null ? true : false} type="primary" style={{ marginRight: '10px' }} onClick={() => { setVisibleMH(true); }}>Dodaj historie medyczna</Button>
-                        <Button disabled={selectedTooth ===null? true : false}>Dodaj zabieg</Button>
+                        <Button disabled={selectedTooth === null ? true : false} onClick={() => { setVisibleProcedure(true); }}>Dodaj zabieg</Button>
                         <Divider></Divider>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(1px, 1vw, 6px)', transform: 'rotate(180deg)', margin:'20px' }}>
                                 {Array.from({ length: 16 }).map((_, tooth) => (
@@ -244,6 +273,7 @@ function WizytaId() {
             </Row>
             <Dokument zabiegi={appointment["wizytaZabiegis"]} isVisible={visible} onCancel={() => setVisible(false)} appointment={id} />
             <NewMedicalHistory tooth={selectedTooth} isVisible={visibleMH} onCancel={() => setVisibleMH(false)} appointment={id} />
+            <NewMedicalProcedure tooth={selectedTooth} isVisible={visibleProcedure} onCancel={() => setVisibleProcedure(false)} appointment={id} />
         </>
     );
 

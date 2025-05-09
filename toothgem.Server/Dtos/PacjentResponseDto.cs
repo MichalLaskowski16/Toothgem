@@ -23,6 +23,8 @@ namespace toothgem.Server.Dtos
 
         public virtual ICollection<WizytaResponseForPacjent> Wizyty { get; set; } = new List<WizytaResponseForPacjent>();
         public virtual ICollection<ReceptaResponsePacjentDto> Recepty { get; set; } = new List<ReceptaResponsePacjentDto>();
+        public virtual ICollection<int> ZwolnieniesId { get; set; } = new List<int>();
+        public virtual ICollection<RtgDto> Rtgs { get; set; } = new List<RtgDto>();
 
     }
 }
