@@ -10,5 +10,6 @@
 
         public string Status { get; set; } = null!;
         public string Opis { get; set; } = null!;
+        public PracownikSimpleDto Pracownik { get; set; } = null!;
     }
 }

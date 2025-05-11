@@ -1,6 +1,4 @@
-﻿
-
-using toothgem.Server.Dtos;
+﻿using toothgem.Server.Dtos;
 using toothgem.Server.Models;
 
 namespace toothgem.Server.Mappers
@@ -38,6 +36,23 @@ namespace toothgem.Server.Mappers
                 Telefon = pacjentModel.Telefon,
                 AdresId = pacjentModel.AdresId,
 
+            };
+        }
+        public static WizytaResponseForPacjent ToWizytaDtoPacjent(this Wizytum wizyta)
+        {
+            return new WizytaResponseForPacjent
+            {
+                Id = wizyta.Id,
+                Data = wizyta.Data,
+                GodzinaOd = wizyta.GodzinaOd,
+                GodzinaDo = wizyta.GodzinaDo,
+                Status = wizyta.Status,
+                Opis = wizyta.Opis,
+                Pracownik = new PracownikSimpleDto
+                {
+                    Imie = wizyta.Pracownik.Imie,
+                    Nazwisko = wizyta.Pracownik.Nazwisko
+                }
             };
         }
     }

@@ -1,13 +1,13 @@
-﻿
-using System.Xml.Linq;
-using toothgem.Server.Models;
+﻿using toothgem.Server.Models;
 
 namespace toothgem.Server.Repositories
 {
     public interface IPracownikRepository
     {
-        public Task<List<Pracownik>> GetAllAsync();
-        public Task<Pracownik> CreateAsync(Pracownik pracownik);
-        public Task<Pracownik?> GetByIdAsync(int id);
+        Task<List<Pracownik>> GetAllAsync();
+        Task<Pracownik> CreateAsync(Pracownik pracownik);
+        Task<Pracownik?> GetByIdAsync(int id);
+        Task<Pracownik?> RemoveAsync(int id);
+        Task<Pracownik> UpdateAsync(Pracownik pracownik);
     }
 }

@@ -1,5 +1,5 @@
 ﻿import React, { useState, useRef, useEffect } from 'react';
-import { DatePicker, Modal, Button } from 'antd';
+import { DatePicker, Modal, Button, Form, Select, Radio, message } from 'antd';
 import dayjs from 'dayjs';
 import './index.css';
 
@@ -25,9 +25,14 @@ const getDaysInMonth = (year, month) => {
 };
 
 function Kalendarz() {
-    const [date, setDate] = useState(dayjs('2025-04-01'));
+    const [date, setDate] = useState(dayjs());
     const [wizyty, setWizyty] = useState([]);
     const [selectedEvent, setSelectedEvent] = useState(null);
+    const [searchType, setSearchType] = useState(null);
+    const [selectedId, setSelectedId] = useState(null);
+    const [pacjenci, setPacjenci] = useState([]);
+    const [lekarze, setLekarze] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
     const gridRef = useRef(null);
 
     const year = date.year();
@@ -39,47 +44,120 @@ function Kalendarz() {
     const closeModal = () => setSelectedEvent(null);
 
     useEffect(() => {
-        async function fetchData() {
+        async function fetchUsers() {
             try {
-                const response = await fetch("https://localhost:7098/api/wizyta");
-                if (response.ok) {
-                    const data = await response.json();
-
-                    const mapped = data.map(wizyta => ({
-                        id: wizyta.id,
-                        data: wizyta.data.split('T')[0],
-                        godzinaStart: wizyta.godzinaOd.substring(0, 5),
-                        godzinaKoniec: wizyta.godzinaDo.substring(0, 5),
-                        pacjent: `${wizyta.pacjent.imie} ${wizyta.pacjent.nazwisko}`,
-                        opis: wizyta.opis
-                    }));
-
-                    console.log("🩺 Mapped wizyty:", mapped);
-
-                    setWizyty(mapped);
-                } else {
-                    console.error("Błąd wczytywania wizyt");
-                }
+                const [pacRes, lekRes] = await Promise.all([
+                    fetch("https://localhost:7098/api/pacjent"),
+                    fetch("https://localhost:7098/api/pracownik")
+                ]);
+                const pacData = await pacRes.json();
+                const lekData = await lekRes.json();
+                setPacjenci(pacData);
+                setLekarze(lekData);
             } catch (err) {
-                console.error("Błąd połączenia z API:", err);
+                message.error("Nie udało się załadować danych użytkowników");
             }
         }
-
-        fetchData();
+        fetchUsers();
     }, []);
+
+    async function fetchFilteredAppointments() {
+        if (!selectedId || !searchType) {
+            console.warn("⚠️ Nie wybrano typu lub ID:", { selectedId, searchType });
+            return;
+        }
+
+        setIsLoading(true);
+
+        const base = searchType === "pacjent" ? "pacjent" : "pracownik";
+        const url = `https://localhost:7098/api/${base}/${selectedId}`;
+
+        console.log("🔍 Pobieram z API:", url);
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            const wizytyApi = data.wizyty || [];
+            console.log("🩺 Wizyty z API:", wizytyApi);
+
+            const mapped = wizytyApi.map(wizyta => {
+                return {
+                    id: wizyta.id,
+                    data: wizyta.data.split("T")[0],
+                    godzinaStart: wizyta.godzinaOd.substring(0, 5),
+                    godzinaKoniec: wizyta.godzinaDo.substring(0, 5),
+                    opis: wizyta.opis,
+                    osoba: searchType === "pacjent"
+                        ? (wizyta.pracownik?.imie
+                            ? `${wizyta.pracownik.imie} ${wizyta.pracownik.nazwisko}`
+                            : `ID ${wizyta.pracownikId}`)
+                        : (wizyta.pacjent?.imie
+                            ? `${wizyta.pacjent.imie} ${wizyta.pacjent.nazwisko}`
+                            : `ID ${wizyta.pacjentId}`)
+                };
+            });
+
+            console.log("🧠 Zmapowane wizyty:", mapped);
+            setWizyty(mapped);
+        } catch (err) {
+            console.error("💥 Błąd połączenia z API:", err);
+            message.error("Błąd połączenia z API");
+        }
+
+        setIsLoading(false);
+    }
 
     return (
         <div className="kalendarz-container">
-            {wizyty.length > 0 && (
-                <div style={{ marginBottom: 12, padding: 8, background: "#f0f0f0", borderRadius: 4 }}>
-                    <strong>🔍 Pierwsza wizyta (debug):</strong><br />
-                    ID: {wizyty[0].id}<br />
-                    Pacjent: {wizyty[0].pacjent}<br />
-                    Data: {wizyty[0].data}<br />
-                    Godzina: {wizyty[0].godzinaStart} – {wizyty[0].godzinaKoniec}<br />
-                    Opis: {wizyty[0].opis}
-                </div>
-            )}
+            <Form layout="inline" style={{ marginBottom: 16 }}>
+                <Form.Item label="Typ wyszukiwania">
+                    <Radio.Group
+                        value={searchType}
+                        onChange={(e) => {
+                            setSearchType(e.target.value);
+                            setSelectedId(null);
+                            setWizyty([]);
+                        }}
+                    >
+                        <Radio.Button value="pacjent">Pacjent</Radio.Button>
+                        <Radio.Button value="lekarz">Lekarz</Radio.Button>
+                    </Radio.Group>
+                </Form.Item>
+
+                {searchType && (
+                    <Form.Item label={searchType === "pacjent" ? "Pacjent" : "Lekarz"}>
+                        <Select
+                            showSearch
+                            placeholder={`Wybierz ${searchType}`}
+                            style={{ width: 250 }}
+                            onChange={(value) => setSelectedId(value)}
+                            value={selectedId}
+                            filterOption={(input, option) =>
+                                option.children.toLowerCase().includes(input.toLowerCase())
+                            }
+                        >
+                            {(searchType === "pacjent" ? pacjenci : lekarze).map((osoba) => (
+                                <Select.Option key={osoba.id} value={osoba.id}>
+                                    {`${osoba.id} - ${osoba.imie} ${osoba.nazwisko}`}
+                                </Select.Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+                )}
+
+                <Form.Item>
+                    <Button
+                        type="primary"
+                        onClick={fetchFilteredAppointments}
+                        disabled={!selectedId}
+                        loading={isLoading}
+                    >
+                        Wyszukaj
+                    </Button>
+                </Form.Item>
+            </Form>
+
             <DatePicker
                 picker="month"
                 value={date}
@@ -141,7 +219,9 @@ function Kalendarz() {
                                     style={{ top, height, left, width }}
                                     onClick={() => openModal(wizyta)}
                                 >
-                                    {wizyta.pacjent}
+                                    {searchType === "pacjent" ? "Lekarz" : "Pacjent"}:<br />
+                                    {wizyta.osoba}<br />
+                                    {wizyta.godzinaStart} – {wizyta.godzinaKoniec}
                                 </div>
                             );
                         })}
@@ -157,7 +237,7 @@ function Kalendarz() {
             >
                 {selectedEvent && (
                     <>
-                        <p><strong>Pacjent:</strong> {selectedEvent.pacjent}</p>
+                        <p><strong>{searchType === "pacjent" ? "Lekarz" : "Pacjent"}:</strong> {selectedEvent.osoba}</p>
                         <p><strong>Data:</strong> {selectedEvent.data}</p>
                         <p><strong>Godzina:</strong> {selectedEvent.godzinaStart} – {selectedEvent.godzinaKoniec}</p>
                         <p><strong>Opis:</strong> {selectedEvent.opis}</p>

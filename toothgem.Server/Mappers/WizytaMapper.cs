@@ -21,19 +21,6 @@ namespace toothgem.Server.Mappers
             };
         }
 
-        public static WizytaResponseForPacjent ToWizytaDtoPacjent(this Wizytum wizytaModel)
-        {
-            return new WizytaResponseForPacjent
-            {
-                Id = wizytaModel.Id,
-                Data = wizytaModel.Data,
-                GodzinaOd = wizytaModel.GodzinaOd,
-                GodzinaDo = wizytaModel.GodzinaDo,
-                Status = wizytaModel.Status,
-                Opis = wizytaModel.Opis
-            };
-        }
-
         public static Wizytum ToWizyta(this WizytaRequestDto wizytaModel)
         {
             return new Wizytum
