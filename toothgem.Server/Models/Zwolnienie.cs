@@ -13,6 +13,8 @@ public partial class Zwolnienie
 
     public DateOnly DataDo { get; set; }
 
+    public string? Opis { get; set; }
+
     public int PacjentId { get; set; }
 
     public int PracownikId { get; set; }

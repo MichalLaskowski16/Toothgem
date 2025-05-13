@@ -56,6 +56,8 @@ namespace toothgem.Server.Controllers
             existingZwolnienie.DataOd = updatedZwolnienie.DataOd;
             existingZwolnienie.DataDo = updatedZwolnienie.DataDo;
             existingZwolnienie.DataWystawienia = updatedZwolnienie.DataWystawienia;
+            existingZwolnienie.Opis = updatedZwolnienie.Opis;
+
 
             await _zwolnienieRepository.UpdateAsync(existingZwolnienie);
             return Ok(existingZwolnienie.ToZwolnienieDto());

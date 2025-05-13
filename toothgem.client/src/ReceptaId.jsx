@@ -35,7 +35,7 @@ export default function ReceptaId() {
 
   useEffect(() => {
     if (!recepta) return;
-    // getEntityById(typ, id, fetchFn)
+    
     getEntityById('pacjent', recepta.pacjentId, fetchPacjentById)
       .then(setPacjent)
       .catch(console.error);
@@ -90,13 +90,6 @@ export default function ReceptaId() {
           style={{ width: '100%', boxShadow: '2px 2px 10px steelblue', borderRadius: 4 }}
         >
           <p>
-            <strong>Lek:</strong>{' '}
-            {isEditing
-              ? <Input name="lek" value={edited.lek} onChange={handleChange} />
-              : recepta.lek}
-          </p>
-
-          <p>
             <strong>Pacjent:</strong>{' '}
             {isEditing
               ? <Select
@@ -114,6 +107,22 @@ export default function ReceptaId() {
                 ? `${pacjent.imie} ${pacjent.nazwisko}`
                 : 'Ładowanie...'}
           </p>
+
+          <p>
+            <strong>Lek:</strong>{' '}
+            {isEditing
+              ? <Input name="lek" value={edited.lek} onChange={handleChange} />
+              : recepta.lek}
+          </p>
+          
+          <p>
+            <strong>Opis:</strong>{' '}
+            {isEditing
+              ? <Input.TextArea name="opis" value={edited.opis} onChange={handleChange} />
+              : recepta.opis || 'Brak'}
+          </p>
+
+          
 
           <p>
             <strong>Pracownik:</strong>{' '}

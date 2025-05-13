@@ -370,6 +370,9 @@ public partial class ToothgemdbContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("lek");
+            entity.Property(e => e.Opis)
+                .HasColumnName("opis")
+                .HasMaxLength(1000);
             entity.Property(e => e.PacjentId).HasColumnName("Pacjent_id");
             entity.Property(e => e.PracownikId).HasColumnName("Pracownik_id");
 
@@ -538,6 +541,9 @@ public partial class ToothgemdbContext : DbContext
             entity.Property(e => e.DataDo).HasColumnName("data_do");
             entity.Property(e => e.DataOd).HasColumnName("data_od");
             entity.Property(e => e.DataWystawienia).HasColumnName("data_wystawienia");
+            entity.Property(e => e.Opis)
+                .HasColumnName("opis")
+                .HasMaxLength(1000);
             entity.Property(e => e.PacjentId).HasColumnName("Pacjent_id");
             entity.Property(e => e.PracownikId).HasColumnName("Pracownik_id");
 

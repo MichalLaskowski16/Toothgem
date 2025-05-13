@@ -11,6 +11,8 @@ public partial class Recepta
 
     public string Lek { get; set; } = null!;
 
+    public string? Opis { get; set; }
+
     public int PacjentId { get; set; }
 
     public int PracownikId { get; set; }

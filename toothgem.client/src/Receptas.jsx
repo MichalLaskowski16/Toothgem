@@ -127,6 +127,12 @@ function Receptas() {
       ...getColumnSearchProps('lek'),
     },
     {
+      title: 'Opis',
+      dataIndex: 'opis',
+      key: 'opis',
+      ...getColumnSearchProps('opis'),
+    },
+    {
       title: 'Pacjent',
       dataIndex: 'pacjent',
       key: 'pacjent',

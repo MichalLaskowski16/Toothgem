@@ -26,6 +26,7 @@ function NewRecepta() {
             body: JSON.stringify({
                 "data": values["data"].toISOString().split("T")[0],
                 "lek": values["lek"],
+                "opis": values["opis"] ?? null,
                 "pacjentId": values["pacjentId"],
                 "pracownikId": values["pracownikId"]
             })

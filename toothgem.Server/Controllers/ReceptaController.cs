@@ -55,6 +55,7 @@ namespace toothgem.Server.Controllers
             var updatedRecepta = receptaRequestDto.ToRecepta();
             existingRecepta.Data = updatedRecepta.Data;
             existingRecepta.Lek = updatedRecepta.Lek;
+            existingRecepta.Opis = updatedRecepta.Opis;
 
             await _receptaRepository.UpdateAsync(existingRecepta);
             return Ok(existingRecepta.ToReceptaDtoPacjent());

@@ -16,5 +16,7 @@ namespace toothgem.Server.Dtos
 
         public DateOnly DataDo { get; set; }
 
+        public string? Opis { get; set; }
+
     }
 }

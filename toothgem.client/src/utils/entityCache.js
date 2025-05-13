@@ -1,6 +1,7 @@
 const cache = {
   pacjent: new Map(),
-  pracownik: new Map()
+  pracownik: new Map(),
+  zwolnienie: new Map()
 };
 
 export async function getEntityById(entityType, id, fetchFn) {

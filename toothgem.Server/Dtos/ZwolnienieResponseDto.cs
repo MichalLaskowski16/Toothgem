@@ -16,8 +16,10 @@ namespace toothgem.Server.Dtos
 
         public DateOnly DataDo { get; set; }
 
-        public virtual Pacjent Pacjent { get; set; } = null!;
+        public string? Opis { get; set; }
 
-        public virtual Pracownik Pracownik { get; set; } = null!;
+        public int PacjentId { get; set; }
+
+        public int PracownikId { get; set; }
     }
 }

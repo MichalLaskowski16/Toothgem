@@ -17,7 +17,8 @@ namespace toothgem.Server.Mappers
                 DataOd = zwolnienieRequestDto.DataOd,
                 DataDo = zwolnienieRequestDto.DataDo,
                 PacjentId = zwolnienieRequestDto.PacjentId,
-                PracownikId = zwolnienieRequestDto.PracownikId
+                PracownikId = zwolnienieRequestDto.PracownikId,
+                Opis = zwolnienieRequestDto.Opis
             };
         }
 
@@ -29,8 +30,9 @@ namespace toothgem.Server.Mappers
                 DataWystawienia = zwolnienie.DataWystawienia,
                 DataOd = zwolnienie.DataOd,
                 DataDo = zwolnienie.DataDo,
-                Pacjent = zwolnienie.Pacjent,
-                Pracownik = zwolnienie.Pracownik
+                PacjentId = zwolnienie.PacjentId,
+                PracownikId = zwolnienie.PracownikId,
+                Opis = zwolnienie.Opis
             };
         }
 
@@ -41,7 +43,8 @@ namespace toothgem.Server.Mappers
                 Id = zwolnienie.Id,
                 DataWystawienia = zwolnienie.DataWystawienia,
                 DataOd = zwolnienie.DataOd,
-                DataDo = zwolnienie.DataDo
+                DataDo = zwolnienie.DataDo,
+                Opis = zwolnienie.Opis
             };
         }
     }

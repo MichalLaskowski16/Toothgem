@@ -13,7 +13,8 @@ namespace toothgem.Server.Mappers
                 Data = receptaModel.Data,
                 Lek = receptaModel.Lek,
                 PacjentId = receptaModel.PacjentId,
-                PracownikId = receptaModel.PracownikId
+                PracownikId = receptaModel.PracownikId,
+                Opis = receptaModel.Opis
             };
         }
 
@@ -24,7 +25,8 @@ namespace toothgem.Server.Mappers
                 Data = receptaRequest.Data,
                 Lek = receptaRequest.Lek,
                 PacjentId = receptaRequest.PacjentId,
-                PracownikId = receptaRequest.PracownikId
+                PracownikId = receptaRequest.PracownikId,
+                Opis = receptaRequest.Opis
 
             };
         }
