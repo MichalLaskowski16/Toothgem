@@ -18,6 +18,7 @@ builder.Services.AddDbContext<ToothgemdbContext>(options =>
 });
 
 builder.Services.AddScoped<IAdresRepository, AdresRepository>();
+builder.Services.AddScoped<ICzasPracyRepository, CzasPracyRepository>();
 builder.Services.AddScoped<IPracownikRepository, PracownikRepository>();
 builder.Services.AddScoped<IPacjentRepository, PacjentRepository>();
 builder.Services.AddScoped<IPlacowkaRepository, PlacowkaRepository>();

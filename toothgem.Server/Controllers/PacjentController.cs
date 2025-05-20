@@ -11,9 +11,12 @@ namespace toothgem.Server.Controllers
     public class PacjentController:ControllerBase
     {
         private readonly IPacjentRepository _pacjentRepository;
-        public PacjentController(IPacjentRepository pacjentRepository)
+        private readonly IWizytaRepository _wizytaRepository;
+
+        public PacjentController(IPacjentRepository pacjentRepository, IWizytaRepository wizytaRepository)
         {
             _pacjentRepository = pacjentRepository;
+            _wizytaRepository = wizytaRepository;
         }
 
         [HttpGet("")]
@@ -71,5 +74,15 @@ namespace toothgem.Server.Controllers
 
             return Ok(existingPacjent);
         }
+
+        [HttpGet("{id}/wizyty")]
+        public async Task<ActionResult> GetWizytyByDate(int id, [FromQuery] DateTime data)
+        {
+            var wizyty = await _wizytaRepository.GetByPacjentAndDateAsync(id, data.Date);
+            if (wizyty == null || !wizyty.Any())
+                return NotFound();
+            return Ok(wizyty);
+        }
+
     }
 }

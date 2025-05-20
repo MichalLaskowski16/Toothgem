@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Form, Input, Layout, DatePicker, Select } from 'antd';
+import { Button, Form, Input, Layout, DatePicker, TimePicker, Select, message } from 'antd';
 import { useNavigate } from "react-router-dom";
 
 function WizytaNew() {
@@ -8,6 +8,7 @@ function WizytaNew() {
     const [pacjenci, setPacjenci] = useState([]);
     const [pracownicy, setPracownicy] = useState([]);
     const [placowki, setPlacowki] = useState([]);
+    const [godzinyPracy, setGodzinyPracy] = useState([]);
 
     useEffect(() => {
         fetch('https://localhost:7098/api/pacjent')
@@ -21,28 +22,103 @@ function WizytaNew() {
         fetch('https://localhost:7098/api/placowka')
             .then(response => response.json())
             .then(data => setPlacowki(data));
+
+        fetch('https://localhost:7098/api/czasPracy')
+            .then(response => response.json())
+            .then(data => setGodzinyPracy(data));
     }, []);
 
     async function onFinish(values) {
+        const date = values["data"].format("YYYY-MM-DD");
+        const startTime = values["godzinaOd"].format("HH:mm");
+        const endTime = values["godzinaDo"].format("HH:mm");
+
+        function timeToMinutes(t) {
+            const parts = t.split(':');
+            return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+
+        const startMinutes = timeToMinutes(startTime);
+        const endMinutes = timeToMinutes(endTime);
+
+        const godzinyPracownika = godzinyPracy.filter(p => p.pracownikId === values["pracownikId"]);
+        const pracownikCzasPracy = godzinyPracownika.find(p => p.data.split('T')[0] === date);
+
+        if (!pracownikCzasPracy) {
+            message.error(`Nie znaleziono godzin pracy dla pracownika na dzieñ ${date}.`);
+            return;
+        }
+
+        if (startMinutes >= endMinutes) {
+            message.error("Godzina zakoñczenia musi byæ póŸniejsza ni¿ godzina rozpoczêcia.");
+            return;
+        }
+
+        if (startMinutes < timeToMinutes(pracownikCzasPracy.czasOd) || endMinutes > timeToMinutes(pracownikCzasPracy.czasDo)) {
+            message.error(
+                `Wizyta musi mieœciæ siê w godzinach pracy pracownika w dniu ${date} (od ${pracownikCzasPracy.czasOd} do ${pracownikCzasPracy.czasDo}).`
+            );
+            return;
+        }
+
+        const pacjentResponse = await fetch(`https://localhost:7098/api/pacjent/${values["pacjentId"]}/wizyty?data=${date}`);
+        const pacjentWizyty = await pacjentResponse.json();
+
+        const pacjentKolizja = pacjentWizyty.find(wizyta => {
+            if (wizyta.data.split('T')[0] !== date) return false;
+
+            const wizytaStart = timeToMinutes(wizyta.godzinaOd);
+            const wizytaEnd = timeToMinutes(wizyta.godzinaDo);
+
+            return !(endMinutes <= wizytaStart || startMinutes >= wizytaEnd);
+        });
+
+        if (pacjentKolizja) {
+            message.error(
+                `Pacjent ma ju¿ zaplanowan¹ wizytê w tym czasie (${pacjentKolizja.godzinaOd} - ${pacjentKolizja.godzinaDo}) w dniu ${date}.`
+            );
+            return;
+        }
+
+        const pracownikResponse = await fetch(`https://localhost:7098/api/pracownik/${values["pracownikId"]}/wizyty?data=${date}`);
+        const pracownikWizyty = await pracownikResponse.json();
+
+        const pracownikKolizja = pracownikWizyty.find(wizyta => {
+            if (wizyta.data.split('T')[0] !== date) return false;
+
+            const wizytaStart = timeToMinutes(wizyta.godzinaOd);
+            const wizytaEnd = timeToMinutes(wizyta.godzinaDo);
+
+            return !(endMinutes <= wizytaStart || startMinutes >= wizytaEnd);
+        });
+
+        if (pracownikKolizja) {
+            message.error(
+                `Pracownik ma ju¿ zaplanowan¹ wizytê w tym czasie (${pracownikKolizja.godzinaOd} - ${pracownikKolizja.godzinaDo}) w dniu ${date}.`
+            );
+            return;
+        }
+
         const response = await fetch(`https://localhost:7098/api/wizyta`, {
             method: 'POST',
             headers: { "Content-Type": "application/json; charset=utf-8" },
             body: JSON.stringify({
-                "data": values["data"].toISOString(),
-                "pacjentId": values["pacjentId"],
-                "pracownikId": values["pracownikId"],
-                "placowkaId": values["placowkaId"],
-                "status": "Zaplanowana",
-                "opis": values["opis"]
+                data: date,
+                pacjentId: values["pacjentId"],
+                pracownikId: values["pracownikId"],
+                placowkaId: values["placowkaId"],
+                status: "Zaplanowana",
+                opis: values["opis"],
+                godzinaOd: startTime,
+                godzinaDo: endTime
             })
         });
 
         if (response.ok) {
             const wizyta = await response.json();
-            console.log(wizyta);
             navigateTo("/wizyty/" + wizyta["id"]);
         } else {
-            console.log("Wizyta was not created.");
+            message.error("Wizyta nie zosta³a utworzona.");
         }
     }
 
@@ -58,7 +134,7 @@ function WizytaNew() {
                 wrapperCol={{ span: 16 }}
                 style={{
                     width: 600,
-                    marginTop: "100px",
+                    marginTop: "20px",
                     position: "center",
                 }}
                 initialValues={{
@@ -79,8 +155,39 @@ function WizytaNew() {
                     ]}
                 >
                     <DatePicker
-                        showTime
-                        format="YYYY-MM-DD HH:mm"
+                        style={{ width: '100%' }}
+                        format="YYYY-MM-DD"
+                    />
+                </Form.Item>
+
+                <Form.Item
+                    label="Godzina rozpoczêcia"
+                    name="godzinaOd"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Godzina rozpoczêcia jest wymagana!',
+                        },
+                    ]}
+                >
+                    <TimePicker
+                        format="HH:mm"
+                        style={{ width: '100%' }}
+                    />
+                </Form.Item>
+
+                <Form.Item
+                    label="Godzina zakoñczenia"
+                    name="godzinaDo"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Godzina zakoñczenia jest wymagana!',
+                        },
+                    ]}
+                >
+                    <TimePicker
+                        format="HH:mm"
                         style={{ width: '100%' }}
                     />
                 </Form.Item>
@@ -112,7 +219,6 @@ function WizytaNew() {
                             );
                         })}
                     </Select>
-
                 </Form.Item>
 
                 <Form.Item
@@ -145,18 +251,18 @@ function WizytaNew() {
                 </Form.Item>
 
                 <Form.Item
-                    label="Placowka"
+                    label="Placówka"
                     name="placowkaId"
                     rules={[
                         {
                             required: true,
-                            message: 'Placowka jest wymagana!',
+                            message: 'Placówka jest wymagana!',
                         },
                     ]}
                 >
                     <Select
                         showSearch
-                        placeholder="Wybierz placowke"
+                        placeholder="Wybierz placówkê"
                         style={{ width: '100%' }}
                         filterOption={(input, option) => {
                             return option?.children.toLowerCase().includes(input.toLowerCase());
@@ -188,7 +294,7 @@ function WizytaNew() {
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
-                        Submit
+                        ZatwierdŸ
                     </Button>
                 </Form.Item>
             </Form>

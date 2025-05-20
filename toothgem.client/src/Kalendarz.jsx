@@ -2,12 +2,18 @@
 import { DatePicker, Modal, Button, Form, Select, Radio, message } from 'antd';
 import dayjs from 'dayjs';
 import './index.css';
+import { IoMdAdd } from "react-icons/io";
+import { Link } from 'react-router-dom';
+import { Space } from 'antd';
 
 const PIXELS_PER_MINUTE = 1;
+const HEADER_ROWS_COUNT = 1;
+const START_HOUR = 8;
+const END_HOUR = 19;
 
 const generateGodziny = () => {
     const godziny = [];
-    for (let h = 8; h <= 19; h++) {
+    for (let h = START_HOUR; h <= END_HOUR; h++) {
         godziny.push(`${h.toString().padStart(2, '0')}:00`);
     }
     return godziny;
@@ -108,6 +114,7 @@ function Kalendarz() {
         setIsLoading(false);
     }
 
+
     return (
         <div className="kalendarz-container">
             <Form layout="inline" style={{ marginBottom: 16 }}>
@@ -129,7 +136,7 @@ function Kalendarz() {
                     <Form.Item label={searchType === "pacjent" ? "Pacjent" : "Lekarz"}>
                         <Select
                             showSearch
-                            placeholder={`Wybierz ${searchType}`}
+                            placeholder={`Wybierz ${searchType}a`}
                             style={{ width: 250 }}
                             onChange={(value) => setSelectedId(value)}
                             value={selectedId}
@@ -155,6 +162,20 @@ function Kalendarz() {
                     >
                         Wyszukaj
                     </Button>
+                </Form.Item>
+
+                <Form.Item>
+                    <Space>
+                        <Link to={"/wizyty/nowy"}>
+                            <Button type="primary" icon={<IoMdAdd />}>
+                                Dodaj wizytę
+                            </Button>
+                        </Link>
+
+                        <Button onClick={() => window.location.href = "https://localhost:56559/wizyty"}>
+                            Widok listy
+                        </Button>
+                    </Space>
                 </Form.Item>
             </Form>
 
@@ -205,8 +226,8 @@ function Kalendarz() {
                             const [hStart, mStart] = wizyta.godzinaStart.split(':').map(Number);
                             const [hEnd, mEnd] = wizyta.godzinaKoniec.split(':').map(Number);
 
-                            const startMin = (hStart - 8) * 60 + mStart;
-                            const endMin = (hEnd - 8) * 60 + mEnd;
+                            const startMin = (hStart - 8 + HEADER_ROWS_COUNT) * 60 + mStart;
+                            const endMin = (hEnd - 8 + HEADER_ROWS_COUNT) * 60 + mEnd;
                             const top = startMin * PIXELS_PER_MINUTE;
                             const height = (endMin - startMin) * PIXELS_PER_MINUTE;
                             const left = 80 + dzienIndex * 100;
@@ -230,10 +251,19 @@ function Kalendarz() {
             </div>
 
             <Modal
-                title="Szczegóły wizyty"
-                open={!!selectedEvent}
+                title="Wizyta"
+                visible={!!selectedEvent}
                 onCancel={closeModal}
-                footer={<Button onClick={closeModal}>Zamknij</Button>}
+                footer={
+                    <Space>
+                        {selectedEvent && (
+                            <Link to={`/wizyty/${selectedEvent.id}`}>
+                                <Button type="primary">Szczegóły wizyty</Button>
+                            </Link>
+                        )}
+                        <Button onClick={closeModal}>Zamknij</Button>
+                    </Space>
+                }
             >
                 {selectedEvent && (
                     <>
@@ -243,6 +273,7 @@ function Kalendarz() {
                         <p><strong>Opis:</strong> {selectedEvent.opis}</p>
                     </>
                 )}
+
             </Modal>
         </div>
     );

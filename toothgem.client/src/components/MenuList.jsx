@@ -3,18 +3,16 @@ import { Menu } from 'antd';
 import { BarsOutlined } from '@ant-design/icons';
 import { FaUserDoctor, FaHouseMedicalCircleCheck } from "react-icons/fa6";
 import { IoIosPeople } from "react-icons/io";
-import { FaBookMedical } from "react-icons/fa";
 import { FaSyringe } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { GiMedicines } from "react-icons/gi";
 import { FaTooth } from "react-icons/fa";
-
+import { IoCalendarOutline } from "react-icons/io5";
 
 const MenuList = ({ darkTheme}) => {
     return (
         <Menu theme={darkTheme ? 'dark' : 'light'} mode="inline" className="menu-bar">
-            <Menu.Item key="wizyty" icon={<FaBookMedical />}>Wizyty <Link to="/wizyty" /></Menu.Item>
-            <Menu.Item key="kalendarz" icon={<FaBookMedical />}>Kalendarz <Link to="/kalendarz" /></Menu.Item>
+            <Menu.Item key="kalendarz" icon={<IoCalendarOutline />}>Kalendarz <Link to="/kalendarz" /></Menu.Item>
             <Menu.Item key="pacjenci" icon={<IoIosPeople />}>Pacjenci  <Link to="/pacjenci" /></Menu.Item>
             <Menu.Item key="recepty" icon={<GiMedicines />}>Recepty <Link to="/recepta" /></Menu.Item>
             <Menu.Item key="zwolnienia" icon={<FaHouseMedicalCircleCheck />}>Zwolnienia L4 <Link to="/zwolnienie" /></Menu.Item>

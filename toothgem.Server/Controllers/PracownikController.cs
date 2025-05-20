@@ -11,10 +11,12 @@ namespace toothgem.Server.Controllers
     public class PracownikController : ControllerBase
     {
         private readonly IPracownikRepository _pracownikRepository;
+        private readonly IWizytaRepository _wizytaRepository;
 
-        public PracownikController(IPracownikRepository pracownikRepository)
+        public PracownikController(IPracownikRepository pracownikRepository, IWizytaRepository wizytaRepository)
         {
             _pracownikRepository = pracownikRepository;
+            _wizytaRepository = wizytaRepository;
         }
 
         [HttpGet("")]
@@ -80,5 +82,15 @@ namespace toothgem.Server.Controllers
 
             return Ok("Pracownik został usunięty.");
         }
+
+        [HttpGet("{id}/wizyty")]
+        public async Task<ActionResult> GetWizytyByDate(int id, [FromQuery] DateTime data)
+        {
+            var wizyty = await _wizytaRepository.GetByPracownikAndDateAsync(id, data.Date);
+            if (wizyty == null || !wizyty.Any())
+                return NotFound();
+            return Ok(wizyty);
+        }
+
     }
 }

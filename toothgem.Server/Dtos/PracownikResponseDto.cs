@@ -27,9 +27,9 @@ namespace toothgem.Server.Dtos
 
         public virtual ICollection<ZwolnienieResponseDto> Zwolnienia { get; set; } = new List<ZwolnienieResponseDto>();
 
-        /*public virtual ICollection<CzasPracyDto> CzasPracy { get; set; } = new List<CzasPracyDto>();
+        public virtual ICollection<CzasPracyResponseDto> CzasPracy { get; set; } = new List<CzasPracyResponseDto>();
 
-        public virtual ICollection<LekarzSpecjalizacjaDto> Specjalizacje { get; set; } = new List<LekarzSpecjalizacjaDto>();*/
+        /*public virtual ICollection<LekarzSpecjalizacjaDto> Specjalizacje { get; set; } = new List<LekarzSpecjalizacjaDto>();*/
 
     }
 }
