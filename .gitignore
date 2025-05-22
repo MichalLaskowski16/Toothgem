@@ -364,3 +364,6 @@ FodyWeavers.xsd
 
 .vscode/tasks.json
 .vscode/launch.json
+toothgem.Server/appsettings.json
+toothgem.Server/Models/ToothgemdbContext.cs
+toothgem.client/src/LekarzId.jsx

@@ -37,7 +37,7 @@ namespace toothgem.Server.Repositories
                     .ThenInclude(w => w.Pacjent)
                 .Include(p => p.Recepta)
                 .Include(p => p.Zwolnienies)
-                                .Include(p => p.CzasPracies)
+                .Include(p => p.CzasPracies)
                                 /*.Include(p => p.LekarzSpecjalizacjas)*/
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
