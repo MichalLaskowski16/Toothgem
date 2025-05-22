@@ -9,5 +9,7 @@ namespace toothgem.Server.Repositories
         public Task<Wizytum?> GetByIdAsync(int id);
         public Task<Wizytum?> RemoveAsync(int id);
         public Task<Wizytum> UpdateAsync(Wizytum wizyta);
+        public Task<List<Wizytum>> GetByPacjentAndDateAsync(int pacjentId, DateTime data);
+        public Task<List<Wizytum>> GetByPracownikAndDateAsync(int pracownikId, DateTime data);
     }
 }

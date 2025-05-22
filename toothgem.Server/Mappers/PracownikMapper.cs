@@ -21,7 +21,7 @@ namespace toothgem.Server.Mappers
                 Wizyty = pracownikModel.Wizyta.Select(w => w.ToWizytaDtoPracownik()).ToList(),
                 Recepty = pracownikModel.Recepta.Select(r => r.ToReceptaDtoPacjent()).ToList(),
                 Zwolnienia = pracownikModel.Zwolnienies.Select(z => z.ToZwolnienieDto()).ToList(),
-                
+                CzasPracy = pracownikModel.CzasPracies.Select(c => c.ToCzasPracyDto()).ToList()
             };
         }
 

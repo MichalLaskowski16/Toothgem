@@ -48,5 +48,19 @@ namespace toothgem.Server.Repositories
             await _toothGemDbContext.SaveChangesAsync();
             return wizyta;
         }
+
+        public async Task<List<Wizytum>> GetByPacjentAndDateAsync(int pacjentId, DateTime data)
+        {
+            return await _toothGemDbContext.Wizyta
+                .Where(w => w.PacjentId == pacjentId && w.Data.Date == data.Date)
+                .ToListAsync();
+        }
+
+        public async Task<List<Wizytum>> GetByPracownikAndDateAsync(int pracownikId, DateTime data)
+        {
+            return await _toothGemDbContext.Wizyta
+                .Where(w => w.PracownikId == pracownikId && w.Data.Date == data.Date)
+                .ToListAsync();
+        }
     }
 }

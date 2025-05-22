@@ -30,8 +30,9 @@ namespace toothgem.Server.Dtos
         public ICollection<SpecjalizacjaResponseDto> Specjalizacje { get; set; } = new List<SpecjalizacjaResponseDto>();
 
         // public virtual ICollection<CzasPracyDto> CzasPracy { get; set; } = new List<CzasPracyDto>();
+        public virtual ICollection<CzasPracyResponseDto> CzasPracy { get; set; } = new List<CzasPracyResponseDto>();
 
-        // public virtual ICollection<LekarzSpecjalizacjaResponseDto> LekarzSpecjalizacja { get; set; } = [];
+        /*public virtual ICollection<LekarzSpecjalizacjaDto> Specjalizacje { get; set; } = new List<LekarzSpecjalizacjaDto>();*/
 
     }
 }
