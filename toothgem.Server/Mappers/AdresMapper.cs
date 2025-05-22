@@ -7,7 +7,7 @@ namespace toothgem.Server.Mappers
 {
     public static class AdresMapper
     {
-        public static AdresDto ToAsresDto(this Adre adresModel)
+        public static AdresDto ToAdresDto(this Adre adresModel)
         {
             return new AdresDto
             {
@@ -16,7 +16,7 @@ namespace toothgem.Server.Mappers
                 NrDomu = adresModel.NrDomu,
                 NrMieszkania = adresModel.NrMieszkania,
                 Miejscowosc = adresModel.Miejscowosc
-            
+
             };
         }
     }

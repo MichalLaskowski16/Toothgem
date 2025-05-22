@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using toothgem.Server.Mappers;
 using toothgem.Server.Models;
 
 namespace toothgem.Server.Repositories
@@ -36,8 +37,30 @@ namespace toothgem.Server.Repositories
                     .ThenInclude(w => w.Pacjent)
                 .Include(p => p.Recepta)
                 .Include(p => p.Zwolnienies)
-/*                .Include(p => p.CzasPracies)
-                .Include(p => p.LekarzSpecjalizacjas)*/
+                /*                .Include(p => p.CzasPracies)
+                                .Include(p => p.LekarzSpecjalizacjas)*/
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
+
+        public async Task<List<Pracownik>> GetLekarzeAsync()
+        {
+            return await _toothGemDbContext.Pracowniks
+            .Include(p => p.Rola)
+            .Include(p => p.Adres)
+            .Include(p => p.LekarzSpecjalizacjas)
+                .ThenInclude(ls => ls.Specjalizacja)
+            .Where(p => p.Rola.Nazwa.ToLower() == "lekarz")
+            .ToListAsync();
+        }
+
+        public async Task<Pracownik?> GetLekarzByIdAsync(int id)
+        {
+            return await _toothGemDbContext.Pracowniks
+                .Include(p => p.Rola)
+                .Include(p => p.Adres)
+                .Include(p => p.LekarzSpecjalizacjas)
+                    .ThenInclude(ls => ls.Specjalizacja)
+                .Where(p => p.Rola.Nazwa.ToLower() == "lekarz")
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
@@ -61,5 +84,79 @@ namespace toothgem.Server.Repositories
             await _toothGemDbContext.SaveChangesAsync();
             return pracownik;
         }
+
+        public async Task<List<Pracownik>> GetLekarzeBySpecjalizacjaAsync(string specjalizacja)
+        {
+            return await _toothGemDbContext.Pracowniks
+                .Include(p => p.Rola)
+                .Include(p => p.Adres)
+                .Include(p => p.LekarzSpecjalizacjas)
+                    .ThenInclude(ls => ls.Specjalizacja)
+                .Where(p => p.Rola.Nazwa.ToLower() == "lekarz" &&
+                            p.LekarzSpecjalizacjas.Any(ls =>
+                                ls.Specjalizacja.Nazwa.ToLower() == specjalizacja.ToLower()))
+                .ToListAsync();
+        }
+
+        public async Task<LekarzResponseDto?> AddSpecjalizacjaToLekarzAsync(int lekarzId, int specjalizacjaId)
+        {
+            Console.WriteLine($"[INFO] Próba przypisania specjalizacji ID: {specjalizacjaId} do lekarza ID: {lekarzId}");
+
+            var lekarz = await _toothGemDbContext.Pracowniks
+                .Include(p => p.Rola)
+                .Include(p => p.Adres)
+                .Include(p => p.LekarzSpecjalizacjas)
+                    .ThenInclude(ls => ls.Specjalizacja)
+                .FirstOrDefaultAsync(p => p.Id == lekarzId);
+
+            if (lekarz == null)
+            {
+                Console.WriteLine($"[WARN] Nie znaleziono lekarza o ID: {lekarzId}");
+                return null;
+            }
+
+            if (lekarz.Rola?.Nazwa.ToLower() != "lekarz")
+            {
+                Console.WriteLine($"[WARN] Użytkownik o ID {lekarzId} nie ma roli 'lekarz'. Aktualna rola: {lekarz.Rola?.Nazwa}");
+                return null;
+            }
+
+            var specjalizacja = await _toothGemDbContext.Specjalizacjas.FindAsync(specjalizacjaId);
+            if (specjalizacja == null)
+            {
+                Console.WriteLine($"[WARN] Nie znaleziono specjalizacji o ID: {specjalizacjaId}");
+                return null;
+            }
+
+            var alreadyExists = await _toothGemDbContext.LekarzSpecjalizacjas
+                .AnyAsync(ls => ls.PracownikId == lekarzId && ls.SpecjalizacjaId == specjalizacjaId);
+
+            if (alreadyExists)
+            {
+                Console.WriteLine($"[INFO] Specjalizacja ID {specjalizacjaId} jest już przypisana lekarzowi ID {lekarzId}");
+                return null;
+            }
+
+            _toothGemDbContext.LekarzSpecjalizacjas.Add(new LekarzSpecjalizacja
+            {
+                PracownikId = lekarzId,
+                SpecjalizacjaId = specjalizacjaId
+            });
+
+            await _toothGemDbContext.SaveChangesAsync();
+
+            var updatedLekarz = await _toothGemDbContext.Pracowniks
+                .Include(p => p.Rola)
+                .Include(p => p.Adres)
+                .Include(p => p.LekarzSpecjalizacjas)
+                    .ThenInclude(ls => ls.Specjalizacja)
+                .FirstOrDefaultAsync(p => p.Id == lekarzId);
+
+            Console.WriteLine($"[SUCCESS] Pomyślnie przypisano specjalizację lekarzowi ID {lekarzId}");
+
+            return updatedLekarz?.ToLekarzDto();
+        }
+
+
     }
 }

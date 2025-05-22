@@ -15,11 +15,11 @@ namespace toothgem.Server.Mappers
                 Nazwisko = pacjentModel.Nazwisko,
                 Pesel = pacjentModel.Pesel,
                 Telefon = pacjentModel.Telefon,
-                Adres = pacjentModel.Adres.ToAsresDto(),
+                Adres = pacjentModel.Adres.ToAdresDto(),
                 Wizyty = pacjentModel.Wizyta.Select(w => w.ToWizytaDtoPacjent()).ToList(),
-                Recepty = pacjentModel.Recepta.Select(r=>r.ToReceptaDtoPacjent()).ToList(),
+                Recepty = pacjentModel.Recepta.Select(r => r.ToReceptaDtoPacjent()).ToList(),
                 ZwolnieniesId = pacjentModel.Zwolnienies.Select(z => z.Id).ToList(),
-                Rtgs = pacjentModel.Rtgs.Select(r=> r.ToRtgDto()).ToList()
+                Rtgs = pacjentModel.Rtgs.Select(r => r.ToRtgDto()).ToList()
             };
         }
 

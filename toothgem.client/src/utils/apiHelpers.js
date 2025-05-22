@@ -18,13 +18,52 @@ export async function fetchReceptaById(id) {
   const data = await res.json();
   return Array.isArray(data) ? data[0] : data;
 }
+export async function fetchSpecjalizacjaById(id){
+  const res = await fetch(`https://localhost:7098/api/specjalizacje/${id}`);
+  if (!res.ok) throw new Error('Nie udało się pobrać  specjalizacji');
+  const data = await res.json();
+  return Array.isArray(data) ? data[0] : data;
+}
 
+export async function fetchAdresById(id){
+  const res = await fetch(`https://localhost:7098/api/adres/${id}`);
+  if (!res.ok) throw new Error(`Nie udało się pobrać adresu o id ${id}`);
+  const data = await res.json();
+  return Array.isArray(data) ? data[0] : data;
+}
+
+export async function fetchLekarzById(id) {
+  const res = await fetch(`https://localhost:7098/api/pracownik/lekarze/${id}`);
+  if(!res.ok) throw new Error(`Nie udało się pobrać lekarza o id ${id}`);
+  const data = await res.json();
+  return Array.isArray(data) ? data[0] : data;
+}
+
+export async function fetchRolasById(id){
+  const res = await fetch(`https://localhost:7098/api/rola/${id}`);
+  if (!res.ok) throw new Error(`Nie udało się pobrać roli o id ${id}`);
+  const data = await res.json();
+  return Array.isArray(data) ? data[0] : data;
+}
+
+export async function fetchRolas(){
+  const res = await fetch('https://localhost:7098/api/rola');
+  if (!res.ok) throw new Error('Nie udało się pobrać listy ról');
+  return await res.json();
+}
+
+export async function fetchAddresses(){
+  const res = await fetch('https://localhost:7098/api/adres');
+  if (!res.ok) throw new Error('Nie udało się pobrać listy adresów');
+  return await res.json();
+}
 
 export async function fetchReceptas() {
   const res = await fetch('https://localhost:7098/api/recepta');
   if (!res.ok) throw new Error('Nie udało się pobrać listy recept');
   return await res.json();
 }
+
 
 
 export async function fetchZwolnienies() {
@@ -57,3 +96,17 @@ export async function fetchPracowniks() {
   return await res.json();
     
 };
+
+export async function fetchLekarzes(){
+  const res = await fetch('https://localhost:7098/api/pracownik/lekarze');
+  if (!res.ok) throw new Error('Nie udało się pobrać listy lekarzy');
+  return await res.json();
+}
+
+export async function fetchSpecjalizacjes(){
+  const res = await fetch('https://localhost:7098/api/specjalizacje');
+  if (!res.ok) throw new Error('Nie udało się pobrać listy specjalizacji');
+  return await res.json();
+
+}
+

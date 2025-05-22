@@ -21,7 +21,7 @@ namespace toothgem.Server.Controllers
         public async Task<ActionResult> GetAdresses()
         {
             var adresy = await _adresRepository.GetAllAdressesAsync();
-            var adresyDto = adresy.Select(s => s.ToAsresDto());
+            var adresyDto = adresy.Select(s => s.ToAdresDto());
             return Ok(adresyDto);
         }
 
@@ -39,7 +39,7 @@ namespace toothgem.Server.Controllers
             _toothGemDbContext.SaveChanges();
 
 
-            return Ok(adres.ToAsresDto());
+            return Ok(adres.ToAdresDto());
         }
 
 
@@ -75,7 +75,7 @@ namespace toothgem.Server.Controllers
 
             await _adresRepository.UpdateAsync(existingAdres);
 
-            return Ok(existingAdres.ToAsresDto());
+            return Ok(existingAdres.ToAdresDto());
         }
     }
 }

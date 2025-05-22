@@ -1,4 +1,5 @@
-﻿using toothgem.Server.Models;
+﻿using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 
 namespace toothgem.Server.Repositories
 {
@@ -9,5 +10,15 @@ namespace toothgem.Server.Repositories
         Task<Pracownik?> GetByIdAsync(int id);
         Task<Pracownik?> RemoveAsync(int id);
         Task<Pracownik> UpdateAsync(Pracownik pracownik);
+        Task<List<Pracownik>> GetLekarzeAsync();
+
+        Task<Pracownik?> GetLekarzByIdAsync(int id);
+
+        Task<List<Pracownik>> GetLekarzeBySpecjalizacjaAsync(string specjalizacja);
+
+        Task<LekarzResponseDto?> AddSpecjalizacjaToLekarzAsync(int lekarzId, int specjalizacjaId);
+        
+        
+
     }
 }

@@ -30,6 +30,8 @@ import NewRecepta from './NewRecepta.jsx';
 import Zwolnienies from './Zwolnienies.jsx';
 import NewZwolnienie from './NewZwolnienie.jsx';
 import ZwolnienieId from './ZwolnienieId.jsx';
+import Lekarzes from './Lekarzes.jsx';
+import NewLekarz from './NewLekarz.jsx';
 const { Header, Content, Sider, Footer } = Layout;
 
 
@@ -87,7 +89,8 @@ function App() {
                                 <Route path="/zwolnienie" element={<Zwolnienies />} />
                                 <Route exact path="/zwolnienie/:id" element={<ZwolnienieId />} />
                                 <Route exact path="/zwolnienie/nowy" element={<NewZwolnienie />} />
-                                <Route path="/lekarze" element={<div>Lekarze</div>} />
+                                <Route path="/lekarze" element={<Lekarzes />} />
+                                <Route path="/lekarze/nowy" element={<NewLekarz />} />
                                 <Route path="/placowki" element={<Placowkas />} />
                                 <Route exact path="/placowki/:id" element={<PlacowkaId />} />
                                 <Route exact path="/placowki/nowy" element={<PlacowkaNew />} />

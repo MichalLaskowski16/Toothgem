@@ -16,11 +16,12 @@ namespace toothgem.Server.Mappers
                 Pesel = pracownikModel.Pesel,
                 Telefon = pracownikModel.Telefon,
                 Zarobki = pracownikModel.Zarobki,
-                Adres = pracownikModel.Adres.ToAsresDto(),
+                Adres = pracownikModel.Adres.ToAdresDto(),
                 Rola = pracownikModel.Rola.ToRolaDto(),
                 Wizyty = pracownikModel.Wizyta.Select(w => w.ToWizytaDtoPracownik()).ToList(),
                 Recepty = pracownikModel.Recepta.Select(r => r.ToReceptaDtoPacjent()).ToList(),
-                Zwolnienia = pracownikModel.Zwolnienies.Select(z => z.ToZwolnienieDto()).ToList()
+                Zwolnienia = pracownikModel.Zwolnienies.Select(z => z.ToZwolnienieDto()).ToList(),
+                
             };
         }
 

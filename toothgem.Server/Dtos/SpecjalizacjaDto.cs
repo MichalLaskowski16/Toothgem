@@ -1,6 +1,6 @@
 ﻿namespace toothgem.Server.Dtos
 {
-    public class SpecjalizacjaDto
+    public class SpecjalizacjaResponseDto
     {
         public int Id { get; set; }
 

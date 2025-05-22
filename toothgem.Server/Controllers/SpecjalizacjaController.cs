@@ -1,55 +1,71 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
 using toothgem.Server.Models;
+using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
 {
+    [Route("api/specjalizacje")]
     [ApiController]
-    [Route("api")]
     public class SpecjalizacjaController : ControllerBase
     {
-        private readonly ToothgemdbContext _toothGemDbContext;
-        public SpecjalizacjaController(ToothgemdbContext toothGemDbContext)
+
+        private readonly ISpecjalizacjaRepository _specjalizacjaRepository;
+        public SpecjalizacjaController(ISpecjalizacjaRepository specjalizacjaRepository)
         {
-            _toothGemDbContext = toothGemDbContext;
+            _specjalizacjaRepository = specjalizacjaRepository;
         }
 
-        [HttpGet("/specjalizacja")]
-        public ActionResult GetSpecjalizacje()
+        [HttpGet]
+        public async Task<ActionResult> GetAllSpecjalizacje()
         {
-            var specjalizacje = _toothGemDbContext.Specjalizacjas.ToList().Select(s => s.ToSpecjalizacjaDto());
-            return Ok(specjalizacje);
+            var specjalizacje = await _specjalizacjaRepository.GetAllAsync();
+            var dto = specjalizacje.Select(s => s.ToSpecjalizacjaDto());
+            return Ok(dto);
         }
 
-        [HttpPost("/specjalizacja")]
-        public ActionResult AddSpecjalizacja(string nazwaSpecjalizacja)
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetBySpecjalizacjaById(int id)
         {
-            var specjalizacja = new Specjalizacja
-            {
-                Nazwa = nazwaSpecjalizacja
-            };
-            _toothGemDbContext.Add(specjalizacja);
-            _toothGemDbContext.SaveChanges();
-
+            var specjalizacja = await _specjalizacjaRepository.GetByIdAsync(id);
+            if (specjalizacja == null)
+                return NotFound("Specjalizacja nie znaleziona.");
 
             return Ok(specjalizacja.ToSpecjalizacjaDto());
         }
 
-
-        [HttpDelete("/specjalizacja/{id}")]
-        public ActionResult DeleteSpecjalizacja(int id)
+        [HttpPost]
+        public async Task<ActionResult> CreateSpecjalizacja(SpecjalizacjaRequestDto dto)
         {
+            var nowa = dto.ToSpecjalizacja();
+            var created = await _specjalizacjaRepository.CreateAsync(nowa);
+            return Ok(created.ToSpecjalizacjaDto());
+        }
 
-            var specjalizacja = _toothGemDbContext.Specjalizacjas.FirstOrDefault(s => s.Id == id);
 
-            if (specjalizacja == null)
-            {
-                return NotFound();
-            }
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteSpecjalizacja(int id)
+        {
+            var deleted = await _specjalizacjaRepository.DeleteAsync(id);
+            if (deleted == null)
+                return NotFound("Specjalizacja nie istnieje.");
 
-            _toothGemDbContext.Remove(specjalizacja);
-            _toothGemDbContext.SaveChanges();
             return Ok("Specjalizacja została usunięta.");
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdateSpecjalizacja(int id, SpecjalizacjaRequestDto specjalizacjaRequestDto)
+        {
+            var existingSpecjalizacja = await _specjalizacjaRepository.GetByIdAsync(id);
+            if (existingSpecjalizacja == null)
+                return NotFound("Specjalizacja nie istnieje.");
+
+            var updatedSpecjalizacja = specjalizacjaRequestDto.ToSpecjalizacja();
+
+            existingSpecjalizacja.Nazwa = updatedSpecjalizacja.Nazwa;
+            await _specjalizacjaRepository.UpdateAsync(existingSpecjalizacja);
+            return Ok(existingSpecjalizacja.ToSpecjalizacjaDto());
         }
 
 

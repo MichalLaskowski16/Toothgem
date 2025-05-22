@@ -18,18 +18,20 @@ namespace toothgem.Server.Dtos
 
         public decimal Zarobki { get; set; }
 
-        public  AdresDto Adres { get; set; }
+        public required AdresDto Adres { get; set; }
 
-        public  RolaDto Rola { get; set; }
+        public required RolaDto Rola { get; set; }
         public virtual ICollection<WizytaResponseForPracownik> Wizyty { get; set; } = new List<WizytaResponseForPracownik>();
 
         public virtual ICollection<ReceptaResponsePacjentDto> Recepty { get; set; } = new List<ReceptaResponsePacjentDto>();
 
         public virtual ICollection<ZwolnienieResponseDto> Zwolnienia { get; set; } = new List<ZwolnienieResponseDto>();
 
-        /*public virtual ICollection<CzasPracyDto> CzasPracy { get; set; } = new List<CzasPracyDto>();
+        public ICollection<SpecjalizacjaResponseDto> Specjalizacje { get; set; } = new List<SpecjalizacjaResponseDto>();
 
-        public virtual ICollection<LekarzSpecjalizacjaDto> Specjalizacje { get; set; } = new List<LekarzSpecjalizacjaDto>();*/
+        // public virtual ICollection<CzasPracyDto> CzasPracy { get; set; } = new List<CzasPracyDto>();
+
+        // public virtual ICollection<LekarzSpecjalizacjaResponseDto> LekarzSpecjalizacja { get; set; } = [];
 
     }
 }

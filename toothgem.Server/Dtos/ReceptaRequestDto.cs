@@ -8,7 +8,7 @@ namespace toothgem.Server.Dtos
 
         public DateOnly Data { get; set; }
 
-        public string Lek { get; set; }
+        public required string Lek { get; set; }
 
         public string? Opis { get; set; }
 

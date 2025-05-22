@@ -3,6 +3,7 @@ using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
 using toothgem.Server.Models;
 using toothgem.Server.Repositories;
+using System.Linq;
 
 namespace toothgem.Server.Controllers
 {
@@ -44,6 +45,14 @@ namespace toothgem.Server.Controllers
             var pracownik = pracownikRequestDto.ToPracownik();
             await _pracownikRepository.CreateAsync(pracownik);
 
+            if (pracownik.RolaId == 1 && pracownikRequestDto.SpecjalizacjaIds?.Any() == true)
+            {
+                foreach (var specId in pracownikRequestDto.SpecjalizacjaIds)
+                {
+                    await _pracownikRepository.AddSpecjalizacjaToLekarzAsync(pracownik.Id, specId);
+                }
+            }
+
             var created = await _pracownikRepository.GetByIdAsync(pracownik.Id);
             return Ok(created.ToPracownikDto());
         }
@@ -80,5 +89,51 @@ namespace toothgem.Server.Controllers
 
             return Ok("Pracownik został usunięty.");
         }
+
+        [HttpGet("lekarze")]
+        public async Task<ActionResult> GetLekarze([FromQuery] string? specjalizacja)
+        {
+            List<Pracownik> lekarze;
+
+            if (!string.IsNullOrEmpty(specjalizacja))
+            {
+                lekarze = await _pracownikRepository.GetLekarzeBySpecjalizacjaAsync(specjalizacja);
+            }
+            else
+            {
+                lekarze = await _pracownikRepository.GetLekarzeAsync();
+            }
+
+            var lekarzeDto = lekarze.Select(p => p.ToLekarzDto());
+            return Ok(lekarzeDto);
+        }
+        [HttpGet("lekarze/{id}")]
+        public async Task<ActionResult> GetLekarzById(int id)
+        {
+            var lekarz = await _pracownikRepository.GetLekarzByIdAsync(id);
+
+            if (lekarz == null)
+            {
+                return NotFound("Lekarz nie znaleziony.");
+            }
+
+            var lekarzDto = lekarz.ToLekarzDto();
+            return Ok(lekarzDto);
+        }
+
+        [HttpPost("{lekarzId}/specjalizacje")]
+        public async Task<IActionResult> DodajSpecjalizacje(int lekarzId, [FromBody] DodajSpecjalizacjeDto dto)
+        {
+            var result = await _pracownikRepository.AddSpecjalizacjaToLekarzAsync(lekarzId, dto.SpecjalizacjaId);
+
+            if (result == null)
+                return BadRequest("Nie udało się dodać specjalizacji (brak lekarza lub specjalizacji, albo już istnieje powiązanie).");
+
+            return Ok(result);
+        }
+
+
+
+
     }
 }

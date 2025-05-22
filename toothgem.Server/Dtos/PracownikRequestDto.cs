@@ -21,5 +21,7 @@ namespace toothgem.Server.Dtos
 
         public int RolaId { get; set; }
 
+        public List<int>? SpecjalizacjaIds { get; set; }
+
     }
 }
