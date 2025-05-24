@@ -48,8 +48,6 @@
     position: relative;
 }
 
-
-
 .toggle-theme-btn {
     position: absolute;
     bottom : 30px;
@@ -127,8 +125,6 @@ button.open-btn1 {
 
 }
 
-
-
 .edit-button {
     position: absolute;
     top: 15px;
@@ -182,20 +178,21 @@ button.open-btn1 {
 
 .kalendarz-scroll-wrapper {
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: auto;
     max-width: 100%;
     position: relative;
 }
 
-.kalendarz-wrapper {
+.kalendarz-wrapper-scrollable {
+    max-height: 800px;
+    overflow-y: auto;
     position: relative;
-    width: fit-content;
 }
 
 .kalendarz-grid {
     display: grid;
     border: 1px solid #ddd;
-    grid-auto-rows: 60px;
+    grid-auto-rows: 80px;
     min-width: 900px;
     position: relative;
     z-index: 1;
@@ -212,10 +209,10 @@ button.open-btn1 {
     z-index: 2;
 }
 
-    .header-cell.weekend {
-        background-color: #d9d9d9;
-        color: #666;
-    }
+.header-cell.weekend {
+    background-color: #d9d9d9;
+    color: #666;
+}
 
 .hour-cell {
     background: #f5f5f5;
@@ -235,9 +232,9 @@ button.open-btn1 {
     background-color: white;
 }
 
-    .cell.weekend {
-        background-color: #f0f0f0;
-    }
+.cell.weekend {
+    background-color: #f0f0f0;
+}
 
 .wizyty-layer {
     position: absolute;
@@ -261,6 +258,59 @@ button.open-btn1 {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     pointer-events: all;
+    width: 120px;
+}
+
+.godziny-pracy-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.godziny-pracy-blok {
+    position: absolute;
+    background-color: rgba(84, 222, 199, 0.3);
+    border-radius: 4px;
+}
+
+.header-cell-content {
+    height: 70px;
+    padding: 4px;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-date {
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.workhours-box {
+    background-color: rgba(84, 222, 199, 0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.65rem;
+    min-width: 90px;
+    max-width: 90%;
+    display: inline-block;
+    text-align: center;
+}
+
+.workhours-box.empty {
+    background-color: #f5f5f5;
+}
+
+.workhours-label {
+    color: #555;
+}
+
+.workhours-time {
+    font-weight: 500;
 }
 
 .lekarz-kalendarz-wrapper {
