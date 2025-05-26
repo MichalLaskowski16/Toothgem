@@ -79,7 +79,7 @@ function App() {
                                 <Route exact path="/wizyty" element={<Wizyty />} />
                                 <Route exact path="/wizyty/:id" element={<WizytaId />} />
                                 <Route exact path="/wizyty/nowy" element={<WizytaNew />} />
-                                <Route path="/pacjenci" element={<Patients />} />
+                                <Route path="/pacjent/lista" element={<Patients />} />
                                 <Route exact path="/pacjenci/:id" element={<PacjentId />} />
                                 <Route exact path="/pacjenci/:id/edycja" element={<EditPatient />} />
                                 <Route exact path="/pacjenci/nowy" element={<NewPatient />} />

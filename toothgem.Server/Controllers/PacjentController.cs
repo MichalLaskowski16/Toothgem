@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -20,11 +21,25 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetPacjent()
+        public async Task<ActionResult> GetPacjent(int pageNumer =1 , int pageSize=10)
         {
-            var pacjenci = await _pacjentRepository.GetAllAsync();
+            var pacjenci = await _pacjentRepository.GetAllAsync(pageNumer, pageSize);
             var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
             return Ok(pacjenciDto);
+        }
+
+        [HttpGet("lista")]
+        public async Task<ActionResult> GetPatientsPaginated(int pageNumber = 1, int pageSize = 10)
+        {
+            var pacjenci = await _pacjentRepository.GetAllAsync(pageNumber, pageSize);
+            var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
+            var total = await _pacjentRepository.GetTotalPages(pageSize);
+            var Response = new ApiResponse<PacjentResponseDto>
+            {
+                Results = pacjenciDto,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

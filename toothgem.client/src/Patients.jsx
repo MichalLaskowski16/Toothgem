@@ -1,17 +1,22 @@
 
 import { useRef, useEffect, useState } from 'react';
 import { SearchOutlined } from '@ant-design/icons';
-import { Button, Input, Space, Table, Divider } from 'antd';
+import { Button, Input, Space, Table, Divider, Pagination } from 'antd';
 import Highlighter from 'react-highlight-words';
 import { FloatButton } from 'antd';
 import { LuUserRoundPlus } from "react-icons/lu";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { IoPersonAddOutline } from "react-icons/io5";
 
 
 function Patients() {
+    const [searchParams] = useSearchParams();
+    var pageNumber = searchParams.get("pageNumber") || 1;
+    var pageSize = searchParams.get("pageSize") || 10;
     const [patients, setPatients] = useState();
-
+    const navigateTo = useNavigate();
+    const [pages, setPages] = useState();
+    const [total, setTotal] = useState();
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
     const searchInput = useRef(null);
@@ -27,16 +32,24 @@ function Patients() {
 
     useEffect(() => {
         getPatients();
-    }, []);
+    }, [pageNumber, pageSize]);
 
     async function getPatients() {
-        const response = await fetch('https://localhost:7098/api/pacjent');
+        const response = await fetch(`https://localhost:7098/api/pacjent/lista?pageNumber=${pageNumber}&pageSize=${pageSize}`);
         if (response.ok) {
             const data = await response.json();
-            console.log(data);
-            setPatients(data);
+            //console.log(data);
+            setPatients(data.results);
+            setPages(data.meta.totalPages);
+            setTotal(data.meta.totalRecords);
+            console.log(pages)
         }
     }
+
+    const onPageChange = page => {
+        console.log(page);
+        navigateTo(`/pacjent/lista?pageNumber=${page}&pageSize=${pageSize}`);
+    };
 
     const getColumnSearchProps = (dataIndex) => ({
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
@@ -220,7 +233,7 @@ function Patients() {
     */
     const contents = patients === undefined
         ? <p><em>Loading....</em></p>
-        : <Table columns={columns} dataSource={patients} tableLayout="auto" size="large" />;
+        : <Table columns={columns} dataSource={patients} tableLayout="auto" size="large" pagination={{ pageSize: pageSize, total: total, onChange: onPageChange, current: pageNumber }} />;
     return (
         <>
         

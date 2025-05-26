@@ -20,9 +20,22 @@ namespace toothgem.Server.Repositories
             return pacjent;
         }
 
-        public async Task<List<Pacjent>> GetAllAsync()
+
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize) {
+           var totalRecords = await _toothGemDbContext.Pacjents.AsNoTracking().CountAsync();
+           var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Pacjent>> GetAllAsync(int pageNumber=1, int pageSize=10)
         {
-            return await _toothGemDbContext.Pacjents.Include(s => s.Adres).ToListAsync();
+            // return await _toothGemDbContext.Pacjents.Include(s => s.Adres).ToListAsync();
+            return await _toothGemDbContext.Pacjents.Include(s => s.Adres).AsNoTracking().OrderBy(x => x.Nazwisko).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
         }
 
         public async Task<Pacjent?> GetByIdAsync(int id)
