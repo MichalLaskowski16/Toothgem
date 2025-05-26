@@ -94,7 +94,7 @@ function Patients() {
 
     const zwolenienia = contents["zwolnieniesId"] === undefined
         ? new Array()
-        : contents["wizyty"]
+        : contents["zwolnieniesId"]
 
     const receptaList = recepty.map((h, index) => (
         <div key={h.id || index}>
@@ -102,9 +102,9 @@ function Patients() {
         </div>
     ));
 
-    const zwolenieniaList = zwolenienia.map((h, index) => (
-        <div key={h.id || index}>
-            <Link to={`/zwolnienie/${h.id}`} style={{ margin: "0,0,0,0;" }}> <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>	&#128995; {h.id }</Button> </Link>
+    const zwolenieniaList = zwolenienia.map((index) => (
+        <div key={index}>
+            <Link to={`/zwolnienie/${index}`} style={{ margin: "0,0,0,0;" }}> <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>	&#128995; {index }</Button> </Link>
         </div>
     ));
 
