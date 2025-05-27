@@ -165,6 +165,7 @@ function Kalendarz() {
             </Form>
 
             <DatePicker
+                allowClear={false}
                 picker="month"
                 value={date}
                 onChange={(val) => setDate(val)}

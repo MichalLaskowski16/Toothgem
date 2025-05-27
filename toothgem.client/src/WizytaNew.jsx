@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Form, Input, Layout, DatePicker, TimePicker, Select, message } from 'antd';
 import { useNavigate } from "react-router-dom";
+import './index.css';
 
 function WizytaNew() {
     const navigateTo = useNavigate();
@@ -9,6 +10,7 @@ function WizytaNew() {
     const [pracownicy, setPracownicy] = useState([]);
     const [placowki, setPlacowki] = useState([]);
     const [godzinyPracy, setGodzinyPracy] = useState([]);
+    const [czasPracyInfo, setCzasPracyInfo] = useState(null);
 
     useEffect(() => {
         fetch('https://localhost:7098/api/pacjent')
@@ -45,18 +47,18 @@ function WizytaNew() {
         const pracownikCzasPracy = godzinyPracownika.find(p => p.data.split('T')[0] === date);
 
         if (!pracownikCzasPracy) {
-            message.error(`Nie znaleziono godzin pracy dla pracownika na dzieñ ${date}.`);
+            message.error(`Nie znaleziono godzin pracy dla pracownika na dzieÅ„ ${date}.`);
             return;
         }
 
         if (startMinutes >= endMinutes) {
-            message.error("Godzina zakoñczenia musi byæ póŸniejsza ni¿ godzina rozpoczêcia.");
+            message.error("Godzina zakoÅ„czenia musi byÄ‡ pÃ³Åºniejsza niÅ¼ godzina rozpoczÄ™cia.");
             return;
         }
 
         if (startMinutes < timeToMinutes(pracownikCzasPracy.czasOd) || endMinutes > timeToMinutes(pracownikCzasPracy.czasDo)) {
             message.error(
-                `Wizyta musi mieœciæ siê w godzinach pracy pracownika w dniu ${date} (od ${pracownikCzasPracy.czasOd} do ${pracownikCzasPracy.czasDo}).`
+                `Wizyta musi mieÅ›ciÄ‡ siÄ™ w godzinach pracy pracownika w dniu ${date} (od ${pracownikCzasPracy.czasOd} do ${pracownikCzasPracy.czasDo}).`
             );
             return;
         }
@@ -75,7 +77,7 @@ function WizytaNew() {
 
         if (pacjentKolizja) {
             message.error(
-                `Pacjent ma ju¿ zaplanowan¹ wizytê w tym czasie (${pacjentKolizja.godzinaOd} - ${pacjentKolizja.godzinaDo}) w dniu ${date}.`
+                `Pacjent ma juÅ¼ zaplanowanÄ… wizytÄ™ w tym czasie (${pacjentKolizja.godzinaOd} - ${pacjentKolizja.godzinaDo}) w dniu ${date}.`
             );
             return;
         }
@@ -94,7 +96,7 @@ function WizytaNew() {
 
         if (pracownikKolizja) {
             message.error(
-                `Pracownik ma ju¿ zaplanowan¹ wizytê w tym czasie (${pracownikKolizja.godzinaOd} - ${pracownikKolizja.godzinaDo}) w dniu ${date}.`
+                `Pracownik ma juÅ¼ zaplanowanÄ… wizytÄ™ w tym czasie (${pracownikKolizja.godzinaOd} - ${pracownikKolizja.godzinaDo}) w dniu ${date}.`
             );
             return;
         }
@@ -118,7 +120,7 @@ function WizytaNew() {
             const wizyta = await response.json();
             navigateTo("/wizyty/" + wizyta["id"]);
         } else {
-            message.error("Wizyta nie zosta³a utworzona.");
+            message.error("Wizyta nie zostaÅ‚a utworzona.");
         }
     }
 
@@ -132,27 +134,34 @@ function WizytaNew() {
                 name="basic"
                 labelCol={{ span: 8 }}
                 wrapperCol={{ span: 16 }}
-                style={{
-                    width: 600,
-                    marginTop: "20px",
-                    position: "center",
-                }}
-                initialValues={{
-                    remember: true,
-                }}
+                style={{ width: 600, marginTop: "20px" }}
+                initialValues={{ remember: true }}
                 onFinish={onFinish}
                 onFinishFailed={onFinishFailed}
+                onValuesChange={(changedValues, allValues) => {
+                    const data = allValues["data"];
+                    const pracownikId = allValues["pracownikId"];
+
+                    if (data && pracownikId) {
+                        const dateStr = data.format("YYYY-MM-DD");
+                        const godzinyPracownika = godzinyPracy.filter(p => p.pracownikId === pracownikId);
+                        const pracownikCzasPracy = godzinyPracownika.find(p => p.data.split('T')[0] === dateStr);
+
+                        if (pracownikCzasPracy) {
+                            setCzasPracyInfo(`Czas pracy pracownika na ${dateStr} to: ${pracownikCzasPracy.czasOd.slice(0, 5)} - ${pracownikCzasPracy.czasDo.slice(0, 5)}`);
+                        } else {
+                            setCzasPracyInfo(`Brak czasu pracy pracownika na ${dateStr}`);
+                        }
+                    } else {
+                        setCzasPracyInfo(null);
+                    }
+                }}
                 autoComplete="on"
             >
                 <Form.Item
                     label="Data"
                     name="data"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Data jest wymagana!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Data jest wymagana!' }]}
                 >
                     <DatePicker
                         style={{ width: '100%' }}
@@ -161,14 +170,41 @@ function WizytaNew() {
                 </Form.Item>
 
                 <Form.Item
-                    label="Godzina rozpoczêcia"
+                    label="Pracownik"
+                    name="pracownikId"
+                    rules={[{ required: true, message: 'Pracownik jest wymagany!' }]}
+                >
+                    <Select
+                        showSearch
+                        placeholder="Wybierz pracownika"
+                        style={{ width: '100%' }}
+                        filterOption={(input, option) => {
+                            return option?.children.toLowerCase().includes(input.toLowerCase());
+                        }}
+                    >
+                        {pracownicy.map(pracownik => {
+                            const displayText = `${pracownik.id} - ${pracownik.imie} ${pracownik.nazwisko}`;
+                            return (
+                                <Select.Option key={pracownik.id} value={pracownik.id}>
+                                    {displayText}
+                                </Select.Option>
+                            );
+                        })}
+                    </Select>
+                </Form.Item>
+
+                {czasPracyInfo && (
+                    <div style={{ textAlign: 'center', width: '100%', marginBottom: 16 }}>
+                        <span style={{ fontStyle: 'italic', color: '#555' }}>
+                            {czasPracyInfo}
+                        </span>
+                    </div>
+                )}
+
+                <Form.Item
+                    label="Godzina rozpoczÄ™cia"
                     name="godzinaOd"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Godzina rozpoczêcia jest wymagana!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Godzina rozpoczÄ™cia jest wymagana!' }]}
                 >
                     <TimePicker
                         format="HH:mm"
@@ -177,14 +213,9 @@ function WizytaNew() {
                 </Form.Item>
 
                 <Form.Item
-                    label="Godzina zakoñczenia"
+                    label="Godzina zakoÅ„czenia"
                     name="godzinaDo"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Godzina zakoñczenia jest wymagana!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Godzina zakoÅ„czenia jest wymagana!' }]}
                 >
                     <TimePicker
                         format="HH:mm"
@@ -195,12 +226,7 @@ function WizytaNew() {
                 <Form.Item
                     label="Pacjent"
                     name="pacjentId"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Pacjent jest wymagany!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Pacjent jest wymagany!' }]}
                 >
                     <Select
                         showSearch
@@ -222,47 +248,13 @@ function WizytaNew() {
                 </Form.Item>
 
                 <Form.Item
-                    label="Pracownik"
-                    name="pracownikId"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Pracownik jest wymagany!',
-                        },
-                    ]}
-                >
-                    <Select
-                        showSearch
-                        placeholder="Wybierz pracownika"
-                        style={{ width: '100%' }}
-                        filterOption={(input, option) => {
-                            return option?.children.toLowerCase().includes(input.toLowerCase());
-                        }}
-                    >
-                        {pracownicy.map(pracownik => {
-                            const displayText = `${pracownik.id} - ${pracownik.imie} ${pracownik.nazwisko}`;
-                            return (
-                                <Select.Option key={pracownik.id} value={pracownik.id}>
-                                    {displayText}
-                                </Select.Option>
-                            );
-                        })}
-                    </Select>
-                </Form.Item>
-
-                <Form.Item
-                    label="Placówka"
+                    label="PlacÃ³wka"
                     name="placowkaId"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Placówka jest wymagana!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'PlacÃ³wka jest wymagana!' }]}
                 >
                     <Select
                         showSearch
-                        placeholder="Wybierz placówkê"
+                        placeholder="Wybierz placÃ³wkÄ™"
                         style={{ width: '100%' }}
                         filterOption={(input, option) => {
                             return option?.children.toLowerCase().includes(input.toLowerCase());
@@ -282,19 +274,14 @@ function WizytaNew() {
                 <Form.Item
                     label="Opis"
                     name="opis"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Opis jest wymagany!',
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Opis jest wymagany!' }]}
                 >
                     <Input.TextArea rows={4} />
                 </Form.Item>
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
-                        ZatwierdŸ
+                        ZatwierdÅº
                     </Button>
                 </Form.Item>
             </Form>
