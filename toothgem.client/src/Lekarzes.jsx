@@ -149,7 +149,7 @@ function Lekarzes(){
             />
         ) : (
             dataIndex === "id" ?
-                <Link to={`/lekarz/${text}`}> <Button className="open-btn">{text}</Button> </Link>
+                <Link to={`/lekarze/${text}`}> <Button className="open-btn">{text}</Button> </Link>
                 : text
         ),
   });
@@ -205,7 +205,7 @@ function Lekarzes(){
             <Divider className="divider1" />
             {contents}
 
-            <Space direction="horizontal" align="end" style={{ margin: "1;" }}>
+            <Space direction="horizontal" align="end" style={{ margin: "1" }}>
                 <Link to={"/lekarze/nowy"}>
                     <Button className="add-button"><IoMdAdd style={{ color: "white" }} /></Button>
                 </Link>

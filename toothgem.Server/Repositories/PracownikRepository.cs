@@ -78,6 +78,24 @@ namespace toothgem.Server.Repositories
             return null;
         }
 
+        public async Task<Pracownik?> RemoveLekarzAsync(int id)
+        {
+            var lekarz = await _toothGemDbContext.Pracowniks
+                .Include(p => p.LekarzSpecjalizacjas)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (lekarz == null)
+                return null;
+
+            // Usuniecie powiazawnia specjalizacji
+            _toothGemDbContext.LekarzSpecjalizacjas.RemoveRange(lekarz.LekarzSpecjalizacjas);
+
+            _toothGemDbContext.Pracowniks.Remove(lekarz);
+            await _toothGemDbContext.SaveChangesAsync();
+
+            return lekarz;
+        }
+
         public async Task<Pracownik> UpdateAsync(Pracownik pracownik)
         {
             _toothGemDbContext.Pracowniks.Update(pracownik);

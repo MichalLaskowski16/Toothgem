@@ -34,7 +34,7 @@ function NewLekarz() {
         
 
         if (responseAdress.ok) {
-            const adres = await responseRola.json()
+            const adres = await responseAdress.json()
             console.log(adres)
             const response = await fetch(`https://localhost:7098/api/pracownik`, {
                 method: 'POST',
@@ -55,7 +55,7 @@ function NewLekarz() {
             if (response.ok) {
                 const lekarz = await response.json()
                 console.log(lekarz)
-                navigateTo("/lekarz/" + lekarz["id"]);
+                navigateTo("/lekarze/" + lekarz["id"]);
             } else {
                 await fetch(`https://localhost:7098/adres` + "/" + adres["id"], {
                     method: 'DELETE',

@@ -133,6 +133,19 @@ namespace toothgem.Server.Controllers
             return Ok(lekarzDto);
         }
 
+        [HttpDelete("lekarze/{lekarzId}")]
+        public async Task<IActionResult> DeleteLekarz(int lekarzId)
+        {
+            var lekarz = await _pracownikRepository.RemoveLekarzAsync(lekarzId);
+            if (lekarz == null)
+            {
+                return NotFound("Lekarz nie istnieje.");
+            }
+
+            return Ok("Lekarz został usunięty.");
+        }
+
+
         [HttpPost("{lekarzId}/specjalizacje")]
         public async Task<IActionResult> DodajSpecjalizacje(int lekarzId, [FromBody] DodajSpecjalizacjeDto dto)
         {
@@ -143,7 +156,6 @@ namespace toothgem.Server.Controllers
 
             return Ok(result);
         }
-
 
 
 

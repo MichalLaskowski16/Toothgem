@@ -13,12 +13,13 @@ namespace toothgem.Server.Repositories
         Task<List<Pracownik>> GetLekarzeAsync();
 
         Task<Pracownik?> GetLekarzByIdAsync(int id);
+        Task<Pracownik?> RemoveLekarzAsync(int id);
 
         Task<List<Pracownik>> GetLekarzeBySpecjalizacjaAsync(string specjalizacja);
 
         Task<LekarzResponseDto?> AddSpecjalizacjaToLekarzAsync(int lekarzId, int specjalizacjaId);
-        
-        
+
+
 
     }
 }

@@ -13,7 +13,7 @@ const MenuList = ({ darkTheme}) => {
     return (
         <Menu theme={darkTheme ? 'dark' : 'light'} mode="inline" className="menu-bar">
             <Menu.Item key="kalendarz" icon={<IoCalendarOutline />}>Kalendarz <Link to="/kalendarz" /></Menu.Item>
-            <Menu.Item key="pacjenci" icon={<IoIosPeople />}>Pacjenci  <Link to="/pacjenci" /></Menu.Item>
+            <Menu.Item key="pacjenci" icon={<IoIosPeople />}>Pacjenci  <Link to="/pacjent/lista" /></Menu.Item>
             <Menu.Item key="recepty" icon={<GiMedicines />}>Recepty <Link to="/recepta" /></Menu.Item>
             <Menu.Item key="zwolnienia" icon={<FaHouseMedicalCircleCheck />}>Zwolnienia L4 <Link to="/zwolnienie" /></Menu.Item>
             <Menu.Item key="lekarze" icon={<FaUserDoctor />}>Lekarze <Link to="/lekarze" /></Menu.Item>
