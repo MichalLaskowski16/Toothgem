@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List, Button, Row, Col, Image, Select } from 'antd';
+import { Divider, Space, Card, List, Button, Row, Col, Image, Select, message } from 'antd';
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { fetchLekarzById, fetchSpecjalizacjes } from './utils/apiHelpers.js';
+import { fetchLekarzById, fetchSpecjalizacjes, addSpecjalizacjaToLekarz, removeSpecjalizacjaFromLekarz } from './utils/apiHelpers.js';
 import DzienKalendarzLekarza from './DzienKalendarzLekarza.jsx';
 import DeletePopup from './DeletePopup.jsx';
 
@@ -50,6 +50,17 @@ function LekarzId() {
         }
     };
 
+    const handleUsunSpecjalizacje = async (specjalizacjaId) => {
+        try {
+            await removeSpecjalizacjaFromLekarz(id, specjalizacjaId);
+            message.success('Specjalizacja usunięta');
+            await loadData();
+        } catch (err) {
+            console.error(err);
+            message.error("Błąd usuwania specjalizacji.");
+        }
+    };
+
 
     const handleDelete = (id) => {
         console.log("Delete doctor");
@@ -78,7 +89,7 @@ function LekarzId() {
 
     async function deleteLekarz() {
         var url = `https://localhost:7098/api/pracownik/lekarze/${id}`;
-        console.log(url);
+        // console.log(url);
         const response = await fetch(url,
             {
                 method: 'DELETE',
@@ -124,23 +135,43 @@ function LekarzId() {
             </Card>
             <Divider />
             <Card title="Specjalizacje">
-                <List
+            <List
                 size="small"
                 dataSource={lekarz.specjalizacje}
-                renderItem={(item) => <List.Item>{item.nazwa}</List.Item>}
-                />
-                <Space style={{ marginTop: 16 }}>
-                <Select
-                    placeholder="Dodaj specjalizację"
-                    style={{ width: 200 }}
-                    onChange={(value) => setNowaSpecjalizacja(value)}
+                renderItem={(item) => (
+                <List.Item
+                    actions={[
+                    <Button
+                        type="link"
+                        danger
+                        onClick={() => handleUsunSpecjalizacje(item.id)}
+                    >
+                        Usuń
+                    </Button>
+                    ]}
                 >
-                    {specjalizacje
+                    {item.nazwa}
+                </List.Item>
+                )}
+            />
+            <Space style={{ marginTop: 16 }}>
+                <Select
+                placeholder="Dodaj specjalizację"
+                style={{ width: 200 }}
+                onChange={(value) => setNowaSpecjalizacja(value)}
+                >
+                {specjalizacje
                     .filter(s => !lekarz.specjalizacje.some(ls => ls.id === s.id))
-                    .map(s => <Select.Option key={s.id} value={s.id}>{s.nazwa}</Select.Option>)}
+                    .map(s => (
+                    <Select.Option key={s.id} value={s.id}>
+                        {s.nazwa}
+                    </Select.Option>
+                    ))}
                 </Select>
-                <Button type="primary" onClick={handleDodajSpecjalizacje}>Dodaj</Button>
-                </Space>
+                <Button type="primary" onClick={handleDodajSpecjalizacje}>
+                Dodaj
+                </Button>
+            </Space>
             </Card>
             </Col>
 
