@@ -202,7 +202,8 @@ function NewPatient() {
                 rules={[
                     {
                         required: false,
-                        max: 10
+                        max: 10,
+                        message: 'Maksymalnie 10 znaków.'
                     },
                 ]}
             >
