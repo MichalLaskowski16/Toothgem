@@ -201,8 +201,7 @@ function NewPatient() {
                 name="nrmieszkania"
                 rules={[
                     {
-                        required: true,
-                        message: 'Podaj numer mieszkania.',
+                        required: false,
                         max: 10
                     },
                 ]}
