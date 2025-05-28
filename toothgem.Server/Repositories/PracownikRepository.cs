@@ -38,7 +38,7 @@ namespace toothgem.Server.Repositories
                 .Include(p => p.Recepta)
                 .Include(p => p.Zwolnienies)
                 .Include(p => p.CzasPracies)
-                                /*.Include(p => p.LekarzSpecjalizacjas)*/
+                /*.Include(p => p.LekarzSpecjalizacjas)*/
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
@@ -175,6 +175,32 @@ namespace toothgem.Server.Repositories
             return updatedLekarz?.ToLekarzDto();
         }
 
+        public async Task<LekarzResponseDto?> RemoveSpecjalizacjaFromLekarzAsync(int lekarzId, int specjalizacjaId)
+        {
+            Console.WriteLine($"[INFO] Próba usunięcia specjalizacji ID {specjalizacjaId} z lekarza ID {lekarzId}");
 
+            var powiazanie = await _toothGemDbContext.LekarzSpecjalizacjas
+                .FirstOrDefaultAsync(ls => ls.PracownikId == lekarzId && ls.SpecjalizacjaId == specjalizacjaId);
+
+            if (powiazanie == null)
+            {
+                Console.WriteLine($"[WARN] Nie znaleziono przypisanej specjalizacji ID {specjalizacjaId} u lekarza ID {lekarzId}");
+                return null;
+            }
+
+            _toothGemDbContext.LekarzSpecjalizacjas.Remove(powiazanie);
+            await _toothGemDbContext.SaveChangesAsync();
+
+            var updatedLekarz = await _toothGemDbContext.Pracowniks
+                .Include(p => p.Rola)
+                .Include(p => p.Adres)
+                .Include(p => p.LekarzSpecjalizacjas)
+                    .ThenInclude(ls => ls.Specjalizacja)
+                .FirstOrDefaultAsync(p => p.Id == lekarzId);
+
+            Console.WriteLine($"[SUCCESS] Usunięto specjalizację ID {specjalizacjaId} z lekarza ID {lekarzId}");
+
+            return updatedLekarz?.ToLekarzDto();
+        }
     }
 }

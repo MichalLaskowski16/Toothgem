@@ -90,7 +90,20 @@ function NewRecepta() {
                         },
                     ]}
                 >
-                    <Input.TextArea rows={4} />
+                    <Input.TextArea rows={4} placeholder='Wpisz nazwę leku'/>
+                </Form.Item>
+
+                <Form.Item
+                    label="Opis"
+                    name="opis"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Opis jest wymagany!',
+                        },
+                    ]}
+                >
+                    <Input.TextArea rows={4}  placeholder='Wpisz opis przyjmowania leku'/>
                 </Form.Item>
 
                 <Form.Item

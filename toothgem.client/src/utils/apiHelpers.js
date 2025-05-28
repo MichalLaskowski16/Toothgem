@@ -110,7 +110,7 @@ export async function fetchSpecjalizacjes(){
 
 }
 
-export async function addSpecjalizacjaToLekarz(lekarzId) {
+export async function addSpecjalizacjaToLekarz(lekarzId, specjalizacjaId) {
   const res = await fetch(`https://localhost:7098/api/pracownik/${lekarzId}/specjalizacje`, {
     method: "POST",
     headers: {
@@ -122,3 +122,10 @@ export async function addSpecjalizacjaToLekarz(lekarzId) {
   return await res.json();
 }
 
+export async function removeSpecjalizacjaFromLekarz(lekarzId, specjalizacjaId) {
+  const res = await fetch(`https://localhost:7098/api/pracownik/${lekarzId}/specjalizacje/${specjalizacjaId}`, {
+    method: 'DELETE'
+  });
+  if(!res.ok) throw new Error('Nie udało się usunąć specjalizacji');
+  return await res.json();
+}

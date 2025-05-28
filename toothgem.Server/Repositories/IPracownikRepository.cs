@@ -19,6 +19,7 @@ namespace toothgem.Server.Repositories
 
         Task<LekarzResponseDto?> AddSpecjalizacjaToLekarzAsync(int lekarzId, int specjalizacjaId);
 
+        Task<LekarzResponseDto?> RemoveSpecjalizacjaFromLekarzAsync(int lekarzId, int specjalizacjaId);
 
 
     }

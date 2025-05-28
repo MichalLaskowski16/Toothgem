@@ -157,7 +157,16 @@ namespace toothgem.Server.Controllers
             return Ok(result);
         }
 
+        [HttpDelete("{lekarzId}/specjalizacje/{specjalizacjaId}")]
+        public async Task<IActionResult> UsunSpecjalizacje(int lekarzId, int specjalizacjaId)
+        {
+            var result = await _pracownikRepository.RemoveSpecjalizacjaFromLekarzAsync(lekarzId, specjalizacjaId);
 
+            if (result == null)
+                return BadRequest("Nie udało się usunąć specjalizacji (brak przypisania lub błędne ID).");
+
+            return Ok(result);
+        }
 
     }
 }
