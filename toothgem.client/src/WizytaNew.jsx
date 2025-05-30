@@ -64,9 +64,12 @@ function WizytaNew() {
         }
 
         const pacjentResponse = await fetch(`https://localhost:7098/api/pacjent/${values["pacjentId"]}/wizyty?data=${date}`);
-        const pacjentWizyty = await pacjentResponse.json();
+        const pacjentWizytyRaw = await pacjentResponse.json();
+        const wizytyPacjenta = Array.isArray(pacjentWizytyRaw)
+            ? pacjentWizytyRaw
+            : pacjentWizytyRaw?.wizyty || [];
 
-        const pacjentKolizja = pacjentWizyty.find(wizyta => {
+        const pacjentKolizja = wizytyPacjenta.find(wizyta => {
             if (wizyta.data.split('T')[0] !== date) return false;
 
             const wizytaStart = timeToMinutes(wizyta.godzinaOd);
@@ -83,9 +86,12 @@ function WizytaNew() {
         }
 
         const pracownikResponse = await fetch(`https://localhost:7098/api/pracownik/${values["pracownikId"]}/wizyty?data=${date}`);
-        const pracownikWizyty = await pracownikResponse.json();
+        const pracownikWizytyRaw = await pracownikResponse.json();
+        const wizytyPracownika = Array.isArray(pracownikWizytyRaw)
+            ? pracownikWizytyRaw
+            : pracownikWizytyRaw?.wizyty || [];
 
-        const pracownikKolizja = pracownikWizyty.find(wizyta => {
+        const pracownikKolizja = wizytyPracownika.find(wizyta => {
             if (wizyta.data.split('T')[0] !== date) return false;
 
             const wizytaStart = timeToMinutes(wizyta.godzinaOd);

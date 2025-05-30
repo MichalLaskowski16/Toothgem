@@ -26,7 +26,7 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpPost("/adres")]
-        public ActionResult AddAdres(string ulica, int nrDomu, int nrMieszkania, string miejscowosc)
+        public ActionResult AddAdres(string ulica, int nrDomu, int? nrMieszkania, string miejscowosc)
         {
             var adres = new Adre
             {
@@ -60,7 +60,7 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpPut("/adres/{id}")]
-        public async Task<ActionResult> UpdateAdres(int id, string ulica, int nrDomu, int nrMieszkania, string miejscowosc)
+        public async Task<ActionResult> UpdateAdres(int id, string ulica, int nrDomu, int? nrMieszkania, string miejscowosc)
         {
             var existingAdres = await _adresRepository.GetByIdAsync(id);
             if (existingAdres == null)
