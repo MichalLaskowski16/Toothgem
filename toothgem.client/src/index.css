@@ -351,3 +351,44 @@ button.open-btn1 {
   padding: 4px;
   font-size: 12px;
 }
+
+.medical-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .medical-table thead {
+        background-color: #f0f8ff;
+        text-align: left;
+    }
+
+    .medical-table th,
+    .medical-table td {
+        padding: 14px 20px;
+        font-size: 15px;
+    }
+
+    .medical-table th {
+        color: #4a708b;
+        font-weight: 600;
+        border-bottom: 1px solid #d0e7f9;
+    }
+
+    .medical-table tbody tr {
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        .medical-table tbody tr:hover {
+            background-color: #f9fcff;
+        }
+
+    .medical-table td {
+        border-bottom: 1px solid #f0f0f0;
+    }
+

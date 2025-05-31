@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Linq;
 using toothgem.Server.Models;
 
 namespace toothgem.Server.Repositories
@@ -21,8 +22,13 @@ namespace toothgem.Server.Repositories
         }
 
 
-        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize) {
-           var totalRecords = await _toothGemDbContext.Pacjents.AsNoTracking().CountAsync();
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search ="") {
+           var totalRecords = await _toothGemDbContext.Pacjents.Where(u =>
+                                                            EF.Functions.Like(u.Imie, $"%{search}%") ||
+                                                            EF.Functions.Like(u.Nazwisko, $"%{search}%") ||
+                                                            EF.Functions.Like(u.Pesel.ToString(), $"%{search}%") ||
+                                                            EF.Functions.Like(u.Telefon.ToString(), $"%{search}%") ||
+                                                            EF.Functions.Like(u.Email, $"%{search}%")).AsNoTracking().CountAsync();
            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
 
             return new Dictionary<string, int>
@@ -32,10 +38,19 @@ namespace toothgem.Server.Repositories
                 };
         }
 
-        public async Task<List<Pacjent>> GetAllAsync(int pageNumber=1, int pageSize=10)
+        public async Task<List<Pacjent>> GetAllAsync(int pageNumber=0, int pageSize=0, string search="")
         {
-            // return await _toothGemDbContext.Pacjents.Include(s => s.Adres).ToListAsync();
-            return await _toothGemDbContext.Pacjents.Include(s => s.Adres).AsNoTracking().OrderBy(x => x.Nazwisko).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            Console.WriteLine(search);
+            if (pageNumber>0 && pageSize> 0){
+                return await _toothGemDbContext.Pacjents.Include(s => s.Adres).Where(u =>
+                                                            EF.Functions.Like(u.Imie, $"%{search}%") ||
+                                                            EF.Functions.Like(u.Nazwisko, $"%{search}%") ||
+                                                            EF.Functions.Like(u.Pesel.ToString(), $"%{search}%") ||
+                                                            EF.Functions.Like(u.Telefon.ToString(), $"%{search}%") ||
+                                                            EF.Functions.Like(u.Email, $"%{search}%")).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
+            return await _toothGemDbContext.Pacjents.Include(s => s.Adres).AsNoTracking().OrderBy(x => x.Nazwisko).ToListAsync();
+            
         }
 
         public async Task<Pacjent?> GetByIdAsync(int id)

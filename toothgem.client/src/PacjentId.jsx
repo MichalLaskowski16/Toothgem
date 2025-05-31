@@ -1,4 +1,5 @@
-﻿/* eslint-disable no-undef */
+﻿/* eslint-disable no-unused-vars */
+/* eslint-disable no-undef */
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -102,7 +103,7 @@ function Patients() {
         </div>
     ));
 
-    const zwolenieniaList = zwolenienia.map((index) => (
+    const zwolenieniaList = zwolenienia.map(index => (
         <div key={index}>
             <Link to={`/zwolnienie/${index}`} style={{ margin: "0,0,0,0;" }}> <Button type="primary" style={{ backgroundColor: '#ff69b4', borderColor: '#ff69b4' }}>	&#128995; {index }</Button> </Link>
         </div>
