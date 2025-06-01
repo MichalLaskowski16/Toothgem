@@ -2,7 +2,7 @@ export async function getZabiegs() {
   try{
     const res = await fetch(`https://localhost:7098/api/zabieg`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać zabiegów, ErrorMessage: ${errorMessage}`);
     }
     return res.json();
@@ -24,7 +24,7 @@ export async function createZabieg(zabiegRequestDto) {
       })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowego zabiegu, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -38,7 +38,7 @@ export async function getZabiegById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/zabieg/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać zabiegu o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -61,7 +61,7 @@ export async function updateZabiegById(id, zabiegRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować zabiegu o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -77,7 +77,7 @@ export async function deleteZabiegById(id) {
       method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć zabiegu o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

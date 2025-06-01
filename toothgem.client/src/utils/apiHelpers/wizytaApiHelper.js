@@ -2,7 +2,7 @@ export async function getWizyty(){
   try{
     const res = await fetch(`https://localhost:7098/api/wizyta`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać wizyt, ErrorMessage: ${errorMessage}`);
     } 
     return res.json();
@@ -29,7 +29,7 @@ export async function createWizyta(wizytaRequestDto){
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowej wizyty, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -43,7 +43,7 @@ export async function getWizytaById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/wizyta/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać wizyty o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -60,7 +60,7 @@ export async function deleteWizytaById(id) {
       method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć wizyty o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -87,7 +87,7 @@ export async function updateWizytaById(id, wizytaRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować wizyty o id: ${id}`);
     } 
     return await res.json();

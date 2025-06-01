@@ -2,7 +2,7 @@ export async function getFakturas(){
   try {
     const res = await fetch(`https://localhost:7098/api/faktura`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać listy faktur, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -17,7 +17,7 @@ export async function getFakturaById(id) {
   try {
     const res = await fetch(`https://localhost:7098/api/faktura/${id}`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać faktury o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     const data = await res.json();
@@ -44,7 +44,7 @@ export async function createFaktura(fakturaDto) {
           })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowej faktury, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

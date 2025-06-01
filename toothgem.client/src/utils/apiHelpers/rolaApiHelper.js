@@ -2,7 +2,7 @@ export async function getRolas() {
   try{
     const res = await fetch(`https://localhost:7098/rola`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać ról, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -23,7 +23,7 @@ export async function createRola(nazwaRoli) {
         })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać roli, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -40,7 +40,7 @@ export async function deleteRolaById(id) {
     method: "DELETE"
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć roli o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

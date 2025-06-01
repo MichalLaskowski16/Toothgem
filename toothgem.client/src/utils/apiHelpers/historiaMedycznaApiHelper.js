@@ -10,7 +10,7 @@ export async function createHistoriaMedyczna(historiaMedycznaDto) {
         })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowej historii medycznej, ErrorMessage:  ${errorMessage}`);
     } 
     return await res.json();
@@ -27,7 +27,7 @@ export async function deleteHistoriaMedycznaById(id) {
       method: 'DELETE'
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć historii medycznej o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

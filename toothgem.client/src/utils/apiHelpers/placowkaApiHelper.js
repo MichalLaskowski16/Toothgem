@@ -2,7 +2,7 @@ export async function getPlacowkas() {
   try{
     const res = await fetch(`https://localhost:7098/api/placowka`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać placówek, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -23,7 +23,7 @@ export async function createPlacowka(placowkaRequestDto) {
       })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowej placówki, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -38,7 +38,7 @@ export async function getPlacowkaById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/placowka/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać placówki o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -56,7 +56,7 @@ export async function deletePlacowkaById(id) {
       method: "DELETE"
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć placówki o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -77,7 +77,7 @@ export async function updatePlacowkaById(id, placowkaRequestDto) {
       })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować placówki o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

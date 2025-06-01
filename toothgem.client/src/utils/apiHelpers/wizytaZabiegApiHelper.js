@@ -11,7 +11,7 @@ export async function createWizytaZabieg(wizytaZabiegDto){
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowego WizytaZabieg, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -28,7 +28,7 @@ export async function deleteWizytaZabiegById(id) {
       method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć WizytaZabieg o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

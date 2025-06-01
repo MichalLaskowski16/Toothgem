@@ -2,7 +2,7 @@ export async function getAddresses() {
   try{
     const res = await fetch('https://localhost:7098/adres');
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać listy adresów, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -26,7 +26,7 @@ export async function getAddresses() {
         })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowego adresu, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -43,7 +43,7 @@ export async function getAddresses() {
       method: 'DELETE'
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć adresu o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -67,7 +67,7 @@ export async function getAddresses() {
       })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować adresu o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

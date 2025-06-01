@@ -2,7 +2,7 @@ export async function getPracowniks() {
   try{
     const res = await fetch(`https://localhost:7098/api/pracownik`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać pracowników, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -32,7 +32,7 @@ export async function createPracownik(pracownikRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowego pracownika, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -47,7 +47,7 @@ export async function getPracownikById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/pracownik/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać pracownika o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -78,7 +78,7 @@ export async function updatePracownikById(id, pracownikRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować pracownika o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -95,7 +95,7 @@ export async function deletePracownikById(id) {
       method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć pracownika o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -117,7 +117,7 @@ export async function getPracownikByIdAndVisitDate(id, data) {
     });
 
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać wizyt pracownika o id: ${id} dla daty: ${data}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -132,7 +132,7 @@ export async function getLekarze() {
   try{
     const res = await fetch(`https://localhost:7098/api/pracownik/lekarze`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać lekarzy, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -149,7 +149,7 @@ export async function deleteLekarzById(id) {
       method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć lekarza o id ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -170,7 +170,7 @@ export async function addSpecjalizacjaToLekarz(lekarzId, specjalizacjaId) {
       body: JSON.stringify({ specjalizacjaId})
     });
     if(!res.ok) { 
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się przypisać specjalizacji od id: ${specjalizacjaId} u lekarza o id: ${lekarzId}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -187,7 +187,7 @@ export async function removeSpecjalizacjaFromLekarz(lekarzId, specjalizacjaId) {
       method: 'DELETE'
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć specjalizacji o id: ${specjalizacjaId} u lekarza o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

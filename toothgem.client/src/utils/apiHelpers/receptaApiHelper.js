@@ -2,7 +2,7 @@ export async function getReceptas() {
   try{
     const res = await fetch(`https://localhost:7098/api/recepta`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać recept, ErrorMessage: ${errorMessage}`);
     } 
     return res.json();
@@ -27,7 +27,7 @@ export async function createRecepta(receptaRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowej recepty, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -42,7 +42,7 @@ export async function getReceptaById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/recepta/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać recepta o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     const data = await res.json();
@@ -68,7 +68,7 @@ export async function updateReceptaById(id, receptaRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować recepty o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -85,7 +85,7 @@ export async function deleteReceptaById(id) {
       method: "DELETE",
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć recepty o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

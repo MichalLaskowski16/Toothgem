@@ -2,7 +2,7 @@ export async function getSpecjalizacje(){
   try{
     const res = await fetch(`https://localhost:7098/api/specjalizacje`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać specjalizacji, ErrorMessage: ${errorMessage}`);
     }
     return res.json();
@@ -23,7 +23,7 @@ export async function createSpecjalizacja(specjalizacjaRequestDto){
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć nowej specjalizacji, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -38,7 +38,7 @@ export async function getSpecjalizacjaById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/specjalizacje/${id}`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać specjalizacji o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     const data = await res.json();
@@ -56,7 +56,7 @@ export async function deleteSpecjalizacjaById(id) {
     method: "DELETE",
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć specjalizacji o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -77,7 +77,7 @@ export async function updateSpecjalizacjaById(id, specjalizacjaRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować specjalizacji o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

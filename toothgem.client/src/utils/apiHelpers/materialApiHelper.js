@@ -2,7 +2,7 @@ export async function getMaterials(){
   try {
     const res = await fetch('https://localhost:7098/api/material');
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać listy materiałów, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -17,7 +17,7 @@ export async function getMaterialById(id) {
   try{
     const res = await fetch(`https://localhost:7098/api/material/${id}`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać materiału o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -39,7 +39,7 @@ export async function createMaterial(materialRequestDto) {
         })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowego materiału, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -60,7 +60,7 @@ export async function updateMaterial(id, materialRequestDto) {
         })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować materiału o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -77,7 +77,7 @@ export async function deleteMaterial(id) {
       method: 'DELETE'
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć materiału o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

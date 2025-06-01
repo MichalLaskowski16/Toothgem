@@ -2,7 +2,7 @@ export async function getCzasPracys() {
   try {
     const res = await fetch('https://localhost:7098/api/czaspracy');
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać listy Czasu Pracy, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -17,7 +17,7 @@ export async function getCzasPracyById(id){
   try {
     const res = await fetch(`https://localhost:7098/api/czaspracy/${id}`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać Czasu Pracy o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     const data = await res.json();
@@ -43,7 +43,7 @@ export async function createCzasPracy(czasPracyDto) {
           })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowego czasu pracy, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -68,7 +68,7 @@ export async function createCzasPracy(czasPracyDto) {
           })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować czasu pracy o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -85,7 +85,7 @@ export async function createCzasPracy(czasPracyDto) {
       method: 'DELETE'
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć czasu pracy o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();

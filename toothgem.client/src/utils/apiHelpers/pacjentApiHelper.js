@@ -2,7 +2,7 @@ export async function getPacjents(){
   try{
     const res = await fetch(`https://localhost:7098/api/pacjent`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error('Nie udało się pobrać pacjentów');
     } 
     return await res.json();
@@ -29,7 +29,7 @@ export async function createPacjent(pacjentRequestDto) {
         })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się dodać nowego pacjenta, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -56,7 +56,7 @@ export async function updatePacjent(id, pacjentRequestDto) {
         })
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się zaktualizować pacjenta o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
@@ -71,7 +71,7 @@ export async function getPacjentListPaginated(pageNumber, pageSize) {
   try {
     const res = await fetch(`https://localhost:7098/api/pacjent?pageNumer=${pageNumber}&pageSize=${pageSize}`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać listy pacjentów, ErrorMessage: ${errorMessage}`);
       
     }
@@ -87,7 +87,7 @@ export async function getPacjentById(id) {
   try {
     const res = await fetch(`https://localhost:7098/api/pacjent/${id}`);
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać pacjenta o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
@@ -105,7 +105,7 @@ export async function deletePacjentById(id) {
       method: "DELETE"
     });
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć pacjenta o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -129,7 +129,7 @@ export async function getPacjentByIdAndVisitDate(id, data){
     });
 
     if(!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać wizyt pacjenta o id: ${id} dla daty: ${data}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();

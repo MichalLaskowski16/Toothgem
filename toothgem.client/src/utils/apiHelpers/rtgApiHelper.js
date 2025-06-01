@@ -2,7 +2,7 @@ export async function getRtg() {
   try{
     const res = await fetch(`https://localhost:7098/api/rtg`);
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się pobrać rtg, ErrorMessage: ${errorMessage}`);
     }
     return await res.json();
@@ -27,7 +27,7 @@ export async function createRtg(pacjentId, opisRtg, dataRtg, file) {
     });
 
     if (!res.ok) {
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się stworzyć rtg, ErrorMessage: ${errorMessage}`);  
     }
     return await res.json();
@@ -44,7 +44,7 @@ export async function deleteRtgById(id) {
       method: "DELETE"
     });
     if(!res.ok){
-      const errorMessage = res.text();
+      const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć rtg o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
