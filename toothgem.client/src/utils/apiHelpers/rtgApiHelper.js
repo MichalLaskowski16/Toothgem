@@ -1,7 +1,16 @@
 export async function getRtg() {
-  const res = await fetch(`https://localhost:7098/api/rtg`);
-  if(!res.ok) throw new Error(`Nie udało się pobrać rtg`);
-  return await res.json();
+  try{
+    const res = await fetch(`https://localhost:7098/api/rtg`);
+    if(!res.ok){
+      const errorMessage = res.text();
+      throw new Error(`Nie udało się pobrać rtg, ErrorMessage: ${errorMessage}`);
+    }
+    return await res.json();
+  } catch(error) {
+    console.error("getRtg error:", error);
+    throw new Error(`Nie udało się pobrać rtg: ${error.message}`);
+  }
+  
 }
 
 export async function createRtg(pacjentId, opisRtg, dataRtg, file) {
@@ -11,22 +20,36 @@ export async function createRtg(pacjentId, opisRtg, dataRtg, file) {
   url.searchParams.set(["pacjentId", pacjentId],["opis", opisRtg], ["data", formattedDate]);
   const formData = new FormData();
   formData.append('file', file);
+  try{
+    const res = await fetch(url, {
+      method: 'POST',
+      body: formData
+    });
 
-  const res = await fetch(url, {
-    method: 'POST',
-    body: formData
-  });
-
-  if (!res.ok) {
-    throw new Error(`Nie udało się usunąć rtg o id: ${id}`);  
+    if (!res.ok) {
+      const errorMessage = res.text();
+      throw new Error(`Nie udało się stworzyć rtg, ErrorMessage: ${errorMessage}`);  
+    }
+    return await res.json();
+  } catch(error){
+    console.error("createRtg error:", error);
+    throw new Error(`Nie udało się stworzyć rtg: ${error.message}`);
   }
-  return await res.json();
+  
 }
 
 export async function deleteRtgById(id) {
-  const res = await fetch(`https://localhost:7098/api/rtg/${id}`,{
-    method: "DELETE"
-  });
-  if(!res.ok) throw new Error(`Nie udało się usunąć rtg o id: ${id}`);
-  return await res.json();
+  try{
+    const res = await fetch(`https://localhost:7098/api/rtg/${id}`,{
+      method: "DELETE"
+    });
+    if(!res.ok){
+      const errorMessage = res.text();
+      throw new Error(`Nie udało się usunąć rtg o id: ${id}, ErrorMessage: ${errorMessage}`);
+    } 
+    return await res.json();
+  } catch(error){
+    console.error("deleteRtgById error:", error);
+    throw new Error(`Nie udało się usunąć rtg po id: ${error.message}`);
+  }
 }
