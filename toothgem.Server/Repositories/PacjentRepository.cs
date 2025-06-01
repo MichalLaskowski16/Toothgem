@@ -40,7 +40,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<List<Pacjent>> GetAllAsync(int pageNumber=0, int pageSize=0, string search="")
         {
-            Console.WriteLine(search);
+            
             if (pageNumber>0 && pageSize> 0){
                 return await _toothGemDbContext.Pacjents.Include(s => s.Adres).Where(u =>
                                                             EF.Functions.Like(u.Imie, $"%{search}%") ||

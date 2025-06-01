@@ -21,11 +21,16 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetPracownicy()
+        public async Task<ActionResult> GetPracownicy(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var pracownicy = await _pracownikRepository.GetAllAsync();
-            var pracownicyDto = pracownicy.Select(s => s.ToPracownikDto());
-            return Ok(pracownicyDto);
+            var pracownicy = await _pracownikRepository.GetAllAsync(pageNumber, pageSize, search);
+            var total = await _pracownikRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<Pracownik>
+            {
+                Results = pracownicy,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

@@ -21,8 +21,35 @@ namespace toothgem.Server.Repositories
             return recepta;
         }
 
-        public async Task<List<Recepta>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
+            var totalRecords = await _toothGemDbContext.Recepta.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Lek, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+
+        public async Task<List<Recepta>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Recepta.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Lek, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
             return await _toothGemDbContext.Recepta.ToListAsync();
         }
 

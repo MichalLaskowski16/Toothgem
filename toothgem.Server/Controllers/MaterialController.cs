@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -17,11 +18,17 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetMaterials()
+        public async Task<ActionResult> GetMaterials(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var materials = await _materialRepository.GetAllAsync();
+            var materials = await _materialRepository.GetAllAsync(pageNumber, pageSize, search);
             var materialsDto = materials.Select(m => m.ToMaterialDto());
-            return Ok(materialsDto);
+            var total = await _materialRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<MaterialResponseDto>
+            {
+                Results = materialsDto,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Space, Card, Button, Input, Select } from 'antd';
 import DeletePopup from './DeletePopup.jsx';
 
-import { fetchPacjentById, fetchPracownikById, fetchZwolnienieById } from './utils/apiHelpers.js';
+import { fetchPacjentById, fetchPracownikById } from './utils/apiHelpers.js';
 import { getEntityById } from './utils/entityCache.js';
 
 const { Option } = Select;

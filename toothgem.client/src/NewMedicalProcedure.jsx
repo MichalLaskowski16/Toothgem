@@ -38,7 +38,7 @@ function NewMedicalProcedure({ tooth, isVisible, onCancel, appointment }) {
     useEffect(() => {
         axios.get('/api/zabieg')
             .then(response => {
-                setZabiegi(response.data);
+                setZabiegi(response.data.results);
             })
             .catch(error => {
                 console.error('Błąd ładowania danych:', error);

@@ -12,8 +12,30 @@ namespace toothgem.Server.Repositories
             _toothGemDbContext = toothGemDbContext;
         }
 
-        public async Task<List<Material>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
+            var totalRecords = await _toothGemDbContext.Materials.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Nazwa, $"%{search}%")
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Material>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Materials.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Nazwa, $"%{search}%")
+                                                             ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
             return await _toothGemDbContext.Materials.ToListAsync();
         }
 

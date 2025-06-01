@@ -20,11 +20,11 @@ function WizytaNew() {
 
         fetch('https://localhost:7098/api/pracownik')
             .then(response => response.json())
-            .then(data => setPracownicy(data));
+            .then(data => setPracownicy(data.results));
 
         fetch('https://localhost:7098/api/placowka')
             .then(response => response.json())
-            .then(data => setPlacowki(data));
+            .then(data => setPlacowki(data.results));
 
         fetch('https://localhost:7098/api/czasPracy')
             .then(response => response.json())

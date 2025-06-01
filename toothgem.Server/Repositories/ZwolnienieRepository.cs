@@ -21,8 +21,34 @@ namespace toothgem.Server.Repositories
             return zwolnienie;
         }
 
-        public async Task<List<Zwolnienie>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
+            var totalRecords = await _toothGemDbContext.Zwolnienies.Where(u =>
+                                                             EF.Functions.Like(u.DataWystawienia.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.DataOd.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.DataDo.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Zwolnienie>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Zwolnienies.Where(u =>
+                                                             EF.Functions.Like(u.DataWystawienia.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.DataOd.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.DataDo.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
             return await _toothGemDbContext.Zwolnienies.ToListAsync();
         }
 

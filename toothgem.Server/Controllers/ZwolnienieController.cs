@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -20,11 +21,17 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<IActionResult> GetZwolnienia()
+        public async Task<IActionResult> GetZwolnienia(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var zwolnienia = await _zwolnienieRepository.GetAllAsync();
+            var zwolnienia = await _zwolnienieRepository.GetAllAsync(pageNumber, pageSize, search);
             var zwolnieniaDto = zwolnienia.Select(z => z.ToZwolnienieDto());
-            return Ok(zwolnieniaDto);
+            var total = await _zwolnienieRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<ZwolnienieResponseDto>
+            {
+                Results = zwolnieniaDto,
+                Meta = total,
+            };
+            return Ok(Response);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetZwolnienieById(int id)
