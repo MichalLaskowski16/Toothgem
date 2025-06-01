@@ -15,7 +15,7 @@ function Materials() {
                 </Link>
             </div>   
             <Divider className="divider1" />
-            <GenericListView endpoint={'material'} columns={['id', 'nazwa']} redirect="/material/" />
+            <GenericListView endpoint={'material'} columns={['id', 'nazwa']} redirect="/materialy/" />
         </>
     );
 }
