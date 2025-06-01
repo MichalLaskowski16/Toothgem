@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, Button, Input } from 'antd';
+import { Space, Card, Button, Input } from 'antd';
 import { useNavigate } from "react-router-dom";
 import DeletePopup from './DeletePopup.jsx';
 

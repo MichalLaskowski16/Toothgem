@@ -1,4 +1,6 @@
-﻿import React from 'react';
+﻿/* eslint-disable no-unused-vars */
+/* eslint-disable react/prop-types */
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Button, Form, Input, Select, Space, Card } from 'antd';
 import { useNavigate } from "react-router-dom";

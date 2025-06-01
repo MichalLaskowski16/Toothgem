@@ -21,19 +21,19 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetPacjent(int pageNumer =1 , int pageSize=10)
+        public async Task<ActionResult> GetPacjent()
         {
-            var pacjenci = await _pacjentRepository.GetAllAsync(pageNumer, pageSize);
+            var pacjenci = await _pacjentRepository.GetAllAsync();
             var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
             return Ok(pacjenciDto);
         }
 
         [HttpGet("lista")]
-        public async Task<ActionResult> GetPatientsPaginated(int pageNumber = 1, int pageSize = 10)
+        public async Task<ActionResult> GetPatientsPaginated(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var pacjenci = await _pacjentRepository.GetAllAsync(pageNumber, pageSize);
+            var pacjenci = await _pacjentRepository.GetAllAsync(pageNumber, pageSize, search);
             var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
-            var total = await _pacjentRepository.GetTotalPages(pageSize);
+            var total = await _pacjentRepository.GetTotalPages(pageSize, search);
             var Response = new ApiResponse<PacjentResponseDto>
             {
                 Results = pacjenciDto,

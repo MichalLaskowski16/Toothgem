@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+﻿/* eslint-disable no-unused-vars */
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Divider, Space, Card, List, Button, Dropdown, message, Typography } from 'antd';
 import DeletePopup from './DeletePopup.jsx'
@@ -213,7 +214,7 @@ function WizytaId() {
                     )} />
                 </Col>
                 <Col xs={24} sm={12} md={12} lg={6} xl={6}>
-                    <List pagination={{ pageSize: 5 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi.reverse()} size="small" renderItem={(item, index) => (
+                    <List pagination={{ pageSize: 3 }} header={<div style={{ textAlign: "center" }}>&#128300; Zabiegi</div>} style={{ backgroundColor: "white", height: "50vh", marginTop: "10px", marginRight:"10px", boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px' }} itemLayout="horizontal" dataSource={zabiegi.reverse()} size="small" renderItem={(item, index) => (
                         <List.Item>
                             {item }
                         </List.Item>

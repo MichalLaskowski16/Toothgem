@@ -1,0 +1,34 @@
+/* eslint-disable react/jsx-key */
+/* eslint-disable no-unused-vars */
+import { useState } from 'react';
+import {useNavigate } from "react-router-dom";
+
+
+function GenericTable({ data, columns, redirect }) {
+	const navigateTo = useNavigate();
+	if (!data || data.length === 0 || !columns || columns.length ===0) {
+		return <p>Brak danych</p>;
+	}
+
+	function createHeaders(){
+		return columns.map(h => <th key={h}>{h.toUpperCase()}</th>);
+	}
+
+	function createTableData() {
+		return data.map(d => <tr>{columns.map(c => { if (c == 'id') { return <td><button onClick={() => navigateTo(`${redirect}${d[c]}`)}>{d[c]}</button></td> } else return <td>{d[c]}</td>; })}</tr>);
+	}
+
+	
+	return (
+		<>
+			<table className="medical-table">
+				<tr>{createHeaders()}</tr>
+				{createTableData()}
+			</table>
+		</>
+	);
+
+
+}
+
+export default GenericTable;
