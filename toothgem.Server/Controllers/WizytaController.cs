@@ -23,7 +23,7 @@ namespace toothgem.Server.Controllers
             var wizyty  = await _wizytaRepository.GetAllAsync(pageNumber, pageSize, search);
 
             var total = await _wizytaRepository.GetTotalPages(pageSize, search);
-            var wizytyDto = wizyty.Select(w=> new {Id = w.Id, Status = w.Status, Data = w.Data.ToString().Replace("T", " ").Remove(w.Data.ToString().Length - 3), Pacjent = w.Pacjent.Imie + " "+ w.Pacjent.Nazwisko, Pesel = w.Pacjent.Pesel, Lekarz = w.Pracownik.Imie + " " + w.Pracownik.Nazwisko });
+            var wizytyDto = wizyty.Select(w=> new {Id = w.Id, Status = w.Status, Data = w.Data.ToString().Replace("T", " ").Remove(w.Data.ToString().Length-3) });
             var Response = new ApiResponse<Object>
             {
                 Results = wizytyDto,

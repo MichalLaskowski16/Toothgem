@@ -16,7 +16,7 @@ function Wizyty() {
                 </Link>
             </div>
             <Divider className="divider1" />
-            <GenericListView endpoint={'wizyta'} columns={['id', 'status', 'data', 'pacjent', 'pesel', 'lekarz']} redirect="/wizyty/" />
+            <GenericListView endpoint={'wizyta'} columns={['id', 'status', 'data']} redirect="/wizyty/" />
 
         </>
     );
