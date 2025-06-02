@@ -24,9 +24,9 @@ namespace toothgem.Server.Controllers
         public async Task<IActionResult> GetZwolnienia(int pageNumber = 1, int pageSize = 10, string search = "")
         {
             var zwolnienia = await _zwolnienieRepository.GetAllAsync(pageNumber, pageSize, search);
-            var zwolnieniaDto = zwolnienia.Select(z => z.ToZwolnienieDto());
+            var zwolnieniaDto = zwolnienia.Select(z => new { Id = z.Id, DataWystawienia = z.DataWystawienia, Opis = z.Opis, Pacjent = z.Pacjent.Imie + " " + z.Pacjent.Nazwisko, Pesel = z.Pacjent.Pesel.ToString(), Lekarz = z.Pracownik.Imie + " " + z.Pracownik.Nazwisko });
             var total = await _zwolnienieRepository.GetTotalPages(pageSize, search);
-            var Response = new ApiResponse<ZwolnienieResponseDto>
+            var Response = new ApiResponse<Object>
             {
                 Results = zwolnieniaDto,
                 Meta = total,

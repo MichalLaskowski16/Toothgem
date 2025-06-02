@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List, Button, Row, Col, Image, Select, message } from 'antd';
+import { Divider, Space, Card, List, Button, Row, Col, Select, message } from 'antd';
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { fetchLekarzById, fetchSpecjalizacjes, addSpecjalizacjaToLekarz, removeSpecjalizacjaFromLekarz } from './utils/apiHelpers.js';
@@ -96,8 +96,10 @@ function LekarzId() {
                 headers: { "Content-Type": "application/json; charset=utf-8", 'Accept': 'application/json' },
             });
         if (response.ok) {
-            console.log("Lekarz zostal usuniety.");
             navigateTo("/lekarze/");
+            message.succes("Lekarz zostal usuniety.");
+        } else {
+            message.error("Nie można usunąć lekarza.");
         }
     }
     

@@ -2,12 +2,12 @@
 /* eslint-disable no-unused-vars */
 import { useState } from 'react';
 import {useNavigate } from "react-router-dom";
-import { Button } from "antd";
+import { Button, Skeleton } from "antd";
 
 function GenericTable({ data, columns, redirect }) {
 	const navigateTo = useNavigate();
 	if (!data || data.length === 0 || !columns || columns.length ===0) {
-		return <p>Brak danych</p>;
+		return <Skeleton active/>;
 	}
 
 	function createHeaders(){

@@ -17,7 +17,7 @@ function Receptas() {
         </Link>
       </div>     
       <Divider className="divider1" />
-          <GenericListView endpoint={'recepta'} columns={['id', 'data', 'lek', 'opis']} redirect="/recepta/"></GenericListView>
+          <GenericListView endpoint={'recepta'} columns={['id', 'pacjent','pesel','lekarz','data', 'lek', 'opis']} redirect="/recepta/"></GenericListView>
     </>
   );
 }

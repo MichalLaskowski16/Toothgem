@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, Button, Input } from 'antd';
+import { message, Space, Card, Button, Input } from 'antd';
 import { useNavigate } from "react-router-dom";
 import DeletePopup from './DeletePopup.jsx';
 
@@ -37,8 +37,10 @@ function MaterialId() {
         });
 
         if (response.ok) {
-            console.log("Material was deleted.");
-            navigateTo("/materials/");
+            navigateTo("/materialy/");
+            message.success("Materiał został usunięty.");
+        } else {
+            message.error("Nie udało się usunać materiału.");
         }
     }
 
@@ -70,7 +72,12 @@ function MaterialId() {
             setIsEditing(false);
             const updatedMaterial = await response.json();
             setMaterial(updatedMaterial);
+            message.success("Materiał został zaktualizowany.");
         }
+        else {
+            message.success("Nie udało się zaktualizować materiału.");
+        }
+
     };
 
     const handleChange = (e) => {
@@ -84,11 +91,11 @@ function MaterialId() {
 
     return (
         <>
-            <Button danger className="delete-button" onClick={handleDelete}>
-                Delete
+            <Button danger  onClick={handleDelete}>
+                Usuń
             </Button>
-            <Button type="primary" className="edit-button" onClick={handleEdit} style={{ marginLeft: '10px' }}>
-                Edit
+            <Button type="primary"  onClick={handleEdit} style={{ marginLeft: '10px' }}>
+                Edytuj
             </Button>
 
             <Space direction="vertical" style={{ width: '100%', padding: '20px' }}>
@@ -101,7 +108,7 @@ function MaterialId() {
                         />
                     ) : material.nazwa}
                     bordered={false}
-                    style={{ width: '100%', boxShadow: "2px 2px 10px steelblue", borderRadius: "3px" }}
+                    style={{ width: '100%', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: "3px" }}
                     extra={
                         isEditing ? (
                             <Button onClick={handleSave} type="primary">Save</Button>

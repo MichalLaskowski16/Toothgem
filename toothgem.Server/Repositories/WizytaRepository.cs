@@ -18,8 +18,42 @@ namespace toothgem.Server.Repositories
             return wizyta;
         }
 
-        public async Task<List<Wizytum>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
+            var totalRecords = await _toothGemDbContext.Wizyta.Include(p => p.Pacjent).Include(p=> p.Pracownik).Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Status, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Pesel.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Nazwisko, $"%{search}%") 
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Wizytum>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Wizyta.Include(p => p.Pacjent).Include(p => p.Pracownik).Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Status, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Pesel.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Nazwisko, $"%{search}%")
+                                                             ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
             return await _toothGemDbContext.Wizyta.Include(p=>p.Pacjent).Include(p=>p.Pracownik).ToListAsync();
         }
 

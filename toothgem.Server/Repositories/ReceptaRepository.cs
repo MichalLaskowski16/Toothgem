@@ -23,11 +23,16 @@ namespace toothgem.Server.Repositories
 
         public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
-            var totalRecords = await _toothGemDbContext.Recepta.Where(u =>
+            var totalRecords = await _toothGemDbContext.Recepta.Include(r => r.Pracownik).Include(r => r.Pacjent).Where(u =>
                                                              EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
                                                              EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
                                                              EF.Functions.Like(u.Lek, $"%{search}%") ||
-                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             EF.Functions.Like(u.Opis, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Pesel.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Nazwisko, $"%{search}%")
                                                              ).AsNoTracking().CountAsync();
             var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
 
@@ -43,11 +48,16 @@ namespace toothgem.Server.Repositories
         {
             if (pageNumber > 0 && pageSize > 0)
             {
-                return await _toothGemDbContext.Recepta.Where(u =>
+                return await _toothGemDbContext.Recepta.Include(r=>r.Pracownik).Include(r => r.Pacjent).Where(u =>
                                                              EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
                                                              EF.Functions.Like(u.Data.ToString(), $"%{search}%") ||
                                                              EF.Functions.Like(u.Lek, $"%{search}%") ||
-                                                             EF.Functions.Like(u.Opis, $"%{search}%")
+                                                             EF.Functions.Like(u.Opis, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pacjent.Pesel.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Pracownik.Nazwisko, $"%{search}%")
                                                              ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
             }
             return await _toothGemDbContext.Recepta.ToListAsync();

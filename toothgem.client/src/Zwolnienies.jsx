@@ -18,7 +18,7 @@ function Zwolnienies(){
                 </Link>
             </div>
             <Divider className="divider1" />
-            <GenericListView endpoint={'zwolnienie'} columns={['id', 'dataWystawienia', 'dataOd', 'dataDo', 'opis']} redirect="/zwolnienie/" />
+            <GenericListView endpoint={'zwolnienie'} columns={['id', 'dataWystawienia', 'opis', 'pacjent','pesel' ,'lekarz']} redirect="/zwolnienie/" />
         </>
     );
 }
