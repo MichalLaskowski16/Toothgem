@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List, Button, Row, Col, Image } from 'antd';
+import { Divider, Space, Card, List, Button, Row, Col, Image, message } from 'antd';
 import DeletePopup from './DeletePopup.jsx'
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -65,8 +65,12 @@ function Patients() {
                 headers: { "Content-Type": "application/json; charset=utf-8", 'Accept': 'application/json' },
             });
         if (response.ok) {
-            console.log("Pacjent zostal usuniety.");
-            navigateTo("/pacjenci/");
+            message.success("Pacjent zostal usuniety");
+            navigateTo("/pacjent/lista");
+        }
+        else {
+
+            message.error("Nie udało się usunąć pacjenta.");
         }
     }
 
@@ -143,11 +147,11 @@ function Patients() {
 
     return (<>
         <Button danger='true' className="delete-button" onClick={() => handleDelete(id)}>
-        Delete
+        Usuń
         </Button>
         <Link to={`/pacjenci/${contents['id']}/edycja`} style={{ margin: "0,0,0,0;" }}>
             <Button type="primary" className="edit-button" style={{ marginLeft: '10px' }}>
-                Edit
+                Edytuj
             </Button>
         </Link>
 

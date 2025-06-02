@@ -2,7 +2,7 @@
 /* eslint-disable no-unused-vars */
 import { useState } from 'react';
 import {useNavigate } from "react-router-dom";
-
+import { Button } from "antd";
 
 function GenericTable({ data, columns, redirect }) {
 	const navigateTo = useNavigate();
@@ -15,7 +15,7 @@ function GenericTable({ data, columns, redirect }) {
 	}
 
 	function createTableData() {
-		return data.map(d => <tr>{columns.map(c => { if (c == 'id') { return <td><button onClick={() => navigateTo(`${redirect}${d[c]}`)}>{d[c]}</button></td> } else return <td>{d[c]}</td>; })}</tr>);
+		return data.map(d => <tr>{columns.map(c => { if (c == 'id') { return <td><Button type="primary" style={{ backgroundColor: '#91bccc' }}  onClick={() => navigateTo(`${redirect}${d[c]}`)}>{d[c]}</Button></td> } else return <td>{d[c]}</td>; })}</tr>);
 	}
 
 	

@@ -75,7 +75,7 @@ function App() {
                         </Header>
                         <Content className="content1">
                             <Routes>
-                                <Route exact path="/" element={<Wizyty />} />
+                                <Route exact path="/" element={<Patients />} />
                                 <Route exact path="/wizyty" element={<Wizyty />} />
                                 <Route exact path="/wizyty/:id" element={<WizytaId />} />
                                 <Route exact path="/wizyty/nowy" element={<WizytaNew />} />
