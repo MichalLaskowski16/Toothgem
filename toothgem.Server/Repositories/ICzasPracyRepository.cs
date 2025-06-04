@@ -9,5 +9,6 @@ namespace toothgem.Server.Repositories
         Task<CzasPracy> CreateAsync(CzasPracy czasPracy);
         Task<CzasPracy?> RemoveAsync(int id);
         Task<CzasPracy> UpdateAsync(CzasPracy czasPracy);
+        Task<CzasPracy?> GetByPracownikIdAndDateAsync(int pracownikId, DateTime data);
     }
 }

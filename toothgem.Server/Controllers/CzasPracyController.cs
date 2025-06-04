@@ -71,5 +71,16 @@ namespace toothgem.Server.Controllers
 
             return Ok("Czas pracy został usunięty.");
         }
+
+        [HttpGet("pracownik-data")]
+        public async Task<IActionResult> GetCzasPracyByPracownikIdAndDate([FromQuery] int pracownikId, [FromQuery] DateTime data)
+        {
+            var czasPracy = await _czasPracyRepository.GetByPracownikIdAndDateAsync(pracownikId, data.Date);
+
+            if (czasPracy == null)
+                return NotFound("Brak wpisanych godzin pracy dla podanej daty");
+
+            return Ok(czasPracy);
+        }
     }
 }

@@ -60,7 +60,7 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> UpdatePracownik(int id, PracownikRequestDto dto)
+        public async Task<ActionResult> UpdatePracownik(int id, [FromBody] PracownikRequestDto dto)
         {
             var existing = await _pracownikRepository.GetByIdAsync(id);
             if (existing == null)

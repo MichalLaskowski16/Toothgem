@@ -51,6 +51,7 @@ export async function getPracownikById(id) {
       throw new Error(`Nie udało się pobrać pracownika o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
+    console.log(data);
     return Array.isArray(data) ? data[0] : data;
   } catch(error) {
     console.error("getPracownikById error:", error);
@@ -105,10 +106,10 @@ export async function deletePracownikById(id) {
   }
 }
 
-export async function getPracownikByIdAndVisitDate(id, data) {
+export async function getPracownikByIdAndVisitDate(id, todayDate) {
   try {
-      const url = new URL(`https://localhost:7098/api/pracownik/${id}/wizyty`);
-    url.searchParams.set("data", data);
+    const url = new URL(`https://localhost:7098/api/pracownik/${id}/wizyty`);
+    url.searchParams.set("data", todayDate);
     const res = await fetch(url.toString(), {
       method: "GET",
       headers: {
@@ -118,10 +119,10 @@ export async function getPracownikByIdAndVisitDate(id, data) {
 
     if(!res.ok) {
       const errorMessage = await res.text();
-      throw new Error(`Nie udało się pobrać wizyt pracownika o id: ${id} dla daty: ${data}, ErrorMessage: ${errorMessage}`);
+      throw new Error(`Nie udało się pobrać wizyt pracownika o id: ${id} dla daty: ${todayDate}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
-    return Array.isArray(data) ? data[0] : data;
+    return data;
   } catch(error) {
     console.error("getPracownikByIdAndVisitDate error:", error);
     throw new Error(`Nie udało się pobrać wizyt pracownika o id: ${id}, ${error.message}`);
@@ -141,6 +142,21 @@ export async function getLekarze() {
     throw new Error(`Nie udało się pobrać lekarzy, ${error.message}`);
   }
   
+}
+
+export async function getLekarzById(id) {
+  try {
+    const res = await fetch(`https://localhost:7098/api/pracownik/lekarze/${id}`);
+    if(!res.ok) {
+      const errorMessage = await res.text();
+      throw new Error(`Nie udało się pobrać lekarza o id ${id}, ErrorMessage: ${errorMessage}`);
+    } 
+    const data = await res.json();
+    return Array.isArray(data) ? data[0] : data;
+  } catch(error) {
+    console.error("getLekarzById error:", error);
+    throw new Error(`Nie udało się pobrać lekarza o id: ${id}, ${error.message}`);
+  }
 }
 
 export async function deleteLekarzById(id) {
@@ -169,6 +185,7 @@ export async function addSpecjalizacjaToLekarz(lekarzId, specjalizacjaId) {
       },
       body: JSON.stringify({ specjalizacjaId})
     });
+    console.log(`lekarzId: ${lekarzId}, specjalizacjaId: ${specjalizacjaId}`);
     if(!res.ok) { 
       const errorMessage = await res.text();
       throw new Error(`Nie udało się przypisać specjalizacji od id: ${specjalizacjaId} u lekarza o id: ${lekarzId}, ErrorMessage: ${errorMessage}`);

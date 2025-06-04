@@ -95,3 +95,32 @@ export async function createCzasPracy(czasPracyDto) {
   }
     
  }
+
+ export function generateGodziny() {
+  const START_HOUR = 8;
+  const END_HOUR = 19;
+  const godziny = [];
+  for (let h = START_HOUR; h <= END_HOUR; h++) {
+    godziny.push(`${h.toString().padStart(2, '0')}:00`);
+  }
+  return godziny;
+ }
+
+ export async function getCzasPracyByPracownikIdAndDate(pracownikId, data) {
+  try {
+    const url = new URL(`https://localhost:7098/api/czaspracy/pracownik-data`);
+    url.searchParams.set("pracownikId", pracownikId);
+    url.searchParams.set("data", data);
+
+    const res = await fetch(url.toString());
+    if(!res.ok) {
+      const errorMessage = await res.text();
+      throw new Error(`Nie udało się pobrać czasu pracy dla pracownika o id: ${pracownikId} i ${data}, ErrorMessage: ${errorMessage}`)
+    }
+    
+    return res.json();
+  } catch (error) {
+    console.log("getCzasPracyByPracownikIdAndDate error:", error);
+    throw new Error(`Nie udało się pobrać czasu pracy dla pracownika o id: ${pracownikId} i ${data}, ErrorMessage: ${error.message}`);
+  }
+}

@@ -77,7 +77,7 @@ export async function updateSpecjalizacjaById(id, specjalizacjaRequestDto) {
       })
     });
     if(!res.ok){
-      const errorMessage = await res.text();
+      const errorMessage = res.text();
       throw new Error(`Nie udało się zaktualizować specjalizacji o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();

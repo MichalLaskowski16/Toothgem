@@ -56,15 +56,16 @@ export async function getAddresses() {
 
  export async function updateAddress(id, ulica, nrDomu, nrMieszkania, miejscowosc) {
   try {
-    const res = await fetch(`https://localhost:7098/adres/${id}`, {
-      method: 'PUT',
-      headers: {"Content-Type": "application/json; charset=utf-8"},
-      body: JSON.stringify({
-        "ulica": ulica,
-        "nrDomu": nrDomu,
-        "nrMieszkania": nrMieszkania,
-        "miejscowosc": miejscowosc
-      })
+    const url = new URL(`https://localhost:7098/adres/${id}`);
+    url.searchParams.append("ulica", ulica);
+    url.searchParams.append("nrDomu", nrDomu);
+    if(nrMieszkania !== null && nrMieszkania !== undefined) {
+      url.searchParams.append("nrMieszkania", nrMieszkania);
+    }
+    url.searchParams.append("miejscowosc", miejscowosc);
+
+    const res = await fetch(url.toString(), {
+      method: 'PUT'
     });
     if(!res.ok) {
       const errorMessage = await res.text();

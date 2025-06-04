@@ -56,11 +56,14 @@ namespace toothgem.Server.Repositories
         public async Task<Pracownik?> GetLekarzByIdAsync(int id)
         {
             return await _toothGemDbContext.Pracowniks
-                .Include(p => p.Rola)
-                .Include(p => p.Adres)
-                .Include(p => p.LekarzSpecjalizacjas)
+                .Include(l => l.Rola)
+                .Include(l => l.Adres)
+                .Include(l => l.Wizyta)
+                    .ThenInclude(p => p.Pacjent)
+                .Include(l => l.CzasPracies)
+                .Include(l => l.LekarzSpecjalizacjas)
                     .ThenInclude(ls => ls.Specjalizacja)
-                .Where(p => p.Rola.Nazwa.ToLower() == "lekarz")
+                .Where(l => l.Rola.Nazwa.ToLower() == "lekarz")
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
@@ -87,8 +90,9 @@ namespace toothgem.Server.Repositories
             if (lekarz == null)
                 return null;
 
-            // Usuniecie powiazawnia specjalizacji
+            // Usuniecie powiazania specjalizacji
             _toothGemDbContext.LekarzSpecjalizacjas.RemoveRange(lekarz.LekarzSpecjalizacjas);
+            // _toothGemDbContext.CzasPracies.RemoveAsync(lekarz.CzasPracies.id);
 
             _toothGemDbContext.Pracowniks.Remove(lekarz);
             await _toothGemDbContext.SaveChangesAsync();
@@ -118,7 +122,6 @@ namespace toothgem.Server.Repositories
 
         public async Task<LekarzResponseDto?> AddSpecjalizacjaToLekarzAsync(int lekarzId, int specjalizacjaId)
         {
-            Console.WriteLine($"[INFO] Próba przypisania specjalizacji ID: {specjalizacjaId} do lekarza ID: {lekarzId}");
 
             var lekarz = await _toothGemDbContext.Pracowniks
                 .Include(p => p.Rola)
@@ -129,20 +132,17 @@ namespace toothgem.Server.Repositories
 
             if (lekarz == null)
             {
-                Console.WriteLine($"[WARN] Nie znaleziono lekarza o ID: {lekarzId}");
                 return null;
             }
 
             if (lekarz.Rola?.Nazwa.ToLower() != "lekarz")
             {
-                Console.WriteLine($"[WARN] Użytkownik o ID {lekarzId} nie ma roli 'lekarz'. Aktualna rola: {lekarz.Rola?.Nazwa}");
                 return null;
             }
 
             var specjalizacja = await _toothGemDbContext.Specjalizacjas.FindAsync(specjalizacjaId);
             if (specjalizacja == null)
             {
-                Console.WriteLine($"[WARN] Nie znaleziono specjalizacji o ID: {specjalizacjaId}");
                 return null;
             }
 
@@ -151,7 +151,6 @@ namespace toothgem.Server.Repositories
 
             if (alreadyExists)
             {
-                Console.WriteLine($"[INFO] Specjalizacja ID {specjalizacjaId} jest już przypisana lekarzowi ID {lekarzId}");
                 return null;
             }
 
@@ -170,7 +169,6 @@ namespace toothgem.Server.Repositories
                     .ThenInclude(ls => ls.Specjalizacja)
                 .FirstOrDefaultAsync(p => p.Id == lekarzId);
 
-            Console.WriteLine($"[SUCCESS] Pomyślnie przypisano specjalizację lekarzowi ID {lekarzId}");
 
             return updatedLekarz?.ToLekarzDto();
         }

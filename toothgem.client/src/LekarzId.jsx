@@ -2,12 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, List, Button, Row, Col, Image, Select, message } from 'antd';
+import { Divider, Space, Card, List, Button, Row, Col, Modal, DatePicker, TimePicker, Form, Input, Select, message } from 'antd';
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { fetchLekarzById, fetchSpecjalizacjes, addSpecjalizacjaToLekarz, removeSpecjalizacjaFromLekarz } from './utils/apiHelpers.js';
+import { getSpecjalizacje } from './utils/apiHelpers/specjalizacjaApiHelper.js';
+import { getLekarzById, addSpecjalizacjaToLekarz, removeSpecjalizacjaFromLekarz, 
+deleteLekarzById
+ } from './utils/apiHelpers/pracownikApiHelper.js';
+import { createCzasPracy } from './utils/apiHelpers/czasPracyApiHelper.js';
+import { getPlacowkas } from './utils/apiHelpers/placowkaApiHelper.js';
 import DzienKalendarzLekarza from './DzienKalendarzLekarza.jsx';
 import DeletePopup from './DeletePopup.jsx';
+import dayjs from 'dayjs';
 
 function LekarzId() {
     const { id } = useParams();
@@ -15,7 +21,13 @@ function LekarzId() {
 
     const [lekarz, setLekarz] = useState();
     const [specjalizacje, setSpecjalizacje] = useState([]);
+    const [czasPracy, setCzasPracy] = useState([]);
+    const [placowki, setPlacowka] = useState([]);
+    const [form] = Form.useForm();
+    const [isModalVisible, setIsModalVisible] = useState(false);
     const [nowaSpecjalizacja, setNowaSpecjalizacja] = useState();
+
+    
 
     const [popup, setPopup] = useState({
         show: false,
@@ -24,10 +36,13 @@ function LekarzId() {
     
     const loadData = async () => {
         try {
-            const lekarzData = await fetchLekarzById(id);
-            const specData = await fetchSpecjalizacjes();
+            const lekarzData = await getLekarzById(id);
+            const specData = await getSpecjalizacje();
+            const placowkaData = await getPlacowkas();
+            // console.log(`fetch placowek: ${}`);
             setLekarz(lekarzData);
             setSpecjalizacje(specData);
+            setPlacowka(placowkaData);
         } catch (err) {
             message.error("Błąd ładowania danych");
         }
@@ -38,6 +53,25 @@ function LekarzId() {
         loadData();
     }, []);
 
+
+    const handleDodajCzasPracy = async () => {
+        try {
+            const values = await form.validateFields();
+            const dto = {
+                pracownikId: parseInt(id),
+                placowkaId: values.placowkaId,
+                data: values.data.format("YYYY-MM-DD"),
+                czasOd: values.czasOd.format("HH:mm"),
+                czasDo: values.czasDo.format("HH:mm")
+            };
+            const res = await createCzasPracy(dto);
+            console.log(res.text);
+            message.success("Dodano czas pracy.");
+            setIsModalVisible(false);
+        } catch(error) {
+            message.error(`Nie udało się dodać godzin pracy. ErrorMessage: ${error.message}`);
+        }
+    };
 
     const handleDodajSpecjalizacje = async () => {
         try {
@@ -83,23 +117,10 @@ function LekarzId() {
                 show: false,
                 id: null,
             });
-            deleteLekarz();
+            
+            deleteLekarzById(id);
         }
     };
-
-    async function deleteLekarz() {
-        var url = `https://localhost:7098/api/pracownik/lekarze/${id}`;
-        // console.log(url);
-        const response = await fetch(url,
-            {
-                method: 'DELETE',
-                headers: { "Content-Type": "application/json; charset=utf-8", 'Accept': 'application/json' },
-            });
-        if (response.ok) {
-            console.log("Lekarz zostal usuniety.");
-            navigateTo("/lekarze/");
-        }
-    }
     
 
 
@@ -113,8 +134,18 @@ function LekarzId() {
                     <Button type="dashed">Dodaj wizytę</Button>
                 </Link>
 
+                <Button type="default" onClick={() => setIsModalVisible(true)}>
+                    Dodaj Godziny Pracy
+                </Button>
+
                 <Link to={`/kalendarz`}>
                     <Button>Pokaż cały kalendarz</Button>
+                </Link>
+
+                <Link to={`/lekarze/${id}/edycja`}>
+                    <Button type="primary" style={{ marginLeft: '10px' }}>
+                        Edytuj
+                    </Button>
                 </Link>
 
                 <Button danger='true' onClick={() => handleDelete(id)}>
@@ -160,7 +191,7 @@ function LekarzId() {
                 style={{ width: 200 }}
                 onChange={(value) => setNowaSpecjalizacja(value)}
                 >
-                {specjalizacje
+                { specjalizacje
                     .filter(s => !lekarz.specjalizacje.some(ls => ls.id === s.id))
                     .map(s => (
                     <Select.Option key={s.id} value={s.id}>
@@ -183,6 +214,7 @@ function LekarzId() {
                 <DzienKalendarzLekarza lekarzId={lekarz.id} />
             </Card>
             </Col>
+            
         </Row>
         </div>
         {popup.show && (
@@ -191,6 +223,57 @@ function LekarzId() {
                 handleDeleteFalse={handleDeleteFalse}
             />
         )}
+        <Modal
+            title="Dodaj czas pracy"
+            visible={isModalVisible}
+            onCancel={() => { 
+                setIsModalVisible(false);
+                form.resetFields();
+            }}
+            onOk={handleDodajCzasPracy}
+            okText="Zapisz"
+            cancelText="Anuluj"
+            >
+                <Form layout="vertical" form={form}>
+                    <Form.Item
+                        name="placowkaId"
+                        label="Placówka"
+                        rules={[{required: true, message: "Wybierz placówkę"}]}
+                    >
+                        <Select placeholder="Wybierz placówkę">
+                            {placowki.map((placowka) => (
+                                <Select.Option key={placowka.id} value={placowka.id}>
+                                    <stong>{placowka.nazwa} - {placowka.adres}</stong>
+                                </Select.Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+
+                    <Form.Item
+                        name="data"
+                        label="Data"
+                        rules={[{ required: true, message: "Wybierz datę"}]}
+                        >
+                            <DatePicker style={{ width: '100%'}} />
+                    </Form.Item>
+
+                    <Form.Item
+                        name="czasOd"
+                        label="Podaj godzinę rozpoczęcia"
+                        rules={[{ required: true, message: "Podaj godzinę rozpoczęcia"}]}
+                    >
+                        <TimePicker format="HH:mm" style={{width: '100%'}} />
+                    </Form.Item>
+
+                    <Form.Item
+                        name="czasDo"
+                        label="Podaj godzinę zakończenia"
+                        rules={[{ required: true, message: "Podaj godzinę zakończenia"}]}
+                    >
+                        <TimePicker format="HH:mm" style={{width: '100%'}} />
+                    </Form.Item>
+                </Form>
+            </Modal>
         </>
         );
         

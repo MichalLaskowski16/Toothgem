@@ -4,7 +4,7 @@ import { Button, Input, Space, Table, Divider } from 'antd';
 import Highlighter from 'react-highlight-words';
 import { Link } from "react-router-dom";
 import { IoMdAdd } from "react-icons/io";
-import { fetchLekarzes, fetchSpecjalizacjaById } from './utils/apiHelpers';
+import { getLekarze } from './utils/apiHelpers/pracownikApiHelper';
 import { getEntityById } from './utils/entityCache';
 
 
@@ -26,17 +26,12 @@ function Lekarzes(){
       setSearchText('');
   };
   
-  const fetchAndEnrichLekarzes = async () => {
+  const getAndEnrichLekarzes = async () => {
       try {
-        const baseLekarzes = await fetchLekarzes();
-        console.log(baseLekarzes);
+        const baseLekarzes = await getLekarze();
   
         const enrichedLekarzes = await Promise.all(baseLekarzes.map(async lekarzes => {
-            
-            const lekarz = await getEntityById('pracownik', lekarzes.pracownikId, fetchLekarzes);
             const specjalizacje = lekarzes.specjalizacje?.map(s => s.nazwa).join(', ') || '';
-            console.log(specjalizacje);
-            console.log(lekarzes);
             return {
                 ...lekarzes,
                 specjalizacja: specjalizacje,
@@ -52,7 +47,7 @@ function Lekarzes(){
   
 
   useEffect(()=>{
-    fetchAndEnrichLekarzes();
+    getAndEnrichLekarzes();
   }, []);
 
   const getColumnSearchProps = (dataIndex) => ({

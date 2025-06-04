@@ -129,3 +129,29 @@ export async function removeSpecjalizacjaFromLekarz(lekarzId, specjalizacjaId) {
   if(!res.ok) throw new Error('Nie udało się usunąć specjalizacji');
   return await res.json();
 }
+
+export async function updateLekarz(id, data) {
+  const res = await fetch(`https://localhost:7098/api/pracownik/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  if(!res.ok) throw new Error('Nie udało się zaktualizować lekarza');
+
+  return await res.json();
+}
+
+export async function updateAdres(id, ulica, nrDomu, nrMieszkania, miejscowosc) {
+  const res = await fetch(`https://localhost:7098/adres/${id}?ulica=${ulica}&nrDomu=${nrDomu}&nrMieszkania=${nrMieszkania}&miejscowosc=${miejscowosc}`, {
+    method: "PUT"
+  });
+
+  if (!res.ok) {
+    throw new Error("Nie udało się zaktualizować adresu");
+  }
+
+  return await res.json();
+}

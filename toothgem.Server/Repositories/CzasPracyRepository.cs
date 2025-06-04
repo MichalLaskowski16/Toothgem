@@ -53,5 +53,12 @@ namespace toothgem.Server.Repositories
             await _context.SaveChangesAsync();
             return czasPracy;
         }
+
+        public async Task<CzasPracy?> GetByPracownikIdAndDateAsync(int pracownikId, DateTime data)
+        {
+            return await _context.CzasPracies
+                .FirstOrDefaultAsync(c => c.PracownikId == pracownikId && c.Data.Date == data.Date);
+        }
+
     }
 }

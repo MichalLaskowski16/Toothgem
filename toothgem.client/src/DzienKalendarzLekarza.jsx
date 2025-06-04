@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { message } from 'antd';
 import dayjs from 'dayjs';
 import './index.css';
+import { getPracownikByIdAndVisitDate} from './utils/apiHelpers/pracownikApiHelper.js';
+import { getPacjents } from './utils/apiHelpers/pacjentApiHelper.js';
+import { getCzasPracyByPracownikIdAndDate } from './utils/apiHelpers/czasPracyApiHelper.js';
 
 const START_HOUR = 8;
 const END_HOUR = 19;
-const PIXELS_PER_MINUTE = 1;
+const PIXELS_PER_MINUTE = 40/60;
 
 function generateGodziny() {
   const godziny = [];
@@ -17,36 +20,66 @@ function generateGodziny() {
 
 function DzienKalendarzLekarza({ lekarzId }) {
   const [wizyty, setWizyty] = useState([]);
+  const [czasOd, setCzasOd] = useState(null);
+  const [czasDo, setCzasDo] = useState(null);
+
 
   const today = dayjs().format('YYYY-MM-DD');
   const godziny = generateGodziny();
+  
+  
 
   useEffect(() => {
     async function fetchWizyty() {
       try {
-        const res = await fetch(`https://localhost:7098/api/pracownik/lekarze/${lekarzId}`);
-        const data = await res.json();
-        const dzisiejsze = (data?.wizyty || []).filter(w =>
+        const data = await getPracownikByIdAndVisitDate(lekarzId, today);
+        const pacjenci = await getPacjents();
+        
+        const pacjentMap = new Map(pacjenci.map(p => [p.id, p]));
+
+        const dzisiejsze = data.filter(w =>
           w.data.startsWith(today)
-        ).map(w => ({
+        ).map(w => {
+          const pacjent = pacjentMap.get(w.pacjentId);
+          return {
           id: w.id,
           godzinaStart: w.godzinaOd.substring(0, 5),
           godzinaKoniec: w.godzinaDo.substring(0, 5),
           opis: w.opis,
-          pacjent: `${w.pacjent?.imie || ''} ${w.pacjent?.nazwisko || ''}`
-        }));
+          pacjent: pacjent ? `${pacjent.imie} ${pacjent.nazwisko}` : "Nieznany pacjent"
+          };
+        });
+
+        
         setWizyty(dzisiejsze);
+        
       } catch (err) {
         message.error("Błąd pobierania wizyt");
       }
     }
 
+    async function fetchGodzinyPracy() {
+      try {
+        const czasPracy = await getCzasPracyByPracownikIdAndDate(lekarzId, today);
+        console.log(czasPracy);
+        setCzasOd(czasPracy?.czasOd?.substring(0,5) || null);
+        setCzasDo(czasPracy?.czasDo?.substring(0,5) || null);
+        console.log(`Czas od ${czasOd}, Czas do ${czasDo}`);
+      } catch(error) {
+        setCzasOd(null);
+        setCzasDo(null);
+      }
+              
+    }
+
+    fetchGodzinyPracy();
     fetchWizyty();
   }, [lekarzId]);
 
   return (
     <div className="kalendarz-container">
       <h3 style={{ textAlign: 'center' }}>{dayjs().format('dddd, DD MMMM YYYY')}</h3>
+      <h4 style={{ textAlign: 'center', marginTop:4 }}>{czasOd && czasDo ? `Godzina rozpoczęcia: ${czasOd}, Godzina zakończenia: ${czasDo}` : 'Brak wpisanych godzin pracy'}</h4>
       <div className="lekarz-kalendarz-wrapper">
         <div
           className="lekarz-kalendarz-grid"
@@ -70,16 +103,16 @@ function DzienKalendarzLekarza({ lekarzId }) {
 
             const top = startMin * PIXELS_PER_MINUTE;
             const height = (endMin - startMin) * PIXELS_PER_MINUTE;
-
+            
             return (
               <div
                 key={wizyta.id}
-                className="wizyta-blok"
+                className="lekarz-wizyta-blok"
                 style={{ top, height, left: 80, width: 'calc(100% - 80px)' }}
               >
-                🧑 {wizyta.pacjent}<br />
+                🧑 {wizyta.pacjent} <br />
                 🕒 {wizyta.godzinaStart}–{wizyta.godzinaKoniec}<br />
-                📝 {wizyta.opis}
+                
               </div>
             );
           })}
