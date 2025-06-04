@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Divider, Space, Card, Button, Input } from 'antd';
+import { message, Space, Card, Button, Input } from 'antd';
 import { useNavigate } from "react-router-dom";
 import DeletePopup from './DeletePopup.jsx';
 
@@ -37,8 +37,11 @@ function ZabiegId() {
         });
 
         if (response.ok) {
-            console.log("Zabieg zosta� usuni�ty.");
+            console.log("Zabieg zosta³ usuniêty.");
             navigateTo("/zabiegi/");
+            message.success("Zabieg został usunięty.")
+        } else {
+            message.error("Nie udało się usunąć zabiegu.")
         }
     }
 
@@ -70,6 +73,9 @@ function ZabiegId() {
             setIsEditing(false);
             const updatedZabieg = await response.json();
             setZabieg(updatedZabieg);
+            message.success("Zabieg został zaktualizowany.")
+        } else {
+            message.error("Zabieg nie został zaktualizowany.")
         }
     };
 
@@ -84,11 +90,11 @@ function ZabiegId() {
 
     return (
         <>
-            <Button danger className="delete-button" onClick={handleDelete}>
-                Delete
+            <Button danger onClick={handleDelete}>
+                Usuń
             </Button>
-            <Button type="primary" className="edit-button" onClick={handleEdit} style={{ marginLeft: '10px' }}>
-                Edit
+            <Button type="primary" onClick={handleEdit} style={{ marginLeft: '10px' }}>
+                Edytuj
             </Button>
 
             <Space direction="vertical" style={{ width: '100%', padding: '20px' }}>
@@ -101,14 +107,14 @@ function ZabiegId() {
                         />
                     ) : zabieg.nazwa}
                     bordered={false}
-                    style={{ width: '100%', boxShadow: "2px 2px 10px steelblue", borderRadius: "3px" }}
+                    style={{ width: '100%', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: "3px" }}
                     extra={
                         isEditing ? (
-                            <Button onClick={handleSave} type="primary">Save</Button>
+                            <Button onClick={handleSave} type="primary">Zapisz</Button>
                         ) : null
                     }
                 >
-                    <p><strong>Cena:</strong>
+                    <p><strong>Cena : </strong>
                         {isEditing ? (
                             <Input
                                 name="cena"
@@ -120,7 +126,7 @@ function ZabiegId() {
                         )}
                     </p>
 
-                    <p><strong>Opis:</strong>
+                    <p><strong>Opis : </strong>
                         {isEditing ? (
                             <Input.TextArea
                                 name="opis"

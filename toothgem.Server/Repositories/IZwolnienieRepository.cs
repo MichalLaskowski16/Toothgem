@@ -8,7 +8,8 @@ namespace toothgem.Server.Repositories
 {
     public interface IZwolnienieRepository
     {
-        public Task<List<Zwolnienie>> GetAllAsync();
+        public Task<List<Zwolnienie>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "");
+        public Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "");
         public Task<Zwolnienie?> GetByIdAsync(int id);
         public Task<Zwolnienie> CreateAsync(Zwolnienie zwolnienie);
         public Task<Zwolnienie> UpdateAsync(Zwolnienie zwolnienie);

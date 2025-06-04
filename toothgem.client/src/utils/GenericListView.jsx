@@ -21,16 +21,18 @@ function GenericListView({ endpoint, columns, redirect }) {
     }, [pageNumber, pageSize, search]);
 
     const onPageChange = page => {
-        navigateTo(`/pacjent/lista?pageNumber=${page}&pageSize=${pageSize}&search=${search}`);
+        console.log(endpoint)
+        navigateTo(`?pageNumber=${page}&pageSize=${pageSize}&search=${search}`);
     };
     
     function onSearchChange(s) {
-        navigateTo(`/pacjent/lista?&search=${s}`);
+        navigateTo(`?&search=${s}`);
     };
 
 
     async function fetchData(pn, ps, s) {
-        const response = await fetch(`${endpoint}?pageNumber=${pn}&pageSize=${ps}&search=${s}`);
+        console.log(endpoint)
+        const response = await fetch(`https://localhost:7098/api/${endpoint}?pageNumber=${pn}&pageSize=${ps}&search=${s}`);
         if (response.ok) {
             const data = await response.json();
             setResponse(data.results);
@@ -43,7 +45,7 @@ function GenericListView({ endpoint, columns, redirect }) {
     return (<>
         <Input.Search placeholder="input search loading default" onSearch={(value) => { onSearchChange(value) }} />
         <GenericTable data={response} columns={columns} redirect={redirect} />
-        <Pagination pageSize={pageSize} total={total} onChange={onPageChange} current={pageNumber} />
+        <Pagination pageSize={pageSize} total={total} onChange={onPageChange} current={pageNumber} style={{marginTop: 10} } />
     </>);
 
 }

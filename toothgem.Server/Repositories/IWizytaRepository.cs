@@ -4,7 +4,8 @@ namespace toothgem.Server.Repositories
 {
     public interface IWizytaRepository
     {
-        public Task<List<Wizytum>> GetAllAsync();
+        Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "");
+        public Task<List<Wizytum>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "");
         public Task<Wizytum> CreateAsync(Wizytum wizyta);
         public Task<Wizytum?> GetByIdAsync(int id);
         public Task<Wizytum?> RemoveAsync(int id);

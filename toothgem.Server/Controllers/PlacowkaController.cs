@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -17,11 +18,18 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetPlacowki()
+        public async Task<ActionResult> GetPlacowki(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var placowki = await _placowkaRepository.GetAllAsync();
+            var placowki = await _placowkaRepository.GetAllAsync(pageNumber, pageSize, search);
             var placowkiDto = placowki.Select(z => z.ToPlacowkaDto());
-            return Ok(placowkiDto);
+
+            var total = await _placowkaRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<PlacowkaResponseDto>
+            {
+                Results = placowkiDto,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

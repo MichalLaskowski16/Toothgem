@@ -20,8 +20,36 @@ namespace toothgem.Server.Repositories
             return pracownik;
         }
 
-        public async Task<List<Pracownik>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
+            var totalRecords = await _toothGemDbContext.Pracowniks.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Email, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Telefon.ToString(), $"%{search}%")
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Pracownik>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Pracowniks.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Imie, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Nazwisko, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Email, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Telefon.ToString(), $"%{search}%")
+                                                             ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
             return await _toothGemDbContext.Pracowniks
                 .Include(p => p.Rola)
                 .Include(p => p.Adres)

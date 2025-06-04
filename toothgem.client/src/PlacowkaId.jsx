@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+锘縤mport { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Space, Card, Button, Input } from 'antd';
+import { Space, Card, Button, Input, message } from 'antd';
 import { useNavigate } from "react-router-dom";
 import DeletePopup from './DeletePopup.jsx';
 
@@ -37,8 +37,10 @@ function PlacowkaId() {
         });
 
         if (response.ok) {
-            console.log("Placowka zosta砤 usuni阾a.");
-            navigateTo("/placowka/");
+            navigateTo("/placowki/");
+            message.success("Plac贸wka zosta艂a usuni臋ta.")
+        } else {
+            message.error("Plac贸wka nie zosta艂a usuni臋ta.")
         }
     }
 
@@ -70,6 +72,9 @@ function PlacowkaId() {
             setIsEditing(false);
             const updatedPlacowka = await response.json();
             setPlacowka(updatedPlacowka);
+            message.success("Plac贸wka zosta艂a zaktualizowana.")
+        } else {
+            message.error("Plac贸wka nie zosta艂a zaktualizowana.")
         }
     };
 
@@ -84,11 +89,11 @@ function PlacowkaId() {
 
     return (
         <>
-            <Button danger className="delete-button" onClick={handleDelete}>
-                Delete
+            <Button danger  onClick={handleDelete}>
+                Usu艅
             </Button>
-            <Button type="primary" className="edit-button" onClick={handleEdit} style={{ marginLeft: '10px' }}>
-                Edit
+            <Button type="primary"  onClick={handleEdit} style={{ marginLeft: '10px' }}>
+                Edytuj
             </Button>
 
             <Space direction="vertical" style={{ width: '100%', padding: '20px' }}>
@@ -101,7 +106,7 @@ function PlacowkaId() {
                         />
                     ) : placowka.nazwa}
                     bordered={false}
-                    style={{ width: '100%', boxShadow: "2px 2px 10px steelblue", borderRadius: "3px" }}
+                    style={{ width: '100%', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: "3px" }}
                     extra={
                         isEditing ? (
                             <Button onClick={handleSave} type="primary">Save</Button>

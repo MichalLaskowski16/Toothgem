@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Space, Card, Button, Input, Select } from 'antd';
+import { Space, Card, Button, Input, Select, message } from 'antd';
 import DeletePopup from './DeletePopup.jsx';
 
 import { fetchPacjentById, fetchPracownikById } from './utils/apiHelpers';
@@ -49,8 +49,16 @@ export default function ReceptaId() {
   const handleDelete  = () => setPopup(true);
   const handleCancel  = () => setPopup(false);
   const handleConfirm = async () => {
-    await fetch(`https://localhost:7098/api/recepta/${id}`, { method: 'DELETE' });
-    navigate('/recepta');
+  var response=  await fetch(`https://localhost:7098/api/recepta/${id}`, { method: 'DELETE' });
+
+  if (response.ok) {
+          message.success("Recepta została usunięta");
+          navigate('/recepta');
+   }
+   else {
+        message.error("Nie udało się usunąć recepty.");
+   }
+
   };
 
   const handleChange = e => {
@@ -65,19 +73,22 @@ export default function ReceptaId() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     });
-    if (res.ok) {
-      const updated = await res.json();
-      setRecepta(updated);
-      setIsEditing(false);
-    }
+      if (res.ok) {
+          const updated = await res.json();
+          setRecepta(updated);
+          setIsEditing(false);
+          message.success("Recepta została zaktualizowana.");
+      } else {
+          message.error("Nie udało się zaktualizować recepty.");  
+      }
   };
 
   if (!recepta) return <p><em>Ładuję…”</em></p>;
 
   return (
     <>
-      <Button danger onClick={handleDelete} style={{marginLeft: 8}}>Delete</Button>
-      <Button type="primary" onClick={handleEdit} style={{ marginLeft: 8 }}>Edit</Button>
+      <Button danger onClick={handleDelete} style={{marginLeft: 8}}>Usuń</Button>
+      <Button type="primary" onClick={handleEdit} style={{ marginLeft: 8 }}>Edytuj</Button>
 
       <Space direction="vertical" style={{ width: '100%', padding: 20 }}>
         <Card
@@ -86,8 +97,8 @@ export default function ReceptaId() {
               ? <Input type="date" name="data" value={edited.data} onChange={handleChange} />
               : `Data: ${recepta.data}`
           }
-          extra={isEditing && <Button onClick={handleSave}>Save</Button>}
-          style={{ width: '100%', boxShadow: '2px 2px 10px steelblue', borderRadius: 4 }}
+          extra={isEditing && <Button onClick={handleSave}>Zapisz</Button>}
+                  style={{ width: '100%', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: 4 }}
         >
           <p>
             <strong>Pacjent:</strong>{' '}

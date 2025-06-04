@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -19,12 +20,20 @@ namespace toothgem.Server.Controllers
             _receptaRepository = receptaRepository;
         }
 
+
+    
         [HttpGet("")]
-        public async Task<IActionResult> GetRecepty()
+        public async Task<IActionResult> GetRecepty(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var recepty = await _receptaRepository.GetAllAsync();
-            var receptaDto = recepty.Select(z => z.ToReceptaDtoPacjent());
-            return Ok(receptaDto);
+            var recepty = await _receptaRepository.GetAllAsync(pageNumber, pageSize, search);
+            var receptaDto = recepty.Select(z => new {Id = z.Id, Lek = z.Lek, Data = z.Data, Opis=z.Opis, Pacjent=z.Pacjent.Imie+" "+z.Pacjent.Nazwisko, Pesel=z.Pacjent.Pesel.ToString(), Lekarz = z.Pracownik.Imie + " " + z.Pracownik.Nazwisko });
+            var total = await _receptaRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<Object>
+            {
+                Results = receptaDto,
+                Meta = total,
+            };
+            return Ok(Response);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetReceptyById(int id)

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -17,11 +18,16 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetParagon()
+        public async Task<ActionResult> GetParagon(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var paragony = await _paragonRepository.GetAllAsync();
-            //var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
-            return Ok(paragony);
+            var paragony = await _paragonRepository.GetAllAsync(pageNumber, pageSize, search);
+            var total = await _paragonRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<Paragon>
+            {
+                Results = paragony,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

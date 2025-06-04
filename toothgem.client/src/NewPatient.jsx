@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 /* eslint-disable react-hooks/rules-of-hooks */
 import React from 'react';
 import { Button, Form, Input, Layout } from 'antd';
@@ -204,7 +204,7 @@ function NewPatient() {
                     {
                         required: false,
                         max: 10,
-                        message: 'Maksymalnie 10 znak�w.'
+                        message: 'Maksymalnie 10 znaków.'
                     },
                 ]}
             >
@@ -229,7 +229,7 @@ function NewPatient() {
 
             <Form.Item label={null}>
                 <Button type="primary" htmlType="submit">
-                    Submit
+                    Zatwierdź
                 </Button>
             </Form.Item>
             </Form>

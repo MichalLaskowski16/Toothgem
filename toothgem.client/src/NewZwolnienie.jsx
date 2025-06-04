@@ -15,7 +15,7 @@ function NewZwolnienie() {
             .then(data => setPacjenci(data));
 
         fetchPracowniks()
-            .then(data => setPracownicy(data));
+            .then(data => setPracownicy(data.results));
 
         }, []);
 

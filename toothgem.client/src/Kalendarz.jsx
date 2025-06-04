@@ -63,7 +63,7 @@ function Kalendarz() {
                 const lekData = await lekRes.json();
                 const godzPracData = await godzPracRes.json();
                 setPacjenci(pacData);
-                setLekarze(lekData);
+                setLekarze(lekData.results);
                 setGodzinyPracy(godzPracData);
             } catch (err) {
                 message.error("Nie udało się załadować danych użytkowników lub godzin pracy");

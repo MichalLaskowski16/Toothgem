@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using toothgem.Server.Dtos;
 using toothgem.Server.Mappers;
+using toothgem.Server.Models;
 using toothgem.Server.Repositories;
 
 namespace toothgem.Server.Controllers
@@ -16,11 +17,16 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetFaktury()
+        public async Task<ActionResult> GetFaktury(int pageNumber = 1, int pageSize = 10, string search = "")
         {
-            var faktury = await _fakturaRepository.GetAllAsync();
-            //var pacjenciDto = pacjenci.Select(s => s.ToPacjentDto());
-            return Ok(faktury);
+            var faktury = await _fakturaRepository.GetAllAsync(pageNumber, pageSize, search);
+            var total = await _fakturaRepository.GetTotalPages(pageSize, search);
+            var Response = new ApiResponse<Faktura>
+            {
+                Results = faktury,
+                Meta = total,
+            };
+            return Ok(Response);
         }
 
         [HttpGet("{id}")]

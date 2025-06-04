@@ -18,9 +18,33 @@ namespace toothgem.Server.Repositories
             return wizyta;
         }
 
-        public async Task<List<Wizytum>> GetAllAsync()
+        public async Task<Dictionary<string, int>> GetTotalPages(int pageSize, string search = "")
         {
-            return await _toothGemDbContext.Wizyta.Include(p=>p.Pacjent).Include(p=>p.Pracownik).ToListAsync();
+            var totalRecords = await _toothGemDbContext.Wizyta.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Status, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%")
+                                                             ).AsNoTracking().CountAsync();
+            var totalPages = (int)Math.Ceiling((decimal)totalRecords / (decimal)pageSize);
+
+            return new Dictionary<string, int>
+                {
+                    { "totalRecords", totalRecords },
+                    { "totalPages", totalPages }
+                };
+        }
+
+        public async Task<List<Wizytum>> GetAllAsync(int pageNumber = 0, int pageSize = 0, string search = "")
+        {
+            if (pageNumber > 0 && pageSize > 0)
+            {
+                return await _toothGemDbContext.Wizyta.Where(u =>
+                                                             EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
+                                                             EF.Functions.Like(u.Status, $"%{search}%") ||
+                                                             EF.Functions.Like(u.Data.ToString(), $"%{search}%") 
+                                                             ).AsNoTracking().OrderByDescending(x => x.Data).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            }
+            return await _toothGemDbContext.Wizyta.ToListAsync();
         }
 
         public async Task<Wizytum?> GetByIdAsync(int id)

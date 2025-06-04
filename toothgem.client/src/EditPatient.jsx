@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+﻿/* eslint-disable react-hooks/rules-of-hooks */
 import React from 'react';
 import { Button, Form, Input, Layout } from 'antd';
 import { useNavigate, useParams } from "react-router-dom";
@@ -184,7 +184,7 @@ function EditPatient() {
                     name={["adres", "nrMieszkania"] }
                     rules={[
                         {
-                            required: true,
+                            required: false,
                             message: 'Podaj numer mieszkania.',
                         },
                     ]}
@@ -210,7 +210,7 @@ function EditPatient() {
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
-                        Submit
+                        Zatwierdź
                     </Button>
                 </Form.Item>
             </Form>

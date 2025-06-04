@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Space, Card, Button, Input, Select } from 'antd';
+import { Space, Card, Button, Input, Select, message } from 'antd';
 import DeletePopup from './DeletePopup.jsx';
 
-import { fetchPacjentById, fetchPracownikById, fetchZwolnienieById } from './utils/apiHelpers.js';
+import { fetchPacjentById, fetchPracownikById } from './utils/apiHelpers.js';
 import { getEntityById } from './utils/entityCache.js';
 
 const { Option } = Select;
@@ -50,8 +50,13 @@ export default function ZwolnienieId() {
   const handleDelete  = () => setPopup(true);
   const handleCancel  = () => setPopup(false);
   const handleConfirm = async () => {
-    await fetch(`https://localhost:7098/api/zwolnienie/${id}`, { method: 'DELETE' });
-    navigate('/zwolnienie');
+      var response = await fetch(`https://localhost:7098/api/zwolnienie/${id}`, { method: 'DELETE' });
+      if (response.ok) {
+          navigate('/zwolnienie');
+          message.success("Zwolnienie zostało usunięte.");
+      } else {
+          message.error("Nie udało się usunąć zwolnienia.");
+      }
   };
 
   const handleChange = e => {
@@ -70,6 +75,9 @@ export default function ZwolnienieId() {
       const updated = await res.json();
       setZwolnienie(updated);
       setIsEditing(false);
+      message.success("Zwolnienie została zaktualizowane.");
+    } else {
+      message.error("Nie udało się zaktualizować dokumentu.");
     }
   };
 
@@ -77,18 +85,18 @@ export default function ZwolnienieId() {
 
   return (
     <>
-      <Button danger onClick={handleDelete} style={{marginLeft: 8}}>Delete</Button>
-      <Button type="primary" onClick={handleEdit} style={{ marginLeft: 8 }}>Edit</Button>
+      <Button danger onClick={handleDelete} style={{marginLeft: 8}}>Usuń</Button>
+      <Button type="primary" onClick={handleEdit} style={{ marginLeft: 8 }}>Edytuj</Button>
 
       <Space direction="vertical" style={{ width: '100%', padding: 20 }}>
         <Card
           title={
             isEditing
               ? <Input type="date" name="data" value={edited.data} onChange={handleChange} />
-              : `Data: ${zwolnienie.data}`
+              : `Zwolnienie: #${zwolnienie.id}`
           }
-          extra={isEditing && <Button onClick={handleSave}>Save</Button>}
-          style={{ width: '100%', boxShadow: '2px 2px 10px steelblue', borderRadius: 4 }}
+          extra={isEditing && <Button onClick={handleSave}>Zapisz</Button>}
+                  style={{ width: '100%', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: 4 }}
         >
 
 <p>
