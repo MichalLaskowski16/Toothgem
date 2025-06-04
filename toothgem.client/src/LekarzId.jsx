@@ -110,14 +110,21 @@ function LekarzId() {
         });
     };
 
-    const handleDeleteTrue = () => {
+    const handleDeleteTrue = async () => {
         if (popup.show && popup.id) {
+            const idToDelete = popup.id;
             setPopup({
                 show: false,
                 id: null,
             });
             
-            deleteLekarzById(id);
+            try {
+                await deleteLekarzById(idToDelete);
+                message.success("Lekarz został usunięty.");
+                navigateTo("/wizyty");
+            } catch (error) {
+                message.error(error.message);
+            }
         }
     };
     

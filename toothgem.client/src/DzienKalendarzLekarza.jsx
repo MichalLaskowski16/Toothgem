@@ -61,10 +61,8 @@ function DzienKalendarzLekarza({ lekarzId }) {
     async function fetchGodzinyPracy() {
       try {
         const czasPracy = await getCzasPracyByPracownikIdAndDate(lekarzId, today);
-        console.log(czasPracy);
         setCzasOd(czasPracy?.czasOd?.substring(0,5) || null);
         setCzasDo(czasPracy?.czasDo?.substring(0,5) || null);
-        console.log(`Czas od ${czasOd}, Czas do ${czasDo}`);
       } catch(error) {
         setCzasOd(null);
         setCzasDo(null);

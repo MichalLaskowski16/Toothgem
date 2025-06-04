@@ -147,7 +147,7 @@ namespace toothgem.Server.Controllers
                 return NotFound("Lekarz nie istnieje.");
             }
 
-            return Ok("Lekarz został usunięty.");
+            return Ok(new { message = "Lekarz został usunięty" });
         }
 
 

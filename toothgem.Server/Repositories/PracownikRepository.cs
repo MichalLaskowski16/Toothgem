@@ -118,9 +118,17 @@ namespace toothgem.Server.Repositories
             if (lekarz == null)
                 return null;
 
-            // Usuniecie powiazania specjalizacji
+            // Usunięcie powiązanego czasu pracy
+            var czasPracy = await _toothGemDbContext.CzasPracies.Where(cp => cp.PracownikId == id).ToListAsync();
+            _toothGemDbContext.CzasPracies.RemoveRange(czasPracy);
+
+            // Usunięcie powiązanych wizyt
+            var wizyty = await _toothGemDbContext.Wizyta.Where(w => w.PracownikId == id).ToListAsync();
+            _toothGemDbContext.Wizyta.RemoveRange(wizyty);
+
+            // Usuniecie powiazanych specjalizacji
             _toothGemDbContext.LekarzSpecjalizacjas.RemoveRange(lekarz.LekarzSpecjalizacjas);
-            // _toothGemDbContext.CzasPracies.RemoveAsync(lekarz.CzasPracies.id);
+
 
             _toothGemDbContext.Pracowniks.Remove(lekarz);
             await _toothGemDbContext.SaveChangesAsync();

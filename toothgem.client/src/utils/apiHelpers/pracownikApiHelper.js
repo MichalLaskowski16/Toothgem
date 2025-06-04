@@ -168,7 +168,8 @@ export async function deleteLekarzById(id) {
       const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć lekarza o id ${id}, ErrorMessage: ${errorMessage}`);
     } 
-    return await res.json();
+    console.log(res.text);
+    return await res.text;
   } catch(error){
     console.error(`deleteLekarzById error: ${error}`);
     throw new Error(`Nie udało się usunąć lekarza o id: ${id}, ${error.message}`);
@@ -190,6 +191,7 @@ export async function addSpecjalizacjaToLekarz(lekarzId, specjalizacjaId) {
       const errorMessage = await res.text();
       throw new Error(`Nie udało się przypisać specjalizacji od id: ${specjalizacjaId} u lekarza o id: ${lekarzId}, ErrorMessage: ${errorMessage}`);
     }
+    
     return await res.json();
   } catch(error) {
     console.error("addSpecjalizacjaToLekarz error:", error);
