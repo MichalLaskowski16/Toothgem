@@ -21,8 +21,7 @@ function LekarzId() {
 
     const [lekarz, setLekarz] = useState();
     const [specjalizacje, setSpecjalizacje] = useState([]);
-    const [czasPracy, setCzasPracy] = useState([]);
-    const [placowki, setPlacowka] = useState([]);
+    const [placowki, setPlacowki] = useState([]);
     const [form] = Form.useForm();
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [nowaSpecjalizacja, setNowaSpecjalizacja] = useState();
@@ -39,10 +38,10 @@ function LekarzId() {
             const lekarzData = await getLekarzById(id);
             const specData = await getSpecjalizacje();
             const placowkaData = await getPlacowkas();
-            // console.log(`fetch placowek: ${}`);
+            console.log(placowkaData.results)
             setLekarz(lekarzData);
             setSpecjalizacje(specData);
-            setPlacowka(placowkaData);
+            setPlacowki(placowkaData.results);
         } catch (err) {
             message.error("Błąd ładowania danych");
         }
@@ -241,9 +240,9 @@ function LekarzId() {
                         rules={[{required: true, message: "Wybierz placówkę"}]}
                     >
                         <Select placeholder="Wybierz placówkę">
-                            {placowki.map((placowka) => (
+                            {Array.isArray(placowki) && placowki.map((placowka) => (
                                 <Select.Option key={placowka.id} value={placowka.id}>
-                                    <stong>{placowka.nazwa} - {placowka.adres}</stong>
+                                    <strong>{placowka.nazwa}</strong>
                                 </Select.Option>
                             ))}
                         </Select>

@@ -6,6 +6,7 @@ export async function getPlacowkas() {
       throw new Error(`Nie udało się pobrać placówek, ErrorMessage: ${errorMessage}`);
     } 
     return await res.json();
+    // return json.data;
   } catch(error) {
     console.error("getPlacowkas error:", error);
     throw new Error(`Nie udało się pobrać placówek, ${error.message}`);
