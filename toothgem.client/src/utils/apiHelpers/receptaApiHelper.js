@@ -81,14 +81,18 @@ export async function updateReceptaById(id, receptaRequestDto) {
 
 export async function deleteReceptaById(id) {
   try {
+    console.log(`delete recepta o id: ${id}`);
     const res = await fetch(`https://localhost:7098/api/recepta/${id}`, {
       method: "DELETE",
     });
+    
     if(!res.ok) {
       const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć recepty o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
-    return await res.json();
+    const data = await res.status;
+    console.log(data);
+    return Array.isArray(data) ? data[0] : data;
   } catch(error) {
     console.error("deleteReceptaById error:", error);
     throw new Error(`Nie udało się usunąć recepty o id: ${id}, ${error.message}`);
