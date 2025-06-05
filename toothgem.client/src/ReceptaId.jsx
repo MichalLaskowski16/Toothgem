@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Space, Card, Button, Input, Select, message } from 'antd';
 import DeletePopup from './DeletePopup.jsx';
-
-import { fetchPacjentById, fetchPracownikById } from './utils/apiHelpers';
 import { getEntityById } from './utils/entityCache';
+import { getPracownikById } from './utils/apiHelpers/pracownikApiHelper.js';
+import { deleteReceptaById, getReceptaById, updateReceptaById } from './utils/apiHelpers/receptaApiHelper.js';
+import { getPacjentById } from './utils/apiHelpers/pacjentApiHelper.js';
 
 const { Option } = Select;
 
@@ -16,49 +17,35 @@ export default function ReceptaId() {
   const [edited, setEdited] = useState({});
   const [isEditing, setIsEditing] = useState(false);
   const [popup, setPopup] = useState(false);
-
-  // 1) pobierz receptę
-  useEffect(() => {
-    (async () => {
-      const res = await fetch(`https://localhost:7098/api/recepta/${id}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      data.data = data.data.split('T')[0];
-      setRecepta(data);
-      setEdited(data);
-    })();
-  }, [id]);
-
-  // 2) z cache + helperów pobierz pełne obiekty
   const [pacjent, setPacjent] = useState(null);
   const [pracownik, setPracownik] = useState(null);
 
+  
   useEffect(() => {
-    if (!recepta) return;
+    getReceptaById(id)
+      .then(setRecepta);
     
-    getEntityById('pacjent', recepta.pacjentId, fetchPacjentById)
-      .then(setPacjent)
-      .catch(console.error);
-    getEntityById('pracownik', recepta.pracownikId, fetchPracownikById)
-      .then(setPracownik)
-      .catch(console.error);
-  }, [recepta]);
+  }, [id]);
 
-  // handlers
+  useEffect(() => {
+    if(!recepta) return;
+    getPacjentById(recepta.pacjentId)
+      .then(setPacjent);
+    getPracownikById(recepta.pracownikId)
+      .then(setPracownik);
+  }, [recepta]);
+  
   const handleEdit    = () => setIsEditing(true);
   const handleDelete  = () => setPopup(true);
   const handleCancel  = () => setPopup(false);
   const handleConfirm = async () => {
-  var response=  await fetch(`https://localhost:7098/api/recepta/${id}`, { method: 'DELETE' });
-
-  if (response.ok) {
-          message.success("Recepta została usunięta");
-          navigate('/recepta');
-   }
-   else {
-        message.error("Nie udało się usunąć recepty.");
-   }
-
+    const response = await deleteReceptaById(id);
+    if(response) {
+      message.success("Recepta została usunięta");
+      navigate('/recepta');
+    } else {
+      message.error("Błąd przy usuwaniu recepty");
+    }
   };
 
   const handleChange = e => {
@@ -68,19 +55,14 @@ export default function ReceptaId() {
 
   const handleSave = async () => {
     const body = { ...edited };
-    const res = await fetch(`https://localhost:7098/api/recepta/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-      if (res.ok) {
-          const updated = await res.json();
-          setRecepta(updated);
-          setIsEditing(false);
-          message.success("Recepta została zaktualizowana.");
-      } else {
-          message.error("Nie udało się zaktualizować recepty.");  
-      }
+    const updated = await updateReceptaById(id, body);
+    if(updated !== null) {
+      setRecepta(updated);
+      setIsEditing(false);
+      message.success("Recepta została zaktualizowana");
+    } else {
+      message.error("Wystąpił błąd przy aktualizowaniu recepty");
+    }
   };
 
   if (!recepta) return <p><em>Ładuję…”</em></p>;
