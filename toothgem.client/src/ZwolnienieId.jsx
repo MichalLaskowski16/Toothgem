@@ -5,6 +5,9 @@ import DeletePopup from './DeletePopup.jsx';
 
 import { fetchPacjentById, fetchPracownikById } from './utils/apiHelpers.js';
 import { getEntityById } from './utils/entityCache.js';
+import { deleteZwolnienieById, getZwolnienieById, updateZwolnienieById } from './utils/apiHelpers/zwolnienieApiHelper.js';
+import { getPacjentById } from './utils/apiHelpers/pacjentApiHelper.js';
+import { getPracownikById } from './utils/apiHelpers/pracownikApiHelper.js';
 
 const { Option } = Select;
 
@@ -16,47 +19,34 @@ export default function ZwolnienieId() {
   const [edited, setEdited] = useState({});
   const [isEditing, setIsEditing] = useState(false);
   const [popup, setPopup] = useState(false);
-
-  // 1) pobierz zwolnienie
-  useEffect(() => {
-      (async () => {
-      const res = await fetch(`https://localhost:7098/api/zwolnienie/${id}`);
-      if (!res.ok) return;
-      
-      const data = await res.json();
-      console.log(data);
-      setZwolnienie(data);
-      setEdited(data);
-    })();
-  }, [id]);
-
-  // 2) z cache + helperów pobierz pełne obiekty
   const [pacjent, setPacjent] = useState(null);
   const [pracownik, setPracownik] = useState(null);
 
   useEffect(() => {
+    getZwolnienieById(id)
+    .then(setZwolnienie);
+  }, [id]);
+  
+
+  useEffect(() => {
     if (!zwolnienie) return;
-    
-    getEntityById('pacjent', zwolnienie.pacjentId, fetchPacjentById)
-      .then(setPacjent)
-      .catch(console.error);
-    getEntityById('pracownik', zwolnienie.pracownikId, fetchPracownikById)
-      .then(setPracownik)
-      .catch(console.error);
+    getPacjentById(zwolnienie.pacjentId)
+    .then(setPacjent);
+    getPracownikById(zwolnienie.pracownikId)
+    .then(setPracownik);
   }, [zwolnienie]);
 
-  // handlers
   const handleEdit    = () => setIsEditing(true);
   const handleDelete  = () => setPopup(true);
   const handleCancel  = () => setPopup(false);
   const handleConfirm = async () => {
-      var response = await fetch(`https://localhost:7098/api/zwolnienie/${id}`, { method: 'DELETE' });
-      if (response.ok) {
-          navigate('/zwolnienie');
-          message.success("Zwolnienie zostało usunięte.");
-      } else {
-          message.error("Nie udało się usunąć zwolnienia.");
-      }
+    const response = await deleteZwolnienieById(id);
+    if (response === 200) {
+      message.success("Zwolnienie zostało usunięte.");  
+      navigate('/zwolnienie'); 
+    } else {
+      message.error("Nie udało się usunąć zwolnienia.");
+    }
   };
 
   const handleChange = e => {
@@ -66,18 +56,13 @@ export default function ZwolnienieId() {
 
   const handleSave = async () => {
     const body = { ...edited };
-    const res = await fetch(`https://localhost:7098/api/zwolnienie/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    if (res.ok) {
-      const updated = await res.json();
+    const updated = await updateZwolnienieById(id, body);
+    if (updated !== null) {
       setZwolnienie(updated);
       setIsEditing(false);
-      message.success("Zwolnienie została zaktualizowane.");
+      message.success("Zwolnienie zostało zaktualizowane.");
     } else {
-      message.error("Nie udało się zaktualizować dokumentu.");
+      message.error("Nie udało się zaktualizować zwolnienia.");
     }
   };
 
@@ -92,7 +77,7 @@ export default function ZwolnienieId() {
         <Card
           title={
             isEditing
-              ? <Input type="date" name="data" value={edited.data} onChange={handleChange} />
+              ? <Input type="date" name="data" value={edited.dataWystawienia} onChange={handleChange} />
               : `Zwolnienie: #${zwolnienie.id}`
           }
           extra={isEditing && <Button onClick={handleSave}>Zapisz</Button>}
@@ -121,21 +106,21 @@ export default function ZwolnienieId() {
           <p>
             <strong>Data wystawienia:</strong>{' '}
             {isEditing
-              ? <Input name="dataWystawienia" value={edited.dataWystawienia} onChange={handleChange} />
+              ? <Input type="date" name="dataWystawienia" value={edited.dataWystawienia} onChange={handleChange} />
               : zwolnienie.dataWystawienia}
           </p>
 
           <p>
             <strong>Data Od:</strong>{' '}
             {isEditing
-              ? <Input name="dataOd" value={edited.dataOd} onChange={handleChange} />
+              ? <Input type="date" name="dataOd" value={edited.dataOd} onChange={handleChange} />
               : zwolnienie.dataOd}
           </p>
           
           <p>
             <strong>Data Do:</strong>{' '}
             {isEditing
-              ? <Input name="dataDo" value={edited.dataDo} onChange={handleChange} />
+              ? <Input type="date" name="dataDo" value={edited.dataDo} onChange={handleChange} />
               : zwolnienie.dataDo}
           </p>
           <p>

@@ -40,7 +40,7 @@ export default function ReceptaId() {
   const handleCancel  = () => setPopup(false);
   const handleConfirm = async () => {
     const response = await deleteReceptaById(id);
-    if(response) {
+    if(response === 200) {
       message.success("Recepta została usunięta");
       navigate('/recepta');
     } else {

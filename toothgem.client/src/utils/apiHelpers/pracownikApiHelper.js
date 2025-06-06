@@ -51,7 +51,6 @@ export async function getPracownikById(id) {
       throw new Error(`Nie udało się pobrać pracownika o id: ${id}, ErrorMessage: ${errorMessage}`);
     } 
     const data = await res.json();
-    console.log(data);
     return Array.isArray(data) ? data[0] : data;
   } catch(error) {
     console.error("getPracownikById error:", error);

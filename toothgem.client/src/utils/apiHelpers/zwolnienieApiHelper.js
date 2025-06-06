@@ -58,9 +58,9 @@ export async function updateZwolnienieById(id, zwolnienieRequestDto) {
       method: "PUT",
       headers: {"Content-Type": "application/json; charset=utf-8"},
       body: JSON.stringify({
-        "datawystawienia": zwolnienieRequestDto.datawystawienia,
-        "dataod": zwolnienieRequestDto.dataod,
-        "datado": zwolnienieRequestDto.datado,
+        "dataWystawienia": zwolnienieRequestDto.dataWystawienia,
+        "dataOd": zwolnienieRequestDto.dataOd,
+        "dataDo": zwolnienieRequestDto.dataDo,
         "opis": zwolnienieRequestDto.opis,
         "pacjentid": zwolnienieRequestDto.pacjentid,
         "pracownikid": zwolnienieRequestDto.pracownikid,
@@ -86,7 +86,8 @@ export async function deleteZwolnienieById(id) {
       const errorMessage = await res.text();
       throw new Error(`Nie udało się usunąć zwolnienia o id: ${id}, ErrorMessage: ${errorMessage}`);
     }
-    return await res.json(); 
+    const data = await res.status;
+    return Array.isArray(data) ? data[0] : data;
   } catch(error) {
     console.log("deleteZwolnienieById error:", error);
     throw new Error(`Nie udało się usunąć zwolnienia: ${error.message}`);
