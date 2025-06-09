@@ -172,7 +172,7 @@ function NewRecepta() {
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
-                        Submit
+                        Zatwierdź
                     </Button>
                 </Form.Item>
             </Form>

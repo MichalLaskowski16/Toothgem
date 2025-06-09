@@ -193,7 +193,7 @@ function NewZwolnienie() {
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
-                        Submit
+                        Zatwierdź
                     </Button>
                 </Form.Item>
             </Form>

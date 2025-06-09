@@ -121,7 +121,7 @@ function LekarzId() {
             try {
                 await deleteLekarzById(idToDelete);
                 message.success("Lekarz został usunięty.");
-                navigateTo("/wizyty");
+                navigateTo("/lekarze");
             } catch (error) {
                 message.error(error.message);
             }
