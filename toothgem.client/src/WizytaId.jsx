@@ -159,13 +159,13 @@ function WizytaId() {
 
     const faktury = appointment["fakturas"].map((f, index) => (
         <div key={f.id || index}>
-            <Link to={"/faktury/" + f.id}> {f.sygnatura}</Link> <Button size="small" type="text" onClick={() => deleteInvoice(f.id)}>&#x1F6AB; </Button>
+            <Link to={"/faktura/" + f.id}> {f.sygnatura}</Link> <Button size="small" type="text" onClick={() => deleteInvoice(f.id)}>&#x1F6AB; </Button>
         </div>
     ));
 
     const paragony = appointment["paragons"].map((f, index) => (
         <div key={f.id || index}>
-            <Link to={"/paragony/" + f.id}> {f.sygnatura}</Link><Button size="small" type="text" onClick={() => deleteReceipt(f.id)}>&#x1F6AB; </Button>
+            <Link to={"/paragon/" + f.id}> {f.sygnatura}</Link><Button size="small" type="text" onClick={() => deleteReceipt(f.id)}>&#x1F6AB; </Button>
         </div>
     ));
 
