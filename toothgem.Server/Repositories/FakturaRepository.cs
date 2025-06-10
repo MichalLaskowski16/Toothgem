@@ -54,7 +54,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<Faktura?> GetByIdAsync(int id)
         {
-            return await _toothGemDbContext.Fakturas.Include(r => r.Wizyta).FirstOrDefaultAsync(p => p.Id == id);
+            return await _toothGemDbContext.Fakturas.Include(r => r.Wizyta).ThenInclude(z => z.WizytaZabiegis).ThenInclude(wz => wz.Zabieg).FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<Faktura?> RemoveAsync(int id)

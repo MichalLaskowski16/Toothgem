@@ -58,7 +58,7 @@ namespace toothgem.Server.Repositories
 
         public async Task<Paragon?> GetByIdAsync(int id)
         {
-            return await _toothGemDbContext.Paragons.Include(r => r.Wizyta).FirstOrDefaultAsync(p => p.Id == id);
+            return await _toothGemDbContext.Paragons.Include(r => r.Wizyta).ThenInclude(pz => pz.WizytaZabiegis).ThenInclude(z =>z.Zabieg).FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<Paragon?> RemoveAsync(int id)

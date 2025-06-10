@@ -37,7 +37,7 @@ namespace toothgem.Server.Controllers
             {
                 return NotFound("Invoice not found.");
             }
-            //var pacjentDto = paragony.ToPacjentDto();
+            
             return Ok(faktura);
         }
 

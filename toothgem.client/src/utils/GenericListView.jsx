@@ -43,7 +43,7 @@ function GenericListView({ endpoint, columns, redirect }) {
     }
 
     return (<>
-        <Input.Search placeholder="input search loading default" onSearch={(value) => { onSearchChange(value) }} />
+        <Input.Search placeholder="wyszukiwana fraza" onSearch={(value) => { onSearchChange(value) }} />
         <GenericTable data={response} columns={columns} redirect={redirect} />
         <Pagination pageSize={pageSize} total={total} onChange={onPageChange} current={pageNumber} style={{marginTop: 10} } />
     </>);

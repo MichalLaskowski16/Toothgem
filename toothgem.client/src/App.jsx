@@ -20,7 +20,9 @@ import Materials from './Materials.jsx'
 import MaterialId from './MaterialId.jsx'
 import MaterialNew from './MaterialNew.jsx'
 import Paragony from './Paragony.jsx'
+import ParagonId from './ParagonId.jsx'
 import Faktury from './Faktury.jsx'
+import FakturaId from './FakturaId.jsx'
 import Wizyty from './components/Wizyty.jsx'
 import WizytaId from './WizytaId';
 import WizytaNew from './WizytaNew.jsx'
@@ -105,8 +107,9 @@ function App() {
                                 <Route exact path="/materialy/:id" element={<MaterialId />} />
                                 <Route exact path="/materialy/nowy" element={<MaterialNew />} />
                                 <Route exact path="/paragony" element={<Paragony />} />
+                                <Route exact path="/paragon/:id" element={<ParagonId />} />
                                 <Route exact path="/faktury" element={<Faktury />} />
-                                
+                                <Route exact path="/faktura/:id" element={<FakturaId />} />
                             </Routes>
                             
                         </Content>

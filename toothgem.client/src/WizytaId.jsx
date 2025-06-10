@@ -180,7 +180,7 @@ function WizytaId() {
                         <Divider />
                         &#127971; {appointment["placowka"]["nazwa"]}
                         <Divider />
-                        <Link to={"/pracownicy/" + appointment["pracownik"]["id"]}>&#128104; lek. {appointment["pracownik"]["imie"]} {appointment["pracownik"]["nazwisko"]}</Link>
+                        <Link to={"/lekarze/" + appointment["pracownik"]["id"]}>&#128104; lek. {appointment["pracownik"]["imie"]} {appointment["pracownik"]["nazwisko"]}</Link>
                         <Divider />
                         &#x1F4D1; {appointment["opis"]}
                     </Card>
@@ -227,22 +227,22 @@ function WizytaId() {
                 <Col span={24}>
                     <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', margin: "10px" }}>
                         <Button disabled={selectedTooth === null ? true : false} type="primary" style={{ marginRight: '10px' }} onClick={() => { setVisibleMH(true); }}>Dodaj historie medyczna</Button>
-                        <Button disabled={selectedTooth === null ? true : false} onClick={() => { setVisibleProcedure(true); }}>Dodaj zabieg</Button>
+                        <Button disabled={selectedTooth === null ? true : false} onClick={() => { setVisibleProcedure(true); console.log(selectedTooth) }}>Dodaj zabieg</Button>
                         <Divider></Divider>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(1px, 1vw, 6px)', transform: 'rotate(180deg)', margin:'20px' }}>
                                 {Array.from({ length: 16 }).map((_, tooth) => (
                                     <button
-                                        key={tooth}
+                                        key={tooth+1}
                                         style={{
                                             width: '40px',
                                             height: '50px',
                                             borderRadius: '50% 50% 0 0',
-                                            border: selectedTooth === tooth ? '#a8dee0' : '2px solid #ccc',
+                                            border: selectedTooth === tooth + 1 ? '#a8dee0' : '2px solid #ccc',
                                             transform: 'rotate(180deg)', 
                                             cursor: 'pointer',
-                                            backgroundColor: selectedTooth === tooth ? '#a8dee0' : '#fff' 
+                                            backgroundColor: selectedTooth === tooth + 1? '#a8dee0' : '#fff' 
                                         }}
-                                        onClick={() => setSelectedTooth((prev) => (prev === tooth ? null : tooth))}
+                                        onClick={() => setSelectedTooth((prev) => (prev === tooth + 1 ? null : tooth + 1))}
                                     >
                                         {tooth + 1}
                                     </button>
