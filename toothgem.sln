@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "toothgem.Server", "toothgem
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "toothgem.client", "toothgem.client\toothgem.client.esproj", "{5CB9FD41-3A3A-485F-BA98-57ABBA46FC60}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "toothgem.tests", "toothgem.tests\toothgem.tests.csproj", "{FD4845AC-583F-46C4-B991-A67F696375CA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,6 +25,10 @@ Global
 		{5CB9FD41-3A3A-485F-BA98-57ABBA46FC60}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5CB9FD41-3A3A-485F-BA98-57ABBA46FC60}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5CB9FD41-3A3A-485F-BA98-57ABBA46FC60}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{FD4845AC-583F-46C4-B991-A67F696375CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD4845AC-583F-46C4-B991-A67F696375CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD4845AC-583F-46C4-B991-A67F696375CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD4845AC-583F-46C4-B991-A67F696375CA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

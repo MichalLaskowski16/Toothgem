@@ -40,7 +40,11 @@ const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_H
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [plugin(), react()],
+    plugins: [
+        react({
+            jsxRuntime: 'automatic'
+        })
+    ],
     resolve: {
         alias: {
             react: path.resolve('./node_modules/react'),
@@ -64,6 +68,12 @@ export default defineConfig({
     test: {
         globals: true,
         environment: 'jsdom',
-        setupFiles: './src/setupTests.js'
+        setupFiles: './src/setupTests.js',
+        resolve: {
+            alias: {
+                react: path.resolve('./node_modules/react'),
+                'react-dom': path.resolve('./node_modules/react-dom')
+            }
+        }
     }
 });
