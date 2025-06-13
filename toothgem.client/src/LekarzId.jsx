@@ -123,7 +123,7 @@ function LekarzId() {
                 message.success("Lekarz został usunięty.");
                 navigateTo("/lekarze");
             } catch (error) {
-                message.error(error.message);
+                message.error("Nie udało się usunąć lekarza.");
             }
         }
     };
