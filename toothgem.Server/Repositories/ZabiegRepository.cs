@@ -40,7 +40,10 @@ namespace toothgem.Server.Repositories
                                                              EF.Functions.Like(u.Opis, $"%{search}%")
                                                              ).AsNoTracking().OrderBy(x => x.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
             }
-            return await _toothGemDbContext.Zabiegs.ToListAsync();
+            return await _toothGemDbContext.Zabiegs
+                .AsNoTracking()
+                .OrderBy(z => z.Id)
+                .ToListAsync();
         }
 
         public async Task<Zabieg?> GetByIdAsync(int id)

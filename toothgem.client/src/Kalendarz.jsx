@@ -63,7 +63,7 @@ function Kalendarz() {
                 const lekData = await lekRes.json();
                 const godzPracData = await godzPracRes.json();
                 setPacjenci(pacData);
-                setLekarze(lekData.results);
+                setLekarze(lekData);
                 setGodzinyPracy(godzPracData);
             } catch (err) {
                 message.error("Nie udało się załadować danych użytkowników lub godzin pracy");
@@ -174,7 +174,6 @@ function Kalendarz() {
             />
 
             <div className="kalendarz-scroll-wrapper">
-                <div className="kalendarz-wrapper-scrollable">
                     <div className="kalendarz-grid" style={{ gridTemplateColumns: `80px repeat(${dni.length}, 100px)` }} ref={gridRef}>
                         <div className="header-cell" />
                         {dni.map((d) => {
@@ -275,7 +274,6 @@ function Kalendarz() {
                             );
                         })}
                     </div>
-                </div>
             </div>
 
             <Modal

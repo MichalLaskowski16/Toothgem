@@ -18,17 +18,26 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetZabiegi(int pageNumber = 1, int pageSize = 10, string search = "")
+        public async Task<ActionResult> GetAllZabiegi()
+        {
+            var zabiegi = await _zabiegRepository.GetAllAsync();
+            var zabiegiDto = zabiegi.Select(z => z.ToZabiegDto());
+            return Ok(zabiegiDto);
+        }
+
+        [HttpGet("lista")]
+        public async Task<ActionResult> GetPaginatedZabiegi(int pageNumber = 1, int pageSize = 10, string search = "")
         {
             var zabiegi = await _zabiegRepository.GetAllAsync(pageNumber, pageSize, search);
             var zabiegiDto = zabiegi.Select(z => z.ToZabiegDto());
+
             var total = await _zabiegRepository.GetTotalPages(pageSize, search);
-            var Response = new ApiResponse<ZabiegResponseDto>
+            var response = new ApiResponse<ZabiegResponseDto>
             {
                 Results = zabiegiDto,
-                Meta = total,
+                Meta = total
             };
-            return Ok(Response);
+            return Ok(response);
         }
 
         [HttpGet("{id}")]

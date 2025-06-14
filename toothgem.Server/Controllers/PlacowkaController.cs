@@ -18,18 +18,26 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetPlacowki(int pageNumber = 1, int pageSize = 10, string search = "")
+        public async Task<ActionResult> GetAllPlacowki()
+        {
+            var placowki = await _placowkaRepository.GetAllAsync();
+            var placowkiDto = placowki.Select(p => p.ToPlacowkaDto());
+            return Ok(placowkiDto);
+        }
+
+        [HttpGet("lista")]
+        public async Task<ActionResult> GetPaginatedPlacowki(int pageNumber = 1, int pageSize = 10, string search = "")
         {
             var placowki = await _placowkaRepository.GetAllAsync(pageNumber, pageSize, search);
-            var placowkiDto = placowki.Select(z => z.ToPlacowkaDto());
+            var placowkiDto = placowki.Select(p => p.ToPlacowkaDto());
 
             var total = await _placowkaRepository.GetTotalPages(pageSize, search);
-            var Response = new ApiResponse<PlacowkaResponseDto>
+            var response = new ApiResponse<PlacowkaResponseDto>
             {
                 Results = placowkiDto,
-                Meta = total,
+                Meta = total
             };
-            return Ok(Response);
+            return Ok(response);
         }
 
         [HttpGet("{id}")]

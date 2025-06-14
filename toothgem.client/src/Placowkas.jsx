@@ -15,7 +15,7 @@ function PlacowkaId() {
                 </Link>
             </div>
             <Divider className="divider1" />
-            <GenericListView endpoint={'placowka'} columns={['id', 'nazwa']} redirect="/placowki/" />
+            <GenericListView endpoint={'placowka/lista'} columns={['id', 'nazwa']} redirect="/placowki/" />
 
         </>
     );

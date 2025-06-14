@@ -23,7 +23,7 @@ function Lekarzes(){
             </div>
             <Divider className="divider1" />
 
-            <GenericListView endpoint={'pracownik'} columns={['id', 'email', 'imie', 'nazwisko', 'telefon']} redirect="/lekarze/" />
+            <GenericListView endpoint={'pracownik/lista'} columns={['id', 'email', 'imie', 'nazwisko', 'telefon']} redirect="/lekarze/" />
 
 
         </>

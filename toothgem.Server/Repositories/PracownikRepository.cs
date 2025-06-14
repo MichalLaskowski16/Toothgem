@@ -42,7 +42,7 @@ namespace toothgem.Server.Repositories
         {
             if (pageNumber > 0 && pageSize > 0)
             {
-                return await _toothGemDbContext.Pracowniks.Where(u =>
+                return await _toothGemDbContext.Pracowniks.Include(p => p.Adres).Include(p => p.Rola).Where(u =>
                                                              EF.Functions.Like(u.Id.ToString(), $"%{search}%") ||
                                                              EF.Functions.Like(u.Imie, $"%{search}%") ||
                                                              EF.Functions.Like(u.Nazwisko, $"%{search}%") ||
