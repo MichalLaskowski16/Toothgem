@@ -3,7 +3,8 @@
     public class PlacowkaResponseDto
     {
         public int Id { get; set; }
+        public string Nazwa { get; set; }
 
-        public string Nazwa { get; set; } = null!;
     }
+
 }

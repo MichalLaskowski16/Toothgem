@@ -42,7 +42,10 @@ namespace toothgem.Server.Repositories
 
         public async Task<Placowka?> GetByIdAsync(int id)
         {
-            return await _toothGemDbContext.Placowkas.FirstOrDefaultAsync(z => z.Id == id);
+            return await _toothGemDbContext.Placowkas
+                .Include(p => p.MaterialPlacowkas)
+                    .ThenInclude(mp => mp.Material)
+                .FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<Placowka> CreateAsync(Placowka placowka)

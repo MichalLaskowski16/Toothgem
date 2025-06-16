@@ -18,17 +18,25 @@ namespace toothgem.Server.Controllers
         }
 
         [HttpGet("")]
-        public async Task<ActionResult> GetMaterials(int pageNumber = 1, int pageSize = 10, string search = "")
+        public async Task<ActionResult> GetAllMaterials()
+        {
+            var materials = await _materialRepository.GetAllAsync();
+            var materialsDto = materials.Select(m => m.ToMaterialDto());
+            return Ok(materialsDto);
+        }
+
+        [HttpGet("lista")]
+        public async Task<ActionResult> GetPaginatedMaterials(int pageNumber = 1, int pageSize = 10, string search = "")
         {
             var materials = await _materialRepository.GetAllAsync(pageNumber, pageSize, search);
             var materialsDto = materials.Select(m => m.ToMaterialDto());
+
             var total = await _materialRepository.GetTotalPages(pageSize, search);
-            var Response = new ApiResponse<MaterialResponseDto>
+            return Ok(new ApiResponse<MaterialResponseDto>
             {
                 Results = materialsDto,
-                Meta = total,
-            };
-            return Ok(Response);
+                Meta = total
+            });
         }
 
         [HttpGet("{id}")]

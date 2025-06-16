@@ -31,6 +31,7 @@ builder.Services.AddScoped<IZwolnienieRepository, ZwolnienieRepository>();
 builder.Services.AddScoped<IReceptaRepository, ReceptaRepository>();
 builder.Services.AddScoped<IHistoriaMedycznaRepository, HistoriaMedycznaRepository>();
 builder.Services.AddScoped<IWizytaZabiegRepository, WizytaZabiegRepository>();
+builder.Services.AddScoped<IMaterialPlacowkaRepository, MaterialPlacowkaRepository>();
 builder.Services.AddScoped<IRtgRepository, RtgRepository>();
 builder.Services.AddScoped<ISpecjalizacjaRepository, SpecjalizacjaRepository>();
 builder.Logging.AddConsole();
