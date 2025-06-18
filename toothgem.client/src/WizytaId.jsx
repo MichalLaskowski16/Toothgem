@@ -10,7 +10,7 @@ import { PiToothLight } from "react-icons/pi";
 import Dokument from './Dokument.jsx';
 import NewMedicalHistory from './NewMedicalHistory.jsx';
 import NewMedicalProcedure from './NewMedicalProcedure.jsx';
-
+import dayjs from 'dayjs';
 
 
 const style = { background: '#0092ff', padding: '8px 0' };
@@ -176,7 +176,9 @@ function WizytaId() {
                     <Card style={{ boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)', borderRadius: '8px', marginTop: "10px", marginLeft: "10px", height: '50vh', overflow: 'hidden' }} bodyStyle={{ height: '100%',overflowY: 'auto', padding: '16px'}}>
                         &#128210; {appointment["status"]}
                         <Divider />
-                        &#128358; {appointment["data"].replace("T", " ")}
+                        &#128197; {dayjs(appointment.data).format("YYYY-MM-DD")}
+                        <Divider />
+                        &#128358; {dayjs(appointment.godzinaOd, "HH:mm:ss").format("HH:mm")} – {dayjs(appointment.godzinaDo, "HH:mm:ss").format("HH:mm")}
                         <Divider />
                         &#127971; {appointment["placowka"]["nazwa"]}
                         <Divider />
