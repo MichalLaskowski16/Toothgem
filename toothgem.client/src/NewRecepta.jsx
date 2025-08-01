@@ -16,7 +16,7 @@ function NewRecepta() {
 
         fetch('https://localhost:7098/api/pracownik')
             .then(response => response.json())
-            .then(data => setPracownicy(data.results));
+            .then(data => setPracownicy(data));
 
         }, []);
 
